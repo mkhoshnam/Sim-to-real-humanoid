@@ -1,0 +1,214 @@
+/raid/home/than/Mohammad/vla/Isaac-GR00T/.venv/lib/python3.12/site-packages/albumentations/__init__.py:13: UserWarning: A new version of Albumentations is available: 2.0.8 (you have 1.4.18). Upgrade using: pip install -U albumentations. To disable automatic update checks, set the environment variable NO_ALBUMENTATIONS_UPDATE to 1.
+  check_for_updates()
+INFO:root:
+================================================================================
+INFO:root:================================================================================
+INFO:root:Model Path: /raid/home/than/Mohammad/vla/checkpoints/GR00T-N1.7-3B_TESTONLY_qwenproc
+INFO:root:Dataset Path: demo_data/droid_sample
+INFO:root:Embodiment Tag: EmbodimentTag.OXE_DROID_RELATIVE_EEF_RELATIVE_JOINT
+INFO:root:Trajectories: [1, 2]
+INFO:root:Steps per trajectory: 200
+INFO:root:Execution Horizon: 8
+INFO:root:Skip Timing Steps: 1
+INFO:root:Inference Mode: pytorch
+INFO:root:Seed: 42
+INFO:root:================================================================================
+WARNING:root:Could not find checkpoint-<step> pattern in path: /raid/home/than/Mohammad/vla/checkpoints/GR00T-N1.7-3B_TESTONLY_qwenproc
+INFO:root:
+================================================================================
+INFO:root:=== Step 1: Loading Policy ===
+INFO:root:================================================================================
+`torch_dtype` is deprecated! Use `dtype` instead!
+Some weights of Qwen3VLForConditionalGeneration were not initialized from the model checkpoint at Qwen/Qwen3-VL-2B-Instruct and are newly initialized: ['lm_head.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+INFO:gr00t.model.gr00t_n1d7.gr00t_n1d7:Using AlternateVLDiT for diffusion model
+Total number of DiT parameters:  1091722240
+Total number of SelfAttentionTransformer parameters:  201433088
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.35s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.08it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.01it/s]
+INFO:root:Using 4 denoising steps
+INFO:root:  PyTorch mode enabled
+INFO:root:Model loading time: 17.5817 seconds
+INFO:root:Current modality config: 
+{'video': ModalityConfig(delta_indices=[-15, 0], modality_keys=['exterior_image_1_left', 'wrist_image_left'], sin_cos_embedding_keys=None, mean_std_embedding_keys=None, action_configs=None), 'state': ModalityConfig(delta_indices=[0], modality_keys=['eef_9d', 'gripper_position', 'joint_position'], sin_cos_embedding_keys=None, mean_std_embedding_keys=None, action_configs=None), 'action': ModalityConfig(delta_indices=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39], modality_keys=['eef_9d', 'gripper_position', 'joint_position'], sin_cos_embedding_keys=None, mean_std_embedding_keys=None, action_configs=[ActionConfig(rep=<ActionRepresentation.RELATIVE: 'relative'>, type=<ActionType.EEF: 'eef'>, format=<ActionFormat.XYZ_ROT6D: 'xyz+rot6d'>, state_key='eef_9d'), ActionConfig(rep=<ActionRepresentation.ABSOLUTE: 'absolute'>, type=<ActionType.NON_EEF: 'non_eef'>, format=<ActionFormat.DEFAULT: 'default'>, state_key='gripper_position'), ActionConfig(rep=<ActionRepresentation.RELATIVE: 'relative'>, type=<ActionType.NON_EEF: 'non_eef'>, format=<ActionFormat.DEFAULT: 'default'>, state_key='joint_position')]), 'language': ModalityConfig(delta_indices=[0], modality_keys=['annotation.language.language_instruction'], sin_cos_embedding_keys=None, mean_std_embedding_keys=None, action_configs=None)}
+INFO:root:
+================================================================================
+INFO:root:=== Step 2: Creating Dataset Loader ===
+INFO:root:================================================================================
+WARNING:root:Video key mismatch between model config and dataset. Auto-mapping by position: {'exterior_image_1_left': 'exterior_1_left', 'wrist_image_left': 'wrist_left'}
+INFO:root:Dataset loader creation time: 0.0029 seconds
+INFO:root:Dataset length: 3
+INFO:root:Running evaluation on trajectories: [1, 2]
+INFO:root:
+================================================================================
+INFO:root:=== Step 3: Running Evaluation ===
+INFO:root:================================================================================
+INFO:root:Running trajectory: 1
+INFO:root:
+================================================================================
+INFO:root:=== Running Trajectory 1 ===
+INFO:root:================================================================================
+INFO:root:Using 200 steps (requested: 200, trajectory length: 266)
+INFO:root:
+Running 25 inference steps...
+INFO:root:(Skipping first 1 step(s) for timing statistics)
+INFO:root:Using async prefetching: preparing step i+1 while GPU processes step i
+INFO:root:--------------------------------------------------------------------------------
+INFO:root:
+[Step 1/25] Processing timestep 0
+INFO:root:
+[Step 2/25] Processing timestep 8
+INFO:root:
+[Step 3/25] Processing timestep 16
+INFO:root:
+[Step 4/25] Processing timestep 24
+INFO:root:
+[Step 5/25] Processing timestep 32
+INFO:root:
+[Step 6/25] Processing timestep 40
+INFO:root:
+[Step 7/25] Processing timestep 48
+INFO:root:
+[Step 8/25] Processing timestep 56
+INFO:root:
+[Step 9/25] Processing timestep 64
+INFO:root:
+[Step 10/25] Processing timestep 72
+INFO:root:
+[Step 11/25] Processing timestep 80
+INFO:root:
+[Step 12/25] Processing timestep 88
+INFO:root:
+[Step 13/25] Processing timestep 96
+INFO:root:
+[Step 14/25] Processing timestep 104
+INFO:root:
+[Step 15/25] Processing timestep 112
+INFO:root:
+[Step 16/25] Processing timestep 120
+INFO:root:
+[Step 17/25] Processing timestep 128
+INFO:root:
+[Step 18/25] Processing timestep 136
+INFO:root:
+[Step 19/25] Processing timestep 144
+INFO:root:
+[Step 20/25] Processing timestep 152
+INFO:root:
+[Step 21/25] Processing timestep 160
+INFO:root:
+[Step 22/25] Processing timestep 168
+INFO:root:
+[Step 23/25] Processing timestep 176
+INFO:root:
+[Step 24/25] Processing timestep 184
+INFO:root:
+[Step 25/25] Processing timestep 192
+INFO:root:
+--------------------------------------------------------------------------------
+INFO:root:All inference steps completed for current trajectory-id 1
+INFO:root:Unnormalized Action MSE across single traj: 0.0030477105881860328
+INFO:root:Unnormalized Action MAE across single traj: 0.035475074879359185
+INFO:root:state_joints vs time (266, 17)
+INFO:root:gt_action_joints vs time (200, 17)
+INFO:root:pred_action_joints vs time (200, 17)
+INFO:root:MSE for trajectory 1: 0.0030477105881860328, MAE: 0.035475074879359185
+INFO:root:Running trajectory: 2
+INFO:root:
+================================================================================
+INFO:root:=== Running Trajectory 2 ===
+INFO:root:================================================================================
+INFO:root:Using 200 steps (requested: 200, trajectory length: 411)
+INFO:root:
+Running 25 inference steps...
+INFO:root:(Skipping first 1 step(s) for timing statistics)
+INFO:root:Using async prefetching: preparing step i+1 while GPU processes step i
+INFO:root:--------------------------------------------------------------------------------
+INFO:root:
+[Step 1/25] Processing timestep 0
+INFO:root:
+[Step 2/25] Processing timestep 8
+INFO:root:
+[Step 3/25] Processing timestep 16
+INFO:root:
+[Step 4/25] Processing timestep 24
+INFO:root:
+[Step 5/25] Processing timestep 32
+INFO:root:
+[Step 6/25] Processing timestep 40
+INFO:root:
+[Step 7/25] Processing timestep 48
+INFO:root:
+[Step 8/25] Processing timestep 56
+INFO:root:
+[Step 9/25] Processing timestep 64
+INFO:root:
+[Step 10/25] Processing timestep 72
+INFO:root:
+[Step 11/25] Processing timestep 80
+INFO:root:
+[Step 12/25] Processing timestep 88
+INFO:root:
+[Step 13/25] Processing timestep 96
+INFO:root:
+[Step 14/25] Processing timestep 104
+INFO:root:
+[Step 15/25] Processing timestep 112
+INFO:root:
+[Step 16/25] Processing timestep 120
+INFO:root:
+[Step 17/25] Processing timestep 128
+INFO:root:
+[Step 18/25] Processing timestep 136
+INFO:root:
+[Step 19/25] Processing timestep 144
+INFO:root:
+[Step 20/25] Processing timestep 152
+INFO:root:
+[Step 21/25] Processing timestep 160
+INFO:root:
+[Step 22/25] Processing timestep 168
+INFO:root:
+[Step 23/25] Processing timestep 176
+INFO:root:
+[Step 24/25] Processing timestep 184
+INFO:root:
+[Step 25/25] Processing timestep 192
+INFO:root:
+--------------------------------------------------------------------------------
+INFO:root:All inference steps completed for current trajectory-id 2
+INFO:root:Unnormalized Action MSE across single traj: 0.037043004879270494
+INFO:root:Unnormalized Action MAE across single traj: 0.11755007555143974
+INFO:root:state_joints vs time (411, 17)
+INFO:root:gt_action_joints vs time (200, 17)
+INFO:root:pred_action_joints vs time (200, 17)
+INFO:root:MSE for trajectory 2: 0.037043004879270494, MAE: 0.11755007555143974
+INFO:root:
+================================================================================
+INFO:root:=== EVALUATION SUMMARY ===
+INFO:root:================================================================================
+INFO:root:
+Metrics:
+INFO:root:  Average MSE across all trajs: 0.020045
+INFO:root:  Average MAE across all trajs: 0.076513
+INFO:root:
+================================================================================
+INFO:root:=== DETAILED TIMING SUMMARY ===
+INFO:root:================================================================================
+INFO:root:
+Initialization:
+INFO:root:  Model loading time:          17.5817s
+INFO:root:  Dataset loader creation:     0.0029s
+INFO:root:
+Per-Trajectory Timings (2 trajectories):
+INFO:root:  Total episode loading:       2.0045s  (avg: 1.0023s)
+INFO:root:  Total data preparation:      0.0005s  (avg: 0.0000s per step)
+INFO:root:  Total inference:             13.6642s  (avg: 0.2847s per step)
+INFO:root:
+Inference Statistics:
+INFO:root:  Total inference steps:       48
+INFO:root:  Avg inference time per step: 0.2847s
+INFO:root:  Min inference time:          0.2768s
+INFO:root:  Max inference time:          0.2932s
+INFO:root:  P90 inference time:          0.2887s
+INFO:root:================================================================================
+INFO:root:Done

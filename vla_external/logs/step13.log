@@ -1,0 +1,54 @@
+2026-12-14T09:53:10+01:00 preflight
+index, name, memory.used [MiB]
+0, NVIDIA A40, 0 MiB
+1, NVIDIA A40, 0 MiB
+PASS causal video history, action alignment, prefix loss, gradient, config, frozen inference
+83485ee431d67abd90f3d7032e917df368bef05f
+592a7a71fd6d1d2391de9cbef0a8cfd89a2dbf83184b659f1493a9ea3e588cb3  /raid/home/than/Mohammad/vla/step13_gr00t.patch
+363856be27eebf0450753cfae9d985969086c3cedb7dd04375abaa6e13b0103e  /raid/home/than/Mohammad/vla/datasets/g1_pickplace_v5/meta/phase_weights.json
+32a8c5cfd78e9c2d2d7750fca1d11d679f6c382bd7d047e388c4eb320549b1e5  /raid/home/than/Mohammad/pick_place/scripts/vla/train_v7.sh
+e4f20bfe8923a85fd8a38e9c39b39c88cf6118e01e75c3408e5904495a975678  /raid/home/than/Mohammad/vla/tools/launch_finetune_testonly.py
+b5f1d804917120815fd27aeffd1528bb1f09d76385a9c1f23774177dc1b16c0c  /raid/home/than/Mohammad/vla/tools/real_g1_config.py
+2026-12-14T09:53:17+01:00 TRAIN v7
+2026-12-14T13:47:04+01:00 TRAIN_EXIT 0
+2026-12-14T13:47:04+01:00 EVAL
+2026-12-14T13:47:04+01:00 starting v7 a
+2026-12-14T13:47:04+01:00 starting v7 b
+13:54:15 done s13_v7async_s8000
+13:55:04 done s13_v7prefix_s8000
+14:00:48 done s13_v7async_s8001
+14:02:26 done s13_v7prefix_s8001
+14:07:13 done s13_v7async_s8002
+RUNS_DONE
+2026-12-14T14:07:13+01:00 starting v5 c
+14:09:55 done s13_v7prefix_s8002
+14:15:22 done s13_v5prefix_s8000
+14:16:53 done s13_v7sync_s8000
+14:22:54 done s13_v5prefix_s8001
+14:23:41 done s13_v7sync_s8001
+14:30:30 done s13_v5prefix_s8002
+RUNS_DONE
+14:30:44 done s13_v7sync_s8002
+RUNS_DONE
+#### Step 13 measured results
+
+| Condition | End | Ever | Lost | Falls | Missed reach | Reached only | Lifted only | Wrong first |
+|---|---|---|---|---|---|---|---|---|
+| v5 async | 55/192 (28.6%) | 61 | 6 | 6 | 60 | 29 | 32 | 6 |
+| v7 prefix | 71/192 (37.0%) | 79 | 8 | 3 | 50 | 17 | 39 | 4 |
+| v7 async | 61/192 (31.8%) | 68 | 7 | 5 | 47 | 30 | 40 | 2 |
+| v5 prefix | 67/192 (34.9%) | 74 | 7 | 5 | 46 | 33 | 33 | 1 |
+| v7 sync | 95/192 (49.5%) | 105 | 10 | 1 | 20 | 24 | 40 | 2 |
+
+Falls include every stage. The last four columns count mutually exclusive failures among episodes that never succeeded and did not fall.
+
+- v7 prefix vs v5 async had 32 wins and 16 losses on discordant episodes (+8.3 points, z = 2.31, exact two-sided p = 0.0293).
+- v7 prefix vs v7 async had 32 wins and 22 losses on discordant episodes (+5.2 points, z = 1.36, exact two-sided p = 0.2203).
+- v7 prefix vs v5 prefix had 31 wins and 27 losses on discordant episodes (+2.1 points, z = 0.53, exact two-sided p = 0.694).
+- v7 prefix vs v7 sync had 19 wins and 43 losses on discordant episodes (-12.5 points, z = -3.05, exact two-sided p = 0.003156).
+
+The primary delayed comparison **passed** the Step 13 improvement criterion. The other comparisons are diagnostic. No automatic promotion or subsequent training.
+
+Generated from the 15 validated result files on 2026-12-14T14:30+01:00.
+2026-12-14T14:30:45+01:00 REPORT_DONE
+2026-12-14T14:30:45+01:00 EXIT 0

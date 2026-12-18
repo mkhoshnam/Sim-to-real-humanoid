@@ -1,0 +1,19 @@
+# Rebuildable environment and caches
+.venv/
+__pycache__/
+*.pyc
+.claude/
+
+# Nested git clone (only unitree_g1 is used; re-clone it, see third_party/README.md)
+third_party/mujoco_menagerie/
+
+# Per-step Isaac traces and selector dumps (about 11.7 GB). They stay on denver under output/vla/;
+# see HANDOFF.md "What is NOT in the repository" for how to archive them.
+output/vla/**/*.npz
+# Isaac console logs (about 72 MB of start-up output); every result is in the matching .json
+output/vla/**/isaac_*.log
+
+# Temporary files of the run queues
+*.pending
+**/PAUSE
+*.partial

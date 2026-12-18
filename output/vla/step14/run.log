@@ -1,0 +1,73 @@
+d4 frozen steps 6
+d3 frozen steps 5
+d2 frozen steps 4
+d1 frozen steps 4
+stress4 frozen steps 8
+stress2 frozen steps 7
+2026-12-14T15:45:16+01:00 BEGIN
+67af7bcf9543ad7803a95fbba42e9a9cb4a467da84f18ff16ebc9a58e9625826  scripts/vla/profile_v7.py
+b0d21ce6f0c24954f0e327be7b64cbe9d8f7cb6ef1dc6ac56eba6953a7a343e7  scripts/vla/gr00t_bridge_server.py
+e5d30e50105b4673c80f683938c3fd66c49fd4c536da97e696b088312523fb73  scripts/vla/isaac_vla_scene.py
+f035ce8f24552da1508fabbd841ad1c8fa3c812cd3d692f09db8109a0de8e688  scripts/vla/timing_v7.py
+6f0e8caca32ab4dcf57479b75f673ab1866211562a1a8c5daff4d95d96005124  scripts/vla/eval_step14.sh
+fd0eeef3b34fdd94197df6386237d1a62e714291f3c7b3aff2d0ae1c41965eb3  /raid/home/than/Mohammad/pick_place/output/vla/step14/profile0.json
+712b9be6929fac7ee16b7aadfc90e34f88d363ca2b0fe7e7f497f2e08eb441a8  /raid/home/than/Mohammad/pick_place/output/vla/step14/profile1.json
+2026-12-14T15:45:16+01:00 GPU 0 BEGIN d4_s8000 policy_seed=140000
+2026-12-14T15:45:16+01:00 GPU 1 BEGIN d2_s8000 policy_seed=140000
+2026-12-14T15:53:58+01:00 GPU 1 DONE d2_s8000
+2026-12-14T15:53:58+01:00 GPU 1 BEGIN d2_s8001 policy_seed=140001
+2026-12-14T15:53:59+01:00 GPU 0 DONE d4_s8000
+2026-12-14T15:53:59+01:00 GPU 0 BEGIN d4_s8001 policy_seed=140001
+2026-12-14T16:02:21+01:00 GPU 0 DONE d4_s8001
+2026-12-14T16:02:21+01:00 GPU 0 BEGIN d4_s8002 policy_seed=140002
+2026-12-14T16:02:33+01:00 GPU 1 DONE d2_s8001
+2026-12-14T16:02:33+01:00 GPU 1 BEGIN d2_s8002 policy_seed=140002
+2026-12-14T16:11:00+01:00 GPU 0 DONE d4_s8002
+2026-12-14T16:11:00+01:00 GPU 0 BEGIN d1_s8000 policy_seed=140000
+2026-12-14T16:11:02+01:00 GPU 1 DONE d2_s8002
+2026-12-14T16:11:02+01:00 GPU 1 BEGIN d3_s8000 policy_seed=140000
+2026-12-14T16:19:30+01:00 GPU 0 DONE d1_s8000
+2026-12-14T16:19:30+01:00 GPU 0 BEGIN d1_s8001 policy_seed=140001
+2026-12-14T16:19:48+01:00 GPU 1 DONE d3_s8000
+2026-12-14T16:19:48+01:00 GPU 1 BEGIN d3_s8001 policy_seed=140001
+2026-12-14T16:27:43+01:00 GPU 0 DONE d1_s8001
+2026-12-14T16:27:43+01:00 GPU 0 BEGIN d1_s8002 policy_seed=140002
+2026-12-14T16:28:22+01:00 GPU 1 DONE d3_s8001
+2026-12-14T16:28:22+01:00 GPU 1 BEGIN d3_s8002 policy_seed=140002
+2026-12-14T16:36:04+01:00 GPU 0 DONE d1_s8002
+2026-12-14T16:36:04+01:00 GPU 0 BEGIN stress2_s8000 policy_seed=140000
+2026-12-14T16:37:03+01:00 GPU 1 DONE d3_s8002
+2026-12-14T16:37:03+01:00 GPU 1 BEGIN stress4_s8000 policy_seed=140000
+2026-12-14T16:44:27+01:00 GPU 0 DONE stress2_s8000
+2026-12-14T16:44:27+01:00 GPU 0 BEGIN stress2_s8001 policy_seed=140001
+2026-12-14T16:45:17+01:00 GPU 1 DONE stress4_s8000
+2026-12-14T16:45:17+01:00 GPU 1 BEGIN stress4_s8001 policy_seed=140001
+2026-12-14T16:52:44+01:00 GPU 0 DONE stress2_s8001
+2026-12-14T16:52:44+01:00 GPU 0 BEGIN stress2_s8002 policy_seed=140002
+2026-12-14T16:53:11+01:00 GPU 1 DONE stress4_s8001
+2026-12-14T16:53:11+01:00 GPU 1 BEGIN stress4_s8002 policy_seed=140002
+2026-12-14T17:00:47+01:00 GPU 0 DONE stress2_s8002
+2026-12-14T17:01:07+01:00 GPU 1 DONE stress4_s8002
+#### Step 14 measured closed-loop results
+
+| Setting | End | Ever | Falls | Missed reach | Reached only | Lifted only | Wrong first | Success without other displacement | Mean delay ms | Δ command rad |
+|---|---|---|---|---|---|---|---|---|---|---|
+| d4 | 79/192 (41.1%) | 91 | 3 | 26 | 23 | 42 | 7 | 72 | 250.9 | 0.0530 |
+| d3 | 85/192 (44.3%) | 92 | 1 | 35 | 25 | 34 | 5 | 71 | 224.9 | 0.0530 |
+| d2 | 103/192 (53.6%) | 110 | 3 | 29 | 19 | 25 | 6 | 83 | 197.1 | 0.0530 |
+| d1 | 90/192 (46.9%) | 98 | 1 | 44 | 20 | 27 | 2 | 76 | 160.0 | 0.0530 |
+| stress4 | 72/192 (37.5%) | 82 | 4 | 39 | 25 | 37 | 5 | 62 | 364.3 | 0.0530 |
+| stress2 | 79/192 (41.1%) | 89 | 3 | 41 | 25 | 28 | 6 | 69 | 325.1 | 0.0530 |
+
+Delay is the mean simulated reply age after startup. Δ command is the mean of three seed-level 95th percentiles of the largest rate-limited joint target change per 20 ms tick. Other displacement means a distractor ended more than 3 cm from its start.
+
+- d2 versus d4 had 40 wins and 16 losses, +12.5 points, paired z = 3.21, exact two-sided p = 0.001842.
+- d3 versus d4 had 27 wins and 21 losses, +3.1 points, paired z = 0.87, exact two-sided p = 0.4709.
+- d1 versus d4 had 40 wins and 29 losses, +5.7 points, paired z = 1.32, exact two-sided p = 0.2284.
+- stress2 versus stress4 had 28 wins and 21 losses, +3.6 points, paired z = 1.00, exact two-sided p = 0.3916.
+
+The primary d2 versus d4 comparison **passed** the improvement criterion. The other comparisons are diagnostic. No automatic promotion or training.
+
+Validated 18 batches on 2026-12-14T17:01+01:00.
+2026-12-14T17:01:08+01:00 REPORT_DONE
+2026-12-14T17:01:08+01:00 EXIT 0

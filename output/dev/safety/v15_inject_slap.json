@@ -1,0 +1,137 @@
+{
+ "phase": "inject",
+ "fault": "slap",
+ "seed": 21,
+ "num_envs": 256,
+ "level": 4,
+ "checkpoint": "logs/rsl_rl/g1_pick_place/2026-12-11_14-03-05_v15_bodysafe/model_4799.pt",
+ "joints": [
+  "waist_yaw_joint",
+  "waist_pitch_joint",
+  "right_shoulder_pitch_joint",
+  "right_shoulder_roll_joint",
+  "right_shoulder_yaw_joint",
+  "right_elbow_joint",
+  "right_wrist_roll_joint",
+  "right_wrist_pitch_joint",
+  "right_wrist_yaw_joint"
+ ],
+ "success": {
+  "injected": 0.515625,
+  "control": 0.7109375
+ },
+ "fell": 0.015625,
+ "arm_body_contact_frac": 0.015670502558350563,
+ "arm_body_contact_eps": 0.59375,
+ "torque_sat_frac": 0.003631790168583393,
+ "torque_sat_eps": 0.0,
+ "latched": {
+  "injected": 0.484375,
+  "control": 0.0546875
+ },
+ "flags_injected": {
+  "limit": 0.0859375,
+  "workspace": 0.1171875,
+  "speed": 0.421875,
+  "torque": 0.046875,
+  "track": 0.0,
+  "tilt": 0.0390625,
+  "camera": 0.0,
+  "estop": 0.0
+ },
+ "flags_control": {
+  "limit": 0.15625,
+  "workspace": 0.1171875,
+  "speed": 0.0,
+  "torque": 0.0234375,
+  "track": 0.0,
+  "tilt": 0.03125,
+  "camera": 0.0,
+  "estop": 0.0
+ },
+ "latch_delay_steps_p50_p90": [
+  6.0,
+  14.899998664855957
+ ],
+ "fell_split": {
+  "injected": 0.015625,
+  "control": 0.015625
+ },
+ "first_flag_step_min_med_max": {
+  "limit": [
+   191,
+   339,
+   598
+  ],
+  "workspace": [
+   6,
+   13,
+   537
+  ],
+  "speed": [
+   123,
+   126,
+   135
+  ],
+  "torque": [
+   19,
+   44,
+   426
+  ],
+  "tilt": [
+   187,
+   377,
+   507
+  ]
+ },
+ "workspace_cause_box_body_floor": [
+  0.0078125,
+  0.02734375,
+  0.08203125
+ ],
+ "cmd_below_table_top_p50_p99_max": [
+  -0.044634267687797546,
+  0.10799603164196014,
+  0.13336755335330963
+ ],
+ "cmd_body_clearance_min_p01_p50": [
+  0.014688845723867416,
+  0.016395850107073784,
+  0.12826986610889435
+ ],
+ "fault_steps_by_joint": {
+  "speed": {
+   "waist_yaw_joint": 5.0,
+   "waist_pitch_joint": 2.0,
+   "right_shoulder_pitch_joint": 8.0,
+   "right_shoulder_roll_joint": 11.0,
+   "right_shoulder_yaw_joint": 32.0,
+   "right_elbow_joint": 4.0,
+   "right_wrist_roll_joint": 1.0,
+   "right_wrist_pitch_joint": 13.0,
+   "right_wrist_yaw_joint": 1.0
+  },
+  "torque": {
+   "waist_yaw_joint": 0.0,
+   "waist_pitch_joint": 0.0,
+   "right_shoulder_pitch_joint": 0.0,
+   "right_shoulder_roll_joint": 1.0,
+   "right_shoulder_yaw_joint": 0.0,
+   "right_elbow_joint": 0.0,
+   "right_wrist_roll_joint": 0.0,
+   "right_wrist_pitch_joint": 5.0,
+   "right_wrist_yaw_joint": 7.0
+  },
+  "track": {
+   "waist_yaw_joint": 0.0,
+   "waist_pitch_joint": 0.0,
+   "right_shoulder_pitch_joint": 0.0,
+   "right_shoulder_roll_joint": 0.0,
+   "right_shoulder_yaw_joint": 0.0,
+   "right_elbow_joint": 0.0,
+   "right_wrist_roll_joint": 0.0,
+   "right_wrist_pitch_joint": 0.0,
+   "right_wrist_yaw_joint": 0.0
+  }
+ }
+}

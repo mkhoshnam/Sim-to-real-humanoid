@@ -1,0 +1,10297 @@
+{
+ "summary": {
+  "grasp_lift": 0.921875,
+  "success": 0.859375,
+  "fell": 0.0,
+  "dropped": 0.046875,
+  "success_at_end": 0.828125,
+  "other_object_moved_>3cm": 0.09375,
+  "other_object_lifted": 0.015625,
+  "clean_success": 0.8125,
+  "reached_<4cm": 0.921875,
+  "target_seen_frac_frames": 0.8757812976837158,
+  "mask_pixels_at_start_mean": {
+   "target": 0.0,
+   "plate": 318.75
+  },
+  "target_estimate_err_m": {
+   "mean": 0.028355615213513374,
+   "p95": 0.03393639251589775
+  },
+  "layout_ok": 1.0,
+  "distractors_dropped_mean": 0.0,
+  "sim_seconds": 241.75086379051208,
+  "env_steps_per_s": 158.84121114568308,
+  "success_by": {
+   "n_objects": {
+    "2": [
+     0.828,
+     64
+    ]
+   },
+   "n_plates": {
+    "1": [
+     0.828,
+     64
+    ]
+   },
+   "target_kind": {
+    "block": [
+     0.844,
+     32
+    ],
+    "cylinder": [
+     0.812,
+     32
+    ]
+   },
+   "target_colour": {
+    "blue": [
+     0.8,
+     10
+    ],
+    "cyan": [
+     0.812,
+     16
+    ],
+    "green": [
+     1.0,
+     2
+    ],
+    "purple": [
+     0.7,
+     20
+    ],
+    "red": [
+     1.0,
+     8
+    ],
+    "yellow": [
+     1.0,
+     8
+    ]
+   }
+  },
+  "outcome": {
+   "placed_and_kept": 0.828125,
+   "placed_then_lost": 0.03125,
+   "never_placed": 0.140625,
+   "never_placed_by": {
+    "fell": 0.0,
+    "lifted_wrong_object_first": 0.015625,
+    "lifted_not_placed": 0.0625,
+    "reached_not_lifted": 0.03125,
+    "not_reached": 0.03125
+   },
+   "placed_then_lost_with_fall": 0.0,
+   "placed_then_lost_with_drop": 0.015625
+  },
+  "pairs": {
+   "object": {
+    "pairs": 32,
+    "first_lift_target_both": 27,
+    "first_lift_target_one": 5,
+    "same_object_both": 1,
+    "success_both": 22,
+    "success_one": 9
+   },
+   "plate": {
+    "pairs": 0,
+    "on_instructed_plate_both": 0,
+    "on_instructed_plate_one": 0,
+    "same_plate_both": 0,
+    "success_both": 0,
+    "success_one": 0
+   }
+  },
+  "layout": "edge",
+  "look_mode": "look",
+  "look": [
+   {
+    "trigger": null,
+    "first": {
+     "frame": 2,
+     "scores": [
+      0.9998855590820312,
+      0.140537828207016
+     ],
+     "index": 1,
+     "uv": [
+      126.00137061403508,
+      51.1899356842041
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 4
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 4,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 55,
+      "what": "abstain",
+      "reason": "timeout_no_estimate"
+     }
+    ],
+    "final": "abstain"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 3,
+     "scores": [
+      0.9999130964279175,
+      0.41962769627571106
+     ],
+     "index": 0,
+     "uv": [
+      54.552682976973685,
+      49.15822887420654
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 5
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 5,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 10,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": "lone candidate contradicts noun",
+    "first": {
+     "frame": 1,
+     "scores": [
+      0.00039313780143857
+     ],
+     "index": 0,
+     "uv": [
+      59.060546875,
+      54.55742120742798
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 2
+    },
+    "second": {
+     "frame": 53,
+     "scores": [
+      0.0013832985423505306,
+      0.9996627569198608
+     ],
+     "index": 1,
+     "uv": [
+      108.73575418037281,
+      44.50746726989746
+     ],
+     "capture_step": 104,
+     "capture_frame": 52,
+     "delivered_step": 106
+    },
+    "turn_steps": 59,
+    "turn_end": "reached",
+    "events": [
+     {
+      "step": 2,
+      "what": "trigger",
+      "reason": "lone candidate contradicts noun"
+     },
+     {
+      "step": 43,
+      "what": "pose_reached",
+      "pose_steps": 41
+     },
+     {
+      "step": 102,
+      "what": "settled",
+      "p_hat": -0.3501294255256653,
+      "v_hat": 0.014212371781468391
+     },
+     {
+      "step": 106,
+      "what": "lock",
+      "second": true
+     },
+     {
+      "step": 107,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act",
+    "pose_steps": 41
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 3,
+     "scores": [
+      0.002621106803417206
+     ],
+     "index": 0,
+     "uv": [
+      58.98620819627193,
+      54.22590446472168
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 5
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 5,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 10,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 1,
+     "scores": [
+      0.9981327652931213
+     ],
+     "index": 0,
+     "uv": [
+      60.56553248355263,
+      50.53708600997925
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 2
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 2,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 3,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": "lone candidate contradicts noun",
+    "first": {
+     "frame": 2,
+     "scores": [
+      0.9991080164909363
+     ],
+     "index": 0,
+     "uv": [
+      60.36082699424342,
+      50.30128765106201
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 3
+    },
+    "second": {
+     "frame": 36,
+     "scores": [
+      0.005774795543402433,
+      0.9997790455818176
+     ],
+     "index": 0,
+     "uv": [
+      115.86481462445175,
+      39.811726093292236
+     ],
+     "capture_step": 68,
+     "capture_frame": 34,
+     "delivered_step": 71
+    },
+    "turn_steps": 64,
+    "turn_end": "reached",
+    "events": [
+     {
+      "step": 3,
+      "what": "trigger",
+      "reason": "lone candidate contradicts noun"
+     },
+     {
+      "step": 67,
+      "what": "settled",
+      "p_hat": -0.35363826155662537,
+      "v_hat": 0.029661811888217926
+     },
+     {
+      "step": 71,
+      "what": "lock",
+      "second": true
+     },
+     {
+      "step": 74,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 2,
+     "scores": [
+      0.00442291097715497,
+      0.7981298565864563
+     ],
+     "index": 0,
+     "uv": [
+      52.32241553591009,
+      48.21861457824707
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 3
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 3,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 6,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 3,
+     "scores": [
+      0.03365619108080864,
+      0.8315724730491638
+     ],
+     "index": 1,
+     "uv": [
+      124.08430989583333,
+      49.64465284347534
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 5
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 5,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 12,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 3,
+     "scores": [
+      0.9998936653137207,
+      0.2711351215839386
+     ],
+     "index": 0,
+     "uv": [
+      46.60205506441886,
+      47.66154336929321
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 5
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 5,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 10,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 2,
+     "scores": [
+      0.999847412109375,
+      0.29092758893966675
+     ],
+     "index": 1,
+     "uv": [
+      115.6534573739035,
+      48.59821367263794
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 3
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 3,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 6,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": "lone candidate contradicts noun",
+    "first": {
+     "frame": 2,
+     "scores": [
+      0.0018342030234634876
+     ],
+     "index": 0,
+     "uv": [
+      58.79084001507675,
+      48.54174566268921
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 3
+    },
+    "second": {
+     "frame": 34,
+     "scores": [
+      0.0003697369247674942,
+      0.9985253214836121
+     ],
+     "index": 1,
+     "uv": [
+      105.66878255208333,
+      44.12635326385498
+     ],
+     "capture_step": 64,
+     "capture_frame": 32,
+     "delivered_step": 67
+    },
+    "turn_steps": 60,
+    "turn_end": "reached",
+    "events": [
+     {
+      "step": 3,
+      "what": "trigger",
+      "reason": "lone candidate contradicts noun"
+     },
+     {
+      "step": 63,
+      "what": "settled",
+      "p_hat": -0.34961992502212524,
+      "v_hat": -0.02777932956814766
+     },
+     {
+      "step": 67,
+      "what": "lock",
+      "second": true
+     },
+     {
+      "step": 70,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 2,
+     "scores": [
+      0.0019735009409487247
+     ],
+     "index": 0,
+     "uv": [
+      58.71766635827851,
+      48.277039527893066
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 3
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 3,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 6,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 3,
+     "scores": [
+      0.7591534852981567,
+      0.9910394549369812
+     ],
+     "index": 1,
+     "uv": [
+      45.714753803453945,
+      51.116859436035156
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 5
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 5,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 10,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 2,
+     "scores": [
+      0.7426289319992065,
+      0.9921385645866394
+     ],
+     "index": 0,
+     "uv": [
+      120.17794853344299,
+      39.79572296142578
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 3
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 3,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 6,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 2,
+     "scores": [
+      4.726496626972221e-05,
+      0.9957948923110962
+     ],
+     "index": 0,
+     "uv": [
+      47.7168182908443,
+      55.890625
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 4
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 4,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 7,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 2,
+     "scores": [
+      9.501514432486147e-05,
+      0.9944930076599121
+     ],
+     "index": 1,
+     "uv": [
+      120.1046206825658,
+      39.24868106842041
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 3
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 3,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 6,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": "lone candidate contradicts noun",
+    "first": {
+     "frame": 3,
+     "scores": [
+      0.9994655251502991
+     ],
+     "index": 0,
+     "uv": [
+      53.49829958196272,
+      49.10440444946289
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 5
+    },
+    "second": {
+     "frame": 35,
+     "scores": [
+      0.18242990970611572,
+      0.9998950958251953
+     ],
+     "index": 0,
+     "uv": [
+      104.06241433662281,
+      30.27908444404602
+     ],
+     "capture_step": 64,
+     "capture_frame": 32,
+     "delivered_step": 69
+    },
+    "turn_steps": 57,
+    "turn_end": "reached",
+    "events": [
+     {
+      "step": 5,
+      "what": "trigger",
+      "reason": "lone candidate contradicts noun"
+     },
+     {
+      "step": 62,
+      "what": "settled",
+      "p_hat": -0.3522314429283142,
+      "v_hat": 0.033669278025627136
+     },
+     {
+      "step": 69,
+      "what": "lock",
+      "second": true
+     },
+     {
+      "step": 74,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 1,
+     "scores": [
+      0.917266845703125
+     ],
+     "index": 0,
+     "uv": [
+      53.85897238212719,
+      50.043705463409424
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 2
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 2,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 3,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 1,
+     "scores": [
+      0.0016069585690274835,
+      0.87507563829422
+     ],
+     "index": 1,
+     "uv": [
+      125.56146347313596,
+      43.342045307159424
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 2
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 2,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 3,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 1,
+     "scores": [
+      0.0023178381379693747,
+      0.6943982243537903
+     ],
+     "index": 0,
+     "uv": [
+      54.138761821546055,
+      55.03984546661377
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 2
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 2,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 3,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": "lone candidate contradicts noun",
+    "first": {
+     "frame": 2,
+     "scores": [
+      0.9977952241897583
+     ],
+     "index": 0,
+     "uv": [
+      57.56873629385965,
+      51.975719928741455
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 4
+    },
+    "second": {
+     "frame": 36,
+     "scores": [
+      0.9998639822006226,
+      0.3122423589229584
+     ],
+     "index": 1,
+     "uv": [
+      104.95272238212719,
+      33.86218738555908
+     ],
+     "capture_step": 68,
+     "capture_frame": 34,
+     "delivered_step": 72
+    },
+    "turn_steps": 62,
+    "turn_end": "reached",
+    "events": [
+     {
+      "step": 4,
+      "what": "trigger",
+      "reason": "lone candidate contradicts noun"
+     },
+     {
+      "step": 66,
+      "what": "settled",
+      "p_hat": -0.35093793272972107,
+      "v_hat": 0.040130533277988434
+     },
+     {
+      "step": 72,
+      "what": "lock",
+      "second": true
+     },
+     {
+      "step": 75,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 1,
+     "scores": [
+      0.9978432655334473
+     ],
+     "index": 0,
+     "uv": [
+      57.51240405701754,
+      51.64359378814697
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 2
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 2,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 3,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 2,
+     "scores": [
+      0.0032426512334495783,
+      0.9779625535011292
+     ],
+     "index": 1,
+     "uv": [
+      121.84377569901316,
+      41.64505672454834
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 3
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 3,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 6,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 1,
+     "scores": [
+      0.001066125463694334,
+      0.9614630937576294
+     ],
+     "index": 0,
+     "uv": [
+      47.774504009046055,
+      41.106228828430176
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 2
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 2,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 3,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 2,
+     "scores": [
+      0.008231678046286106,
+      0.997529923915863
+     ],
+     "index": 1,
+     "uv": [
+      50.166666666666664,
+      47.00514459609985
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 4
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 4,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 7,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 1,
+     "scores": [
+      0.006883131340146065,
+      0.9710614085197449
+     ],
+     "index": 0,
+     "uv": [
+      121.90184690241227,
+      52.52582597732544
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 2
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 2,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 3,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 2,
+     "scores": [
+      0.010997076518833637,
+      0.23302704095840454
+     ],
+     "index": 0,
+     "uv": [
+      51.464792351973685,
+      47.1977915763855
+     ],
+     "capture_step": 2,
+     "capture_frame": 1,
+     "delivered_step": 4
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 4,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 5,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 3,
+     "scores": [
+      0.0018737136851996183,
+      0.712797999382019
+     ],
+     "index": 1,
+     "uv": [
+      125.49721594024123,
+      35.075148820877075
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 5
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 5,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 10,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 1,
+     "scores": [
+      0.13165327906608582,
+      0.9966739416122437
+     ],
+     "index": 1,
+     "uv": [
+      51.66571580317982,
+      38.820815086364746
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 2
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 2,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 3,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 2,
+     "scores": [
+      0.17751666903495789,
+      0.9935150146484375
+     ],
+     "index": 0,
+     "uv": [
+      123.31966145833333,
+      46.379631996154785
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 3
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 3,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 6,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": "lone candidate contradicts noun",
+    "first": {
+     "frame": 2,
+     "scores": [
+      0.00038196879904717207
+     ],
+     "index": 0,
+     "uv": [
+      55.69598924067982,
+      42.67674160003662
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 3
+    },
+    "second": {
+     "frame": 57,
+     "scores": [
+      0.002727604005485773,
+      0.9436894059181213
+     ],
+     "index": 1,
+     "uv": [
+      108.69665741502193,
+      34.89893198013306
+     ],
+     "capture_step": 110,
+     "capture_frame": 55,
+     "delivered_step": 113
+    },
+    "turn_steps": 61,
+    "turn_end": "reached",
+    "events": [
+     {
+      "step": 3,
+      "what": "trigger",
+      "reason": "lone candidate contradicts noun"
+     },
+     {
+      "step": 48,
+      "what": "pose_reached",
+      "pose_steps": 45
+     },
+     {
+      "step": 109,
+      "what": "settled",
+      "p_hat": -0.3489646315574646,
+      "v_hat": -0.043583083897829056
+     },
+     {
+      "step": 113,
+      "what": "lock",
+      "second": true
+     },
+     {
+      "step": 116,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act",
+    "pose_steps": 45
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 1,
+     "scores": [
+      0.000760772789362818
+     ],
+     "index": 0,
+     "uv": [
+      56.248595120614034,
+      42.478116512298584
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 2
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 2,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 3,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 3,
+     "scores": [
+      0.002157016657292843,
+      0.9997918009757996
+     ],
+     "index": 0,
+     "uv": [
+      118.90209532620614,
+      38.900272846221924
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 5
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 5,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 10,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 2,
+     "scores": [
+      0.0003756077494472265,
+      0.9998416900634766
+     ],
+     "index": 1,
+     "uv": [
+      49.834309895833336,
+      52.701366901397705
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 4
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 4,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 7,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 2,
+     "scores": [
+      0.0013448187382891774,
+      0.99845290184021
+     ],
+     "index": 1,
+     "uv": [
+      116.79216351425438,
+      48.255109786987305
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 4
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 4,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 7,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 3,
+     "scores": [
+      0.009370777755975723,
+      0.9954211115837097
+     ],
+     "index": 0,
+     "uv": [
+      44.68498577987938,
+      52.20846700668335
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 5
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 5,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 10,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 2,
+     "scores": [
+      0.9979167580604553
+     ],
+     "index": 0,
+     "uv": [
+      49.93796258223684,
+      53.47374868392944
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 4
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 4,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 7,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": "lone candidate contradicts noun",
+    "first": {
+     "frame": 1,
+     "scores": [
+      0.9997777342796326
+     ],
+     "index": 0,
+     "uv": [
+      49.88920727110746,
+      53.458054542541504
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 2
+    },
+    "second": {
+     "frame": 53,
+     "scores": [
+      0.9995517134666443,
+      0.015623785555362701
+     ],
+     "index": 1,
+     "uv": [
+      102.55614377741227,
+      38.85914707183838
+     ],
+     "capture_step": 104,
+     "capture_frame": 52,
+     "delivered_step": 106
+    },
+    "turn_steps": 53,
+    "turn_end": "reached",
+    "events": [
+     {
+      "step": 2,
+      "what": "trigger",
+      "reason": "lone candidate contradicts noun"
+     },
+     {
+      "step": 49,
+      "what": "pose_reached",
+      "pose_steps": 47
+     },
+     {
+      "step": 102,
+      "what": "settled",
+      "p_hat": -0.34955909848213196,
+      "v_hat": 0.03364323824644089
+     },
+     {
+      "step": 106,
+      "what": "lock",
+      "second": true
+     },
+     {
+      "step": 107,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act",
+    "pose_steps": 47
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 2,
+     "scores": [
+      0.41260120272636414,
+      0.25661522150039673
+     ],
+     "index": 1,
+     "uv": [
+      124.01650733278508,
+      30.17424440383911
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 3
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 3,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 6,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 2,
+     "scores": [
+      0.7611396312713623,
+      0.7823370099067688
+     ],
+     "index": 1,
+     "uv": [
+      123.60220497532895,
+      30.244359493255615
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 4
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 4,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 7,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 2,
+     "scores": [
+      0.999803364276886
+     ],
+     "index": 0,
+     "uv": [
+      61.918272854989034,
+      51.47949409484863
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 4
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 4,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 7,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": "lone candidate contradicts noun",
+    "first": {
+     "frame": 2,
+     "scores": [
+      0.9995073080062866
+     ],
+     "index": 0,
+     "uv": [
+      61.81703587582237,
+      51.47966146469116
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 4
+    },
+    "second": {
+     "frame": 34,
+     "scores": [
+      0.0007320232107304037,
+      0.9999616146087646
+     ],
+     "index": 0,
+     "uv": [
+      106.51192434210526,
+      36.958362102508545
+     ],
+     "capture_step": 64,
+     "capture_frame": 32,
+     "delivered_step": 68
+    },
+    "turn_steps": 59,
+    "turn_end": "reached",
+    "events": [
+     {
+      "step": 4,
+      "what": "trigger",
+      "reason": "lone candidate contradicts noun"
+     },
+     {
+      "step": 63,
+      "what": "settled",
+      "p_hat": -0.3507818281650543,
+      "v_hat": 0.0013752784579992294
+     },
+     {
+      "step": 68,
+      "what": "lock",
+      "second": true
+     },
+     {
+      "step": 71,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 3,
+     "scores": [
+      1.688092561380472e-05,
+      0.21990324556827545
+     ],
+     "index": 1,
+     "uv": [
+      125.28113863760964,
+      41.82349443435669
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 5
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 5,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 10,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 2,
+     "scores": [
+      0.2755807042121887,
+      0.4420565664768219
+     ],
+     "index": 0,
+     "uv": [
+      49.11218047560307,
+      50.49454402923584
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 4
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 4,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 7,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 1,
+     "scores": [
+      0.999752938747406
+     ],
+     "index": 0,
+     "uv": [
+      56.672688802083336,
+      47.577982902526855
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 2
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 2,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 3,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": "lone candidate contradicts noun",
+    "first": {
+     "frame": 2,
+     "scores": [
+      0.9998243451118469
+     ],
+     "index": 0,
+     "uv": [
+      56.28636410361842,
+      48.119866371154785
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 3
+    },
+    "second": {
+     "frame": 32,
+     "scores": [
+      0.004006529692560434,
+      0.9994720816612244
+     ],
+     "index": 0,
+     "uv": [
+      110.4849917763158,
+      41.01417541503906
+     ],
+     "capture_step": 60,
+     "capture_frame": 30,
+     "delivered_step": 63
+    },
+    "turn_steps": 55,
+    "turn_end": "reached",
+    "events": [
+     {
+      "step": 3,
+      "what": "trigger",
+      "reason": "lone candidate contradicts noun"
+     },
+     {
+      "step": 58,
+      "what": "settled",
+      "p_hat": -0.35147735476493835,
+      "v_hat": -0.004336711950600147
+     },
+     {
+      "step": 63,
+      "what": "lock",
+      "second": true
+     },
+     {
+      "step": 66,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": "lone candidate contradicts noun",
+    "first": {
+     "frame": 2,
+     "scores": [
+      0.0005810160655528307
+     ],
+     "index": 0,
+     "uv": [
+      62.95176295230263,
+      41.679388999938965
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 3
+    },
+    "second": {
+     "frame": 56,
+     "scores": [
+      0.000571609300095588,
+      0.6518307328224182
+     ],
+     "index": 1,
+     "uv": [
+      105.2956757127193,
+      33.512521743774414
+     ],
+     "capture_step": 108,
+     "capture_frame": 54,
+     "delivered_step": 111
+    },
+    "turn_steps": 59,
+    "turn_end": "reached",
+    "events": [
+     {
+      "step": 3,
+      "what": "trigger",
+      "reason": "lone candidate contradicts noun"
+     },
+     {
+      "step": 48,
+      "what": "pose_reached",
+      "pose_steps": 45
+     },
+     {
+      "step": 107,
+      "what": "settled",
+      "p_hat": -0.3528660237789154,
+      "v_hat": 0.02553269825875759
+     },
+     {
+      "step": 111,
+      "what": "lock",
+      "second": true
+     },
+     {
+      "step": 114,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act",
+    "pose_steps": 45
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 1,
+     "scores": [
+      0.0002091186324832961
+     ],
+     "index": 0,
+     "uv": [
+      62.88822214226974,
+      41.65494441986084
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 2
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 2,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 3,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 1,
+     "scores": [
+      0.9988622665405273,
+      0.6788070797920227
+     ],
+     "index": 0,
+     "uv": [
+      47.39249246162281,
+      44.017043590545654
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 2
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 2,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 3,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 3,
+     "scores": [
+      0.9996035695075989,
+      0.738662600517273
+     ],
+     "index": 1,
+     "uv": [
+      125.90561609100877,
+      43.57562494277954
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 5
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 5,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 10,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 2,
+     "scores": [
+      0.03669028356671333,
+      0.9714992046356201
+     ],
+     "index": 1,
+     "uv": [
+      121.33596319901316,
+      43.96802997589111
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 4
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 4,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 7,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 1,
+     "scores": [
+      0.0404614582657814,
+      0.9489380121231079
+     ],
+     "index": 0,
+     "uv": [
+      48.633831894188596,
+      45.26028823852539
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 2
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 2,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 3,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 1,
+     "scores": [
+      0.9997757077217102
+     ],
+     "index": 0,
+     "uv": [
+      57.7206388774671,
+      51.12039566040039
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 2
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 2,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 3,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": "lone candidate contradicts noun",
+    "first": {
+     "frame": 3,
+     "scores": [
+      0.9995545744895935
+     ],
+     "index": 0,
+     "uv": [
+      57.652489377741226,
+      51.632015228271484
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 5
+    },
+    "second": {
+     "frame": 61,
+     "scores": [
+      0.01820448972284794,
+      0.9999146461486816
+     ],
+     "index": 0,
+     "uv": [
+      106.20745100054825,
+      39.13910102844238
+     ],
+     "capture_step": 116,
+     "capture_frame": 58,
+     "delivered_step": 121
+    },
+    "turn_steps": 66,
+    "turn_end": "reached",
+    "events": [
+     {
+      "step": 5,
+      "what": "trigger",
+      "reason": "lone candidate contradicts noun"
+     },
+     {
+      "step": 48,
+      "what": "pose_reached",
+      "pose_steps": 43
+     },
+     {
+      "step": 114,
+      "what": "settled",
+      "p_hat": -0.35203805565834045,
+      "v_hat": 0.0055669452995061874
+     },
+     {
+      "step": 121,
+      "what": "lock",
+      "second": true
+     },
+     {
+      "step": 126,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act",
+    "pose_steps": 43
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 1,
+     "scores": [
+      0.0008300062618218362,
+      0.9983887672424316
+     ],
+     "index": 0,
+     "uv": [
+      48.33025373492325,
+      50.87973499298096
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 2
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 2,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 3,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 2,
+     "scores": [
+      0.0010000645415857434,
+      0.9520347714424133
+     ],
+     "index": 1,
+     "uv": [
+      119.2920350191886,
+      44.61505603790283
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 4
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 4,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 7,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 3,
+     "scores": [
+      0.9997201561927795,
+      0.08353227376937866
+     ],
+     "index": 0,
+     "uv": [
+      52.47581722861842,
+      59.688457012176514
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 5
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 5,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 10,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 1,
+     "scores": [
+      0.9141400456428528,
+      0.3416734039783478
+     ],
+     "index": 1,
+     "uv": [
+      124.39111328125,
+      49.60335111618042
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 2
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 2,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 3,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 1,
+     "scores": [
+      0.006279041990637779,
+      0.7207320332527161
+     ],
+     "index": 0,
+     "uv": [
+      45.8027129591557,
+      47.79288148880005
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 2
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 2,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 3,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 2,
+     "scores": [
+      0.00700591504573822,
+      0.7584854364395142
+     ],
+     "index": 1,
+     "uv": [
+      120.10782449287281,
+      55.54555130004883
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 4
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 4,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 7,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": "lone candidate contradicts noun",
+    "first": {
+     "frame": 3,
+     "scores": [
+      0.9999020099639893
+     ],
+     "index": 0,
+     "uv": [
+      63.09762198464912,
+      59.98905324935913
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 5
+    },
+    "second": {
+     "frame": 37,
+     "scores": [
+      0.9998250603675842,
+      0.0017393220914527774
+     ],
+     "index": 1,
+     "uv": [
+      103.82608621162281,
+      39.011818408966064
+     ],
+     "capture_step": 68,
+     "capture_frame": 34,
+     "delivered_step": 73
+    },
+    "turn_steps": 61,
+    "turn_end": "reached",
+    "events": [
+     {
+      "step": 5,
+      "what": "trigger",
+      "reason": "lone candidate contradicts noun"
+     },
+     {
+      "step": 66,
+      "what": "settled",
+      "p_hat": -0.3476771414279938,
+      "v_hat": -0.003217184916138649
+     },
+     {
+      "step": 73,
+      "what": "lock",
+      "second": true
+     },
+     {
+      "step": 78,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 2,
+     "scores": [
+      0.9984006285667419
+     ],
+     "index": 0,
+     "uv": [
+      62.95216557017544,
+      60.362099170684814
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 4
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 4,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 7,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 2,
+     "scores": [
+      0.008555762469768524,
+      0.8818995952606201
+     ],
+     "index": 0,
+     "uv": [
+      47.78453090734649,
+      44.140180587768555
+     ],
+     "capture_step": 0,
+     "capture_frame": 0,
+     "delivered_step": 3
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 3,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 6,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   },
+   {
+    "trigger": null,
+    "first": {
+     "frame": 2,
+     "scores": [
+      0.0196305513381958,
+      0.9059971570968628
+     ],
+     "index": 1,
+     "uv": [
+      123.48742461622807,
+      49.47342491149902
+     ],
+     "capture_step": 2,
+     "capture_frame": 1,
+     "delivered_step": 4
+    },
+    "second": null,
+    "turn_steps": null,
+    "turn_end": null,
+    "events": [
+     {
+      "step": 4,
+      "what": "lock",
+      "second": false
+     },
+     {
+      "step": 5,
+      "what": "release",
+      "reason": "fresh estimate"
+     }
+    ],
+    "final": "act"
+   }
+  ],
+  "timing": "q28",
+  "stale_first": "abstain",
+  "size_rng": true,
+  "clear": "raise",
+  "ret": false,
+  "recover": false,
+  "stay": false,
+  "timing_audit": {
+   "lock_step": [
+    4,
+    5,
+    106,
+    5,
+    2,
+    71,
+    3,
+    5,
+    5,
+    3,
+    67,
+    3,
+    5,
+    3,
+    4,
+    3,
+    69,
+    2,
+    2,
+    2,
+    72,
+    2,
+    3,
+    2,
+    4,
+    2,
+    4,
+    5,
+    2,
+    3,
+    113,
+    2,
+    5,
+    4,
+    4,
+    5,
+    4,
+    106,
+    3,
+    4,
+    4,
+    68,
+    5,
+    4,
+    2,
+    63,
+    111,
+    2,
+    2,
+    5,
+    4,
+    2,
+    2,
+    121,
+    2,
+    4,
+    5,
+    2,
+    2,
+    4,
+    73,
+    4,
+    3,
+    4
+   ],
+   "drive_pre": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "drive_stale": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "releases": [
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "releases_stale": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first_drive": [
+    -1,
+    10,
+    107,
+    10,
+    3,
+    74,
+    6,
+    12,
+    10,
+    6,
+    70,
+    6,
+    10,
+    6,
+    7,
+    6,
+    74,
+    3,
+    3,
+    3,
+    75,
+    3,
+    6,
+    3,
+    7,
+    3,
+    5,
+    10,
+    3,
+    6,
+    116,
+    3,
+    10,
+    7,
+    7,
+    10,
+    7,
+    107,
+    6,
+    7,
+    7,
+    71,
+    10,
+    7,
+    3,
+    66,
+    114,
+    3,
+    3,
+    10,
+    7,
+    3,
+    3,
+    126,
+    3,
+    7,
+    10,
+    3,
+    3,
+    7,
+    78,
+    7,
+    6,
+    5
+   ]
+  },
+  "timing_audit_summary": {
+   "expert_drive_steps_before_first_decision_mean": 0.0,
+   "expert_drive_steps_without_estimate_since_lock_mean": 0.0,
+   "envs_with_stale_drive": 0,
+   "releases_stale": 0,
+   "releases": 63,
+   "first_drive_step_median": 7.0
+  },
+  "selection": "learned",
+  "matched_size": true,
+  "first_estimate": [
+   null,
+   1,
+   null,
+   1,
+   1,
+   null,
+   1,
+   0,
+   1,
+   0,
+   null,
+   1,
+   1,
+   0,
+   1,
+   0,
+   null,
+   1,
+   0,
+   1,
+   null,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   null,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   null,
+   0,
+   0,
+   1,
+   null,
+   0,
+   1,
+   1,
+   null,
+   null,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   null,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   null,
+   1,
+   1,
+   0
+  ],
+  "decisions": [
+   {
+    "frame": 2,
+    "scores": [
+     0.9998855590820312,
+     0.140537828207016
+    ],
+    "index": 1,
+    "uv": [
+     126.00137061403508,
+     51.1899356842041
+    ]
+   },
+   {
+    "frame": 3,
+    "scores": [
+     0.9999130964279175,
+     0.41962769627571106
+    ],
+    "index": 0,
+    "uv": [
+     54.552682976973685,
+     49.15822887420654
+    ]
+   },
+   {
+    "frame": 53,
+    "scores": [
+     0.0013832985423505306,
+     0.9996627569198608
+    ],
+    "index": 1,
+    "uv": [
+     108.73575418037281,
+     44.50746726989746
+    ]
+   },
+   {
+    "frame": 3,
+    "scores": [
+     0.002621106803417206
+    ],
+    "index": 0,
+    "uv": [
+     58.98620819627193,
+     54.22590446472168
+    ]
+   },
+   {
+    "frame": 1,
+    "scores": [
+     0.9981327652931213
+    ],
+    "index": 0,
+    "uv": [
+     60.56553248355263,
+     50.53708600997925
+    ]
+   },
+   {
+    "frame": 36,
+    "scores": [
+     0.005774795543402433,
+     0.9997790455818176
+    ],
+    "index": 0,
+    "uv": [
+     115.86481462445175,
+     39.811726093292236
+    ]
+   },
+   {
+    "frame": 2,
+    "scores": [
+     0.00442291097715497,
+     0.7981298565864563
+    ],
+    "index": 0,
+    "uv": [
+     52.32241553591009,
+     48.21861457824707
+    ]
+   },
+   {
+    "frame": 3,
+    "scores": [
+     0.03365619108080864,
+     0.8315724730491638
+    ],
+    "index": 1,
+    "uv": [
+     124.08430989583333,
+     49.64465284347534
+    ]
+   },
+   {
+    "frame": 3,
+    "scores": [
+     0.9998936653137207,
+     0.2711351215839386
+    ],
+    "index": 0,
+    "uv": [
+     46.60205506441886,
+     47.66154336929321
+    ]
+   },
+   {
+    "frame": 2,
+    "scores": [
+     0.999847412109375,
+     0.29092758893966675
+    ],
+    "index": 1,
+    "uv": [
+     115.6534573739035,
+     48.59821367263794
+    ]
+   },
+   {
+    "frame": 34,
+    "scores": [
+     0.0003697369247674942,
+     0.9985253214836121
+    ],
+    "index": 1,
+    "uv": [
+     105.66878255208333,
+     44.12635326385498
+    ]
+   },
+   {
+    "frame": 2,
+    "scores": [
+     0.0019735009409487247
+    ],
+    "index": 0,
+    "uv": [
+     58.71766635827851,
+     48.277039527893066
+    ]
+   },
+   {
+    "frame": 3,
+    "scores": [
+     0.7591534852981567,
+     0.9910394549369812
+    ],
+    "index": 1,
+    "uv": [
+     45.714753803453945,
+     51.116859436035156
+    ]
+   },
+   {
+    "frame": 2,
+    "scores": [
+     0.7426289319992065,
+     0.9921385645866394
+    ],
+    "index": 0,
+    "uv": [
+     120.17794853344299,
+     39.79572296142578
+    ]
+   },
+   {
+    "frame": 2,
+    "scores": [
+     4.726496626972221e-05,
+     0.9957948923110962
+    ],
+    "index": 0,
+    "uv": [
+     47.7168182908443,
+     55.890625
+    ]
+   },
+   {
+    "frame": 2,
+    "scores": [
+     9.501514432486147e-05,
+     0.9944930076599121
+    ],
+    "index": 1,
+    "uv": [
+     120.1046206825658,
+     39.24868106842041
+    ]
+   },
+   {
+    "frame": 35,
+    "scores": [
+     0.18242990970611572,
+     0.9998950958251953
+    ],
+    "index": 0,
+    "uv": [
+     104.06241433662281,
+     30.27908444404602
+    ]
+   },
+   {
+    "frame": 1,
+    "scores": [
+     0.917266845703125
+    ],
+    "index": 0,
+    "uv": [
+     53.85897238212719,
+     50.043705463409424
+    ]
+   },
+   {
+    "frame": 1,
+    "scores": [
+     0.0016069585690274835,
+     0.87507563829422
+    ],
+    "index": 1,
+    "uv": [
+     125.56146347313596,
+     43.342045307159424
+    ]
+   },
+   {
+    "frame": 1,
+    "scores": [
+     0.0023178381379693747,
+     0.6943982243537903
+    ],
+    "index": 0,
+    "uv": [
+     54.138761821546055,
+     55.03984546661377
+    ]
+   },
+   {
+    "frame": 36,
+    "scores": [
+     0.9998639822006226,
+     0.3122423589229584
+    ],
+    "index": 1,
+    "uv": [
+     104.95272238212719,
+     33.86218738555908
+    ]
+   },
+   {
+    "frame": 1,
+    "scores": [
+     0.9978432655334473
+    ],
+    "index": 0,
+    "uv": [
+     57.51240405701754,
+     51.64359378814697
+    ]
+   },
+   {
+    "frame": 2,
+    "scores": [
+     0.0032426512334495783,
+     0.9779625535011292
+    ],
+    "index": 1,
+    "uv": [
+     121.84377569901316,
+     41.64505672454834
+    ]
+   },
+   {
+    "frame": 1,
+    "scores": [
+     0.001066125463694334,
+     0.9614630937576294
+    ],
+    "index": 0,
+    "uv": [
+     47.774504009046055,
+     41.106228828430176
+    ]
+   },
+   {
+    "frame": 2,
+    "scores": [
+     0.008231678046286106,
+     0.997529923915863
+    ],
+    "index": 1,
+    "uv": [
+     50.166666666666664,
+     47.00514459609985
+    ]
+   },
+   {
+    "frame": 1,
+    "scores": [
+     0.006883131340146065,
+     0.9710614085197449
+    ],
+    "index": 0,
+    "uv": [
+     121.90184690241227,
+     52.52582597732544
+    ]
+   },
+   {
+    "frame": 2,
+    "scores": [
+     0.010997076518833637,
+     0.23302704095840454
+    ],
+    "index": 0,
+    "uv": [
+     51.464792351973685,
+     47.1977915763855
+    ]
+   },
+   {
+    "frame": 3,
+    "scores": [
+     0.0018737136851996183,
+     0.712797999382019
+    ],
+    "index": 1,
+    "uv": [
+     125.49721594024123,
+     35.075148820877075
+    ]
+   },
+   {
+    "frame": 1,
+    "scores": [
+     0.13165327906608582,
+     0.9966739416122437
+    ],
+    "index": 1,
+    "uv": [
+     51.66571580317982,
+     38.820815086364746
+    ]
+   },
+   {
+    "frame": 2,
+    "scores": [
+     0.17751666903495789,
+     0.9935150146484375
+    ],
+    "index": 0,
+    "uv": [
+     123.31966145833333,
+     46.379631996154785
+    ]
+   },
+   {
+    "frame": 57,
+    "scores": [
+     0.002727604005485773,
+     0.9436894059181213
+    ],
+    "index": 1,
+    "uv": [
+     108.69665741502193,
+     34.89893198013306
+    ]
+   },
+   {
+    "frame": 1,
+    "scores": [
+     0.000760772789362818
+    ],
+    "index": 0,
+    "uv": [
+     56.248595120614034,
+     42.478116512298584
+    ]
+   },
+   {
+    "frame": 3,
+    "scores": [
+     0.002157016657292843,
+     0.9997918009757996
+    ],
+    "index": 0,
+    "uv": [
+     118.90209532620614,
+     38.900272846221924
+    ]
+   },
+   {
+    "frame": 2,
+    "scores": [
+     0.0003756077494472265,
+     0.9998416900634766
+    ],
+    "index": 1,
+    "uv": [
+     49.834309895833336,
+     52.701366901397705
+    ]
+   },
+   {
+    "frame": 2,
+    "scores": [
+     0.0013448187382891774,
+     0.99845290184021
+    ],
+    "index": 1,
+    "uv": [
+     116.79216351425438,
+     48.255109786987305
+    ]
+   },
+   {
+    "frame": 3,
+    "scores": [
+     0.009370777755975723,
+     0.9954211115837097
+    ],
+    "index": 0,
+    "uv": [
+     44.68498577987938,
+     52.20846700668335
+    ]
+   },
+   {
+    "frame": 2,
+    "scores": [
+     0.9979167580604553
+    ],
+    "index": 0,
+    "uv": [
+     49.93796258223684,
+     53.47374868392944
+    ]
+   },
+   {
+    "frame": 53,
+    "scores": [
+     0.9995517134666443,
+     0.015623785555362701
+    ],
+    "index": 1,
+    "uv": [
+     102.55614377741227,
+     38.85914707183838
+    ]
+   },
+   {
+    "frame": 2,
+    "scores": [
+     0.41260120272636414,
+     0.25661522150039673
+    ],
+    "index": 1,
+    "uv": [
+     124.01650733278508,
+     30.17424440383911
+    ]
+   },
+   {
+    "frame": 2,
+    "scores": [
+     0.7611396312713623,
+     0.7823370099067688
+    ],
+    "index": 1,
+    "uv": [
+     123.60220497532895,
+     30.244359493255615
+    ]
+   },
+   {
+    "frame": 2,
+    "scores": [
+     0.999803364276886
+    ],
+    "index": 0,
+    "uv": [
+     61.918272854989034,
+     51.47949409484863
+    ]
+   },
+   {
+    "frame": 34,
+    "scores": [
+     0.0007320232107304037,
+     0.9999616146087646
+    ],
+    "index": 0,
+    "uv": [
+     106.51192434210526,
+     36.958362102508545
+    ]
+   },
+   {
+    "frame": 3,
+    "scores": [
+     1.688092561380472e-05,
+     0.21990324556827545
+    ],
+    "index": 1,
+    "uv": [
+     125.28113863760964,
+     41.82349443435669
+    ]
+   },
+   {
+    "frame": 2,
+    "scores": [
+     0.2755807042121887,
+     0.4420565664768219
+    ],
+    "index": 0,
+    "uv": [
+     49.11218047560307,
+     50.49454402923584
+    ]
+   },
+   {
+    "frame": 1,
+    "scores": [
+     0.999752938747406
+    ],
+    "index": 0,
+    "uv": [
+     56.672688802083336,
+     47.577982902526855
+    ]
+   },
+   {
+    "frame": 32,
+    "scores": [
+     0.004006529692560434,
+     0.9994720816612244
+    ],
+    "index": 0,
+    "uv": [
+     110.4849917763158,
+     41.01417541503906
+    ]
+   },
+   {
+    "frame": 56,
+    "scores": [
+     0.000571609300095588,
+     0.6518307328224182
+    ],
+    "index": 1,
+    "uv": [
+     105.2956757127193,
+     33.512521743774414
+    ]
+   },
+   {
+    "frame": 1,
+    "scores": [
+     0.0002091186324832961
+    ],
+    "index": 0,
+    "uv": [
+     62.88822214226974,
+     41.65494441986084
+    ]
+   },
+   {
+    "frame": 1,
+    "scores": [
+     0.9988622665405273,
+     0.6788070797920227
+    ],
+    "index": 0,
+    "uv": [
+     47.39249246162281,
+     44.017043590545654
+    ]
+   },
+   {
+    "frame": 3,
+    "scores": [
+     0.9996035695075989,
+     0.738662600517273
+    ],
+    "index": 1,
+    "uv": [
+     125.90561609100877,
+     43.57562494277954
+    ]
+   },
+   {
+    "frame": 2,
+    "scores": [
+     0.03669028356671333,
+     0.9714992046356201
+    ],
+    "index": 1,
+    "uv": [
+     121.33596319901316,
+     43.96802997589111
+    ]
+   },
+   {
+    "frame": 1,
+    "scores": [
+     0.0404614582657814,
+     0.9489380121231079
+    ],
+    "index": 0,
+    "uv": [
+     48.633831894188596,
+     45.26028823852539
+    ]
+   },
+   {
+    "frame": 1,
+    "scores": [
+     0.9997757077217102
+    ],
+    "index": 0,
+    "uv": [
+     57.7206388774671,
+     51.12039566040039
+    ]
+   },
+   {
+    "frame": 61,
+    "scores": [
+     0.01820448972284794,
+     0.9999146461486816
+    ],
+    "index": 0,
+    "uv": [
+     106.20745100054825,
+     39.13910102844238
+    ]
+   },
+   {
+    "frame": 1,
+    "scores": [
+     0.0008300062618218362,
+     0.9983887672424316
+    ],
+    "index": 0,
+    "uv": [
+     48.33025373492325,
+     50.87973499298096
+    ]
+   },
+   {
+    "frame": 2,
+    "scores": [
+     0.0010000645415857434,
+     0.9520347714424133
+    ],
+    "index": 1,
+    "uv": [
+     119.2920350191886,
+     44.61505603790283
+    ]
+   },
+   {
+    "frame": 3,
+    "scores": [
+     0.9997201561927795,
+     0.08353227376937866
+    ],
+    "index": 0,
+    "uv": [
+     52.47581722861842,
+     59.688457012176514
+    ]
+   },
+   {
+    "frame": 1,
+    "scores": [
+     0.9141400456428528,
+     0.3416734039783478
+    ],
+    "index": 1,
+    "uv": [
+     124.39111328125,
+     49.60335111618042
+    ]
+   },
+   {
+    "frame": 1,
+    "scores": [
+     0.006279041990637779,
+     0.7207320332527161
+    ],
+    "index": 0,
+    "uv": [
+     45.8027129591557,
+     47.79288148880005
+    ]
+   },
+   {
+    "frame": 2,
+    "scores": [
+     0.00700591504573822,
+     0.7584854364395142
+    ],
+    "index": 1,
+    "uv": [
+     120.10782449287281,
+     55.54555130004883
+    ]
+   },
+   {
+    "frame": 37,
+    "scores": [
+     0.9998250603675842,
+     0.0017393220914527774
+    ],
+    "index": 1,
+    "uv": [
+     103.82608621162281,
+     39.011818408966064
+    ]
+   },
+   {
+    "frame": 2,
+    "scores": [
+     0.9984006285667419
+    ],
+    "index": 0,
+    "uv": [
+     62.95216557017544,
+     60.362099170684814
+    ]
+   },
+   {
+    "frame": 2,
+    "scores": [
+     0.008555762469768524,
+     0.8818995952606201
+    ],
+    "index": 0,
+    "uv": [
+     47.78453090734649,
+     44.140180587768555
+    ]
+   },
+   {
+    "frame": 2,
+    "scores": [
+     0.0196305513381958,
+     0.9059971570968628
+    ],
+    "index": 1,
+    "uv": [
+     123.48742461622807,
+     49.47342491149902
+    ]
+   }
+  ],
+  "select_times": [
+   [
+    19,
+    238.49935084581375
+   ],
+   [
+    14,
+    70.99005579948425
+   ],
+   [
+    15,
+    79.06664162874222
+   ],
+   [
+    2,
+    27.402155101299286
+   ],
+   [
+    14,
+    76.02068781852722
+   ],
+   [
+    1,
+    30.755676329135895
+   ],
+   [
+    1,
+    11.590078473091125
+   ],
+   [
+    1,
+    11.17001473903656
+   ],
+   [
+    1,
+    13.318829238414764
+   ],
+   [
+    1,
+    9.561590850353241
+   ],
+   [
+    1,
+    9.153425693511963
+   ],
+   [
+    1,
+    6.298363208770752
+   ],
+   [
+    2,
+    18.991656601428986
+   ],
+   [
+    1,
+    9.994439780712128
+   ],
+   [
+    1,
+    11.177338659763336
+   ],
+   [
+    1,
+    11.465296149253845
+   ]
+  ],
+  "relay": null,
+  "challenge": "shape",
+  "mirror": false,
+  "repeat": false,
+  "lower": false,
+  "pair": true,
+  "hand_rate_limit": true,
+  "vla_img_noise": false,
+  "num_envs": 64,
+  "noise": true,
+  "seed": 10800,
+  "light": 500.0,
+  "export": "output/deploy/v17b5400",
+  "hue_tol": 22.0
+ },
+ "episodes": [
+  {
+   "env": 0,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.058,
+      0.058,
+      0.052
+     ],
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ],
+     "half_h": 0.026,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.029,
+      0.052
+     ],
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ],
+     "half_h": 0.026,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "red",
+     "hue": 0.0,
+     "rgb": [
+      0.8,
+      0.12,
+      0.12
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the cyan block on the red plate",
+   "pos": {
+    "o0": [
+     0.3635405866571977,
+     -0.3611449297403187
+    ],
+    "o1": [
+     0.3600588472755429,
+     0.07843721021498679
+    ],
+    "p0": [
+     0.3270443462616831,
+     -0.14184758528010394
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 0,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": false,
+   "fell": false,
+   "other_moved": false,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": false,
+   "dropped": false,
+   "first_lifted": -1,
+   "on_plate_ever": [],
+   "reached": false
+  },
+  {
+   "env": 1,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.058,
+      0.058,
+      0.052
+     ],
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ],
+     "half_h": 0.026,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.029,
+      0.052
+     ],
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ],
+     "half_h": 0.026,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "red",
+     "hue": 0.0,
+     "rgb": [
+      0.8,
+      0.12,
+      0.12
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "put the cyan cylinder on the red plate",
+   "pos": {
+    "o0": [
+     0.3635405866571977,
+     -0.3611449297403187
+    ],
+    "o1": [
+     0.3600588472755429,
+     0.07843721021498679
+    ],
+    "p0": [
+     0.3270443462616831,
+     -0.14184758528010394
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 0,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 2.759999990463257,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 2,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.027,
+      0.058
+     ],
+     "colour": "blue",
+     "hue": 228.0,
+     "rgb": [
+      0.12,
+      0.256,
+      0.8
+     ],
+     "half_h": 0.029,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.054,
+      0.054,
+      0.058
+     ],
+     "colour": "blue",
+     "hue": 228.0,
+     "rgb": [
+      0.12,
+      0.256,
+      0.8
+     ],
+     "half_h": 0.029,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "green",
+     "hue": 120.0,
+     "rgb": [
+      0.12,
+      0.8,
+      0.12
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the blue cylinder on the green plate",
+   "pos": {
+    "o0": [
+     0.3200839644243636,
+     -0.35423421606246097
+    ],
+    "o1": [
+     0.3526189200163785,
+     0.07676030756666936
+    ],
+    "p0": [
+     0.3911526805464437,
+     -0.13370855429948067
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 1,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": false,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 3.4000000953674316,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 3,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.027,
+      0.058
+     ],
+     "colour": "blue",
+     "hue": 228.0,
+     "rgb": [
+      0.12,
+      0.256,
+      0.8
+     ],
+     "half_h": 0.029,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.054,
+      0.054,
+      0.058
+     ],
+     "colour": "blue",
+     "hue": 228.0,
+     "rgb": [
+      0.12,
+      0.256,
+      0.8
+     ],
+     "half_h": 0.029,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "green",
+     "hue": 120.0,
+     "rgb": [
+      0.12,
+      0.8,
+      0.12
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "put the blue block on the green plate",
+   "pos": {
+    "o0": [
+     0.3200839644243636,
+     -0.35423421606246097
+    ],
+    "o1": [
+     0.3526189200163785,
+     0.07676030756666936
+    ],
+    "p0": [
+     0.3911526805464437,
+     -0.13370855429948067
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 1,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 1.7000000476837158,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 4,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.054,
+      0.054,
+      0.058
+     ],
+     "colour": "red",
+     "hue": 0.0,
+     "rgb": [
+      0.8,
+      0.12,
+      0.12
+     ],
+     "half_h": 0.029,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.027,
+      0.058
+     ],
+     "colour": "red",
+     "hue": 0.0,
+     "rgb": [
+      0.8,
+      0.12,
+      0.12
+     ],
+     "half_h": 0.029,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "blue",
+     "hue": 228.0,
+     "rgb": [
+      0.12,
+      0.256,
+      0.8
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "put the red cylinder on the blue plate",
+   "pos": {
+    "o0": [
+     0.32236729764132527,
+     -0.37438195009139413
+    ],
+    "o1": [
+     0.33739456025140524,
+     0.0913586661960491
+    ],
+    "p0": [
+     0.38433704702190324,
+     -0.14439193247960092
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 2,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 2.619999885559082,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 5,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.054,
+      0.054,
+      0.058
+     ],
+     "colour": "red",
+     "hue": 0.0,
+     "rgb": [
+      0.8,
+      0.12,
+      0.12
+     ],
+     "half_h": 0.029,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.027,
+      0.058
+     ],
+     "colour": "red",
+     "hue": 0.0,
+     "rgb": [
+      0.8,
+      0.12,
+      0.12
+     ],
+     "half_h": 0.029,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "blue",
+     "hue": 228.0,
+     "rgb": [
+      0.12,
+      0.256,
+      0.8
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the red block on the blue plate",
+   "pos": {
+    "o0": [
+     0.32236729764132527,
+     -0.37438195009139413
+    ],
+    "o1": [
+     0.33739456025140524,
+     0.0913586661960491
+    ],
+    "p0": [
+     0.38433704702190324,
+     -0.14439193247960092
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 2,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 3.0,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 6,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.027,
+      0.058
+     ],
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ],
+     "half_h": 0.029,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.054,
+      0.054,
+      0.058
+     ],
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ],
+     "half_h": 0.029,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "red",
+     "hue": 0.0,
+     "rgb": [
+      0.8,
+      0.12,
+      0.12
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "put the cyan block on the red plate",
+   "pos": {
+    "o0": [
+     0.3668096346394929,
+     -0.3676462754051076
+    ],
+    "o1": [
+     0.358746087005915,
+     0.07088535655447442
+    ],
+    "p0": [
+     0.3697769451609585,
+     -0.1309753631261476
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 3,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": false,
+   "fell": false,
+   "other_moved": true,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": false,
+   "dropped": false,
+   "first_lifted": -1,
+   "on_plate_ever": [],
+   "reached": true
+  },
+  {
+   "env": 7,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.027,
+      0.058
+     ],
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ],
+     "half_h": 0.029,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.054,
+      0.054,
+      0.058
+     ],
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ],
+     "half_h": 0.029,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "red",
+     "hue": 0.0,
+     "rgb": [
+      0.8,
+      0.12,
+      0.12
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the cyan cylinder on the red plate",
+   "pos": {
+    "o0": [
+     0.3668096346394929,
+     -0.3676462754051076
+    ],
+    "o1": [
+     0.358746087005915,
+     0.07088535655447442
+    ],
+    "p0": [
+     0.3697769451609585,
+     -0.1309753631261476
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 3,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 1.8600000143051147,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 8,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.064,
+      0.064,
+      0.046
+     ],
+     "colour": "yellow",
+     "hue": 58.0,
+     "rgb": [
+      0.8,
+      0.777,
+      0.12
+     ],
+     "half_h": 0.023,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.032,
+      0.046
+     ],
+     "colour": "yellow",
+     "hue": 58.0,
+     "rgb": [
+      0.8,
+      0.777,
+      0.12
+     ],
+     "half_h": 0.023,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "blue",
+     "hue": 228.0,
+     "rgb": [
+      0.12,
+      0.256,
+      0.8
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "put the yellow cylinder on the blue plate",
+   "pos": {
+    "o0": [
+     0.3215208327613626,
+     -0.36401151690459055
+    ],
+    "o1": [
+     0.36762946042758415,
+     0.0759099434056434
+    ],
+    "p0": [
+     0.34386037599654756,
+     -0.13318288105638987
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 4,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0112,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 1.9600000381469727,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 9,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.064,
+      0.064,
+      0.046
+     ],
+     "colour": "yellow",
+     "hue": 58.0,
+     "rgb": [
+      0.8,
+      0.777,
+      0.12
+     ],
+     "half_h": 0.023,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.032,
+      0.046
+     ],
+     "colour": "yellow",
+     "hue": 58.0,
+     "rgb": [
+      0.8,
+      0.777,
+      0.12
+     ],
+     "half_h": 0.023,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "blue",
+     "hue": 228.0,
+     "rgb": [
+      0.12,
+      0.256,
+      0.8
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the yellow block on the blue plate",
+   "pos": {
+    "o0": [
+     0.3215208327613626,
+     -0.36401151690459055
+    ],
+    "o1": [
+     0.36762946042758415,
+     0.0759099434056434
+    ],
+    "p0": [
+     0.34386037599654756,
+     -0.13318288105638987
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 4,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0006,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 3.259999990463257,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 10,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.029,
+      0.052
+     ],
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ],
+     "half_h": 0.026,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.058,
+      0.058,
+      0.052
+     ],
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ],
+     "half_h": 0.026,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "red",
+     "hue": 0.0,
+     "rgb": [
+      0.8,
+      0.12,
+      0.12
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the cyan cylinder on the red plate",
+   "pos": {
+    "o0": [
+     0.33667667725853684,
+     -0.36637402082965254
+    ],
+    "o1": [
+     0.3996444616769335,
+     0.07190201485767894
+    ],
+    "p0": [
+     0.43580732435803365,
+     -0.1302279290367731
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 5,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 2.940000057220459,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 11,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.029,
+      0.052
+     ],
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ],
+     "half_h": 0.026,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.058,
+      0.058,
+      0.052
+     ],
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ],
+     "half_h": 0.026,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "red",
+     "hue": 0.0,
+     "rgb": [
+      0.8,
+      0.12,
+      0.12
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "put the cyan block on the red plate",
+   "pos": {
+    "o0": [
+     0.33667667725853684,
+     -0.36637402082965254
+    ],
+    "o1": [
+     0.3996444616769335,
+     0.07190201485767894
+    ],
+    "p0": [
+     0.43580732435803365,
+     -0.1302279290367731
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 5,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 2.319999933242798,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 12,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.046,
+      0.046,
+      0.07
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.023,
+      0.07
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "yellow",
+     "hue": 58.0,
+     "rgb": [
+      0.8,
+      0.777,
+      0.12
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "put the purple cylinder on the yellow plate",
+   "pos": {
+    "o0": [
+     0.4081592131785777,
+     -0.353239436677078
+    ],
+    "o1": [
+     0.3230635433471574,
+     0.09288959221007287
+    ],
+    "p0": [
+     0.426102045990914,
+     -0.14167622477165084
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 6,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 3.7200000286102295,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 13,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.046,
+      0.046,
+      0.07
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.023,
+      0.07
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "yellow",
+     "hue": 58.0,
+     "rgb": [
+      0.8,
+      0.777,
+      0.12
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the purple block on the yellow plate",
+   "pos": {
+    "o0": [
+     0.4081592131785777,
+     -0.353239436677078
+    ],
+    "o1": [
+     0.3230635433471574,
+     0.09288959221007287
+    ],
+    "p0": [
+     0.426102045990914,
+     -0.14167622477165084
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 6,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 2.259999990463257,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 14,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.032,
+      0.046
+     ],
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ],
+     "half_h": 0.023,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.064,
+      0.064,
+      0.046
+     ],
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ],
+     "half_h": 0.023,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "put the cyan block on the purple plate",
+   "pos": {
+    "o0": [
+     0.409210219078871,
+     -0.3661668022037878
+    ],
+    "o1": [
+     0.33582797705700473,
+     0.09107759897482945
+    ],
+    "p0": [
+     0.39842945597124413,
+     -0.1409810051818663
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 7,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 2.880000114440918,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 15,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.032,
+      0.046
+     ],
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ],
+     "half_h": 0.023,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.064,
+      0.064,
+      0.046
+     ],
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ],
+     "half_h": 0.023,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the cyan cylinder on the purple plate",
+   "pos": {
+    "o0": [
+     0.409210219078871,
+     -0.3661668022037878
+    ],
+    "o1": [
+     0.33582797705700473,
+     0.09107759897482945
+    ],
+    "p0": [
+     0.39842945597124413,
+     -0.1409810051818663
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 7,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 1.7599999904632568,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 16,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.046,
+      0.046,
+      0.07
+     ],
+     "colour": "blue",
+     "hue": 228.0,
+     "rgb": [
+      0.12,
+      0.256,
+      0.8
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.023,
+      0.07
+     ],
+     "colour": "blue",
+     "hue": 228.0,
+     "rgb": [
+      0.12,
+      0.256,
+      0.8
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the blue block on the purple plate",
+   "pos": {
+    "o0": [
+     0.36312331173377704,
+     -0.3639782044606931
+    ],
+    "o1": [
+     0.352451063817294,
+     0.0880904491924177
+    ],
+    "p0": [
+     0.4059311996397737,
+     -0.1492944411781185
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 8,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 3.0999999046325684,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 17,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.046,
+      0.046,
+      0.07
+     ],
+     "colour": "blue",
+     "hue": 228.0,
+     "rgb": [
+      0.12,
+      0.256,
+      0.8
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.023,
+      0.07
+     ],
+     "colour": "blue",
+     "hue": 228.0,
+     "rgb": [
+      0.12,
+      0.256,
+      0.8
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "put the blue cylinder on the purple plate",
+   "pos": {
+    "o0": [
+     0.36312331173377704,
+     -0.3639782044606931
+    ],
+    "o1": [
+     0.352451063817294,
+     0.0880904491924177
+    ],
+    "p0": [
+     0.4059311996397737,
+     -0.1492944411781185
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 8,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 2.3399999141693115,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 18,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.023,
+      0.07
+     ],
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.046,
+      0.046,
+      0.07
+     ],
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "blue",
+     "hue": 228.0,
+     "rgb": [
+      0.12,
+      0.256,
+      0.8
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the cyan cylinder on the blue plate",
+   "pos": {
+    "o0": [
+     0.4050428169759189,
+     -0.36950046340466036
+    ],
+    "o1": [
+     0.3125394410544272,
+     0.07619729297421779
+    ],
+    "p0": [
+     0.35507023808074617,
+     -0.14598625354987457
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 9,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": false,
+   "fell": false,
+   "other_moved": false,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": false,
+   "dropped": false,
+   "first_lifted": -1,
+   "on_plate_ever": [],
+   "reached": true
+  },
+  {
+   "env": 19,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.023,
+      0.07
+     ],
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.046,
+      0.046,
+      0.07
+     ],
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "blue",
+     "hue": 228.0,
+     "rgb": [
+      0.12,
+      0.256,
+      0.8
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "put the cyan block on the blue plate",
+   "pos": {
+    "o0": [
+     0.4050428169759189,
+     -0.36950046340466036
+    ],
+    "o1": [
+     0.3125394410544272,
+     0.07619729297421779
+    ],
+    "p0": [
+     0.35507023808074617,
+     -0.14598625354987457
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 9,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 1.6200000047683716,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 20,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.046,
+      0.046,
+      0.07
+     ],
+     "colour": "red",
+     "hue": 0.0,
+     "rgb": [
+      0.8,
+      0.12,
+      0.12
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.023,
+      0.07
+     ],
+     "colour": "red",
+     "hue": 0.0,
+     "rgb": [
+      0.8,
+      0.12,
+      0.12
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "blue",
+     "hue": 228.0,
+     "rgb": [
+      0.12,
+      0.256,
+      0.8
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the red block on the blue plate",
+   "pos": {
+    "o0": [
+     0.36130728640012383,
+     -0.37433150813256666
+    ],
+    "o1": [
+     0.3298199460624503,
+     0.07667196093058697
+    ],
+    "p0": [
+     0.35396541158982836,
+     -0.1384647491675183
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 10,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 3.440000057220459,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 21,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.046,
+      0.046,
+      0.07
+     ],
+     "colour": "red",
+     "hue": 0.0,
+     "rgb": [
+      0.8,
+      0.12,
+      0.12
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.023,
+      0.07
+     ],
+     "colour": "red",
+     "hue": 0.0,
+     "rgb": [
+      0.8,
+      0.12,
+      0.12
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "blue",
+     "hue": 228.0,
+     "rgb": [
+      0.12,
+      0.256,
+      0.8
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "put the red cylinder on the blue plate",
+   "pos": {
+    "o0": [
+     0.36130728640012383,
+     -0.37433150813256666
+    ],
+    "o1": [
+     0.3298199460624503,
+     0.07667196093058697
+    ],
+    "p0": [
+     0.35396541158982836,
+     -0.1384647491675183
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 10,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 2.259999990463257,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 22,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.032,
+      0.046
+     ],
+     "colour": "green",
+     "hue": 120.0,
+     "rgb": [
+      0.12,
+      0.8,
+      0.12
+     ],
+     "half_h": 0.023,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.064,
+      0.064,
+      0.046
+     ],
+     "colour": "green",
+     "hue": 120.0,
+     "rgb": [
+      0.12,
+      0.8,
+      0.12
+     ],
+     "half_h": 0.023,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the green cylinder on the cyan plate",
+   "pos": {
+    "o0": [
+     0.3714122609692797,
+     -0.35308145858863593
+    ],
+    "o1": [
+     0.3929611857795796,
+     0.07868374597267604
+    ],
+    "p0": [
+     0.3832966673876118,
+     -0.14253180944262744
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 11,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 1.9199999570846558,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 23,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.032,
+      0.046
+     ],
+     "colour": "green",
+     "hue": 120.0,
+     "rgb": [
+      0.12,
+      0.8,
+      0.12
+     ],
+     "half_h": 0.023,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.064,
+      0.064,
+      0.046
+     ],
+     "colour": "green",
+     "hue": 120.0,
+     "rgb": [
+      0.12,
+      0.8,
+      0.12
+     ],
+     "half_h": 0.023,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "put the green block on the cyan plate",
+   "pos": {
+    "o0": [
+     0.3714122609692797,
+     -0.35308145858863593
+    ],
+    "o1": [
+     0.3929611857795796,
+     0.07868374597267604
+    ],
+    "p0": [
+     0.3832966673876118,
+     -0.14253180944262744
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 11,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 4.420000076293945,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 24,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.054,
+      0.054,
+      0.058
+     ],
+     "colour": "blue",
+     "hue": 228.0,
+     "rgb": [
+      0.12,
+      0.256,
+      0.8
+     ],
+     "half_h": 0.029,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.027,
+      0.058
+     ],
+     "colour": "blue",
+     "hue": 228.0,
+     "rgb": [
+      0.12,
+      0.256,
+      0.8
+     ],
+     "half_h": 0.029,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "yellow",
+     "hue": 58.0,
+     "rgb": [
+      0.8,
+      0.777,
+      0.12
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "put the blue cylinder on the yellow plate",
+   "pos": {
+    "o0": [
+     0.33230507704312373,
+     -0.35334122939644136
+    ],
+    "o1": [
+     0.401491281756055,
+     0.08558528976866737
+    ],
+    "p0": [
+     0.41447497960107316,
+     -0.13446547933164793
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 12,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": false,
+   "fell": false,
+   "other_moved": false,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": true,
+   "dropped": true,
+   "first_lifted": 1,
+   "on_plate_ever": [],
+   "reached": true
+  },
+  {
+   "env": 25,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.054,
+      0.054,
+      0.058
+     ],
+     "colour": "blue",
+     "hue": 228.0,
+     "rgb": [
+      0.12,
+      0.256,
+      0.8
+     ],
+     "half_h": 0.029,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.027,
+      0.058
+     ],
+     "colour": "blue",
+     "hue": 228.0,
+     "rgb": [
+      0.12,
+      0.256,
+      0.8
+     ],
+     "half_h": 0.029,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "yellow",
+     "hue": 58.0,
+     "rgb": [
+      0.8,
+      0.777,
+      0.12
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the blue block on the yellow plate",
+   "pos": {
+    "o0": [
+     0.33230507704312373,
+     -0.35334122939644136
+    ],
+    "o1": [
+     0.401491281756055,
+     0.08558528976866737
+    ],
+    "p0": [
+     0.41447497960107316,
+     -0.13446547933164793
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 12,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 1.7599999904632568,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 26,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.023,
+      0.07
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.046,
+      0.046,
+      0.07
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "put the purple block on the cyan plate",
+   "pos": {
+    "o0": [
+     0.4274768478867275,
+     -0.3555276127246753
+    ],
+    "o1": [
+     0.36340673889718594,
+     0.07756585172733747
+    ],
+    "p0": [
+     0.3732491539787816,
+     -0.14181790921146786
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 13,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": false,
+   "fell": false,
+   "other_moved": false,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": false,
+   "dropped": false,
+   "first_lifted": -1,
+   "on_plate_ever": [],
+   "reached": false
+  },
+  {
+   "env": 27,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.023,
+      0.07
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.046,
+      0.046,
+      0.07
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the purple cylinder on the cyan plate",
+   "pos": {
+    "o0": [
+     0.4274768478867275,
+     -0.3555276127246753
+    ],
+    "o1": [
+     0.36340673889718594,
+     0.07756585172733747
+    ],
+    "p0": [
+     0.3732491539787816,
+     -0.14181790921146786
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 13,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": false,
+   "fell": false,
+   "other_moved": true,
+   "t_success": 3.740000009536743,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": true,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 28,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.054,
+      0.054,
+      0.058
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.029,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.027,
+      0.058
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.029,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "red",
+     "hue": 0.0,
+     "rgb": [
+      0.8,
+      0.12,
+      0.12
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "put the purple cylinder on the red plate",
+   "pos": {
+    "o0": [
+     0.3831124694657729,
+     -0.35721831561866835
+    ],
+    "o1": [
+     0.4306180533424969,
+     0.09181701321249801
+    ],
+    "p0": [
+     0.33257583429544213,
+     -0.1325849469211703
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 14,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 2.9200000762939453,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 29,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.054,
+      0.054,
+      0.058
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.029,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.027,
+      0.058
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.029,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "red",
+     "hue": 0.0,
+     "rgb": [
+      0.8,
+      0.12,
+      0.12
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the purple block on the red plate",
+   "pos": {
+    "o0": [
+     0.3831124694657729,
+     -0.35721831561866835
+    ],
+    "o1": [
+     0.4306180533424969,
+     0.09181701321249801
+    ],
+    "p0": [
+     0.33257583429544213,
+     -0.1325849469211703
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 14,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 1.7200000286102295,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 30,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.027,
+      0.058
+     ],
+     "colour": "yellow",
+     "hue": 58.0,
+     "rgb": [
+      0.8,
+      0.777,
+      0.12
+     ],
+     "half_h": 0.029,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.054,
+      0.054,
+      0.058
+     ],
+     "colour": "yellow",
+     "hue": 58.0,
+     "rgb": [
+      0.8,
+      0.777,
+      0.12
+     ],
+     "half_h": 0.029,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the yellow cylinder on the purple plate",
+   "pos": {
+    "o0": [
+     0.3487848788557367,
+     -0.37066540061889924
+    ],
+    "o1": [
+     0.39033952572271613,
+     0.07268149530331201
+    ],
+    "p0": [
+     0.32879105629505917,
+     -0.13257046049800217
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 15,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 4.119999885559082,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 31,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.027,
+      0.058
+     ],
+     "colour": "yellow",
+     "hue": 58.0,
+     "rgb": [
+      0.8,
+      0.777,
+      0.12
+     ],
+     "half_h": 0.029,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.054,
+      0.054,
+      0.058
+     ],
+     "colour": "yellow",
+     "hue": 58.0,
+     "rgb": [
+      0.8,
+      0.777,
+      0.12
+     ],
+     "half_h": 0.029,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "put the yellow block on the purple plate",
+   "pos": {
+    "o0": [
+     0.3487848788557367,
+     -0.37066540061889924
+    ],
+    "o1": [
+     0.39033952572271613,
+     0.07268149530331201
+    ],
+    "p0": [
+     0.32879105629505917,
+     -0.13257046049800217
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 15,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 1.5199999809265137,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 32,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.064,
+      0.064,
+      0.046
+     ],
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ],
+     "half_h": 0.023,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.032,
+      0.046
+     ],
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ],
+     "half_h": 0.023,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "yellow",
+     "hue": 58.0,
+     "rgb": [
+      0.8,
+      0.777,
+      0.12
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the cyan block on the yellow plate",
+   "pos": {
+    "o0": [
+     0.43469220123228713,
+     -0.35204851288094413
+    ],
+    "o1": [
+     0.3240224580668806,
+     0.08484375054585147
+    ],
+    "p0": [
+     0.36128885093528224,
+     -0.1431510650794626
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 16,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 1.840000033378601,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": false
+  },
+  {
+   "env": 33,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.064,
+      0.064,
+      0.046
+     ],
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ],
+     "half_h": 0.023,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.032,
+      0.046
+     ],
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ],
+     "half_h": 0.023,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "yellow",
+     "hue": 58.0,
+     "rgb": [
+      0.8,
+      0.777,
+      0.12
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "put the cyan cylinder on the yellow plate",
+   "pos": {
+    "o0": [
+     0.43469220123228713,
+     -0.35204851288094413
+    ],
+    "o1": [
+     0.3240224580668806,
+     0.08484375054585147
+    ],
+    "p0": [
+     0.36128885093528224,
+     -0.1431510650794626
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 16,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 2.4000000953674316,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 34,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.023,
+      0.07
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.046,
+      0.046,
+      0.07
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the purple cylinder on the cyan plate",
+   "pos": {
+    "o0": [
+     0.34342664922461963,
+     -0.3550511069614415
+    ],
+    "o1": [
+     0.35451299685326204,
+     0.07385287318573869
+    ],
+    "p0": [
+     0.43345698189580834,
+     -0.1446932074467865
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 17,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": false,
+   "fell": false,
+   "other_moved": true,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [],
+   "reached": true
+  },
+  {
+   "env": 35,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.023,
+      0.07
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.046,
+      0.046,
+      0.07
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "put the purple block on the cyan plate",
+   "pos": {
+    "o0": [
+     0.34342664922461963,
+     -0.3550511069614415
+    ],
+    "o1": [
+     0.35451299685326204,
+     0.07385287318573869
+    ],
+    "p0": [
+     0.43345698189580834,
+     -0.1446932074467865
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 17,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 2.559999942779541,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 36,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.064,
+      0.064,
+      0.046
+     ],
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ],
+     "half_h": 0.023,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.032,
+      0.046
+     ],
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ],
+     "half_h": 0.023,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "green",
+     "hue": 120.0,
+     "rgb": [
+      0.12,
+      0.8,
+      0.12
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "put the cyan cylinder on the green plate",
+   "pos": {
+    "o0": [
+     0.32620162078338566,
+     -0.36996939192959083
+    ],
+    "o1": [
+     0.3258681471713997,
+     0.0718014630289526
+    ],
+    "p0": [
+     0.3910441061421989,
+     -0.14694258741689548
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 18,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 1.6200000047683716,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 37,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.064,
+      0.064,
+      0.046
+     ],
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ],
+     "half_h": 0.023,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.032,
+      0.046
+     ],
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ],
+     "half_h": 0.023,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "green",
+     "hue": 120.0,
+     "rgb": [
+      0.12,
+      0.8,
+      0.12
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the cyan block on the green plate",
+   "pos": {
+    "o0": [
+     0.32620162078338566,
+     -0.36996939192959083
+    ],
+    "o1": [
+     0.3258681471713997,
+     0.0718014630289526
+    ],
+    "p0": [
+     0.3910441061421989,
+     -0.14694258741689548
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 18,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 3.859999895095825,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 38,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.023,
+      0.07
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.046,
+      0.046,
+      0.07
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "red",
+     "hue": 0.0,
+     "rgb": [
+      0.8,
+      0.12,
+      0.12
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "put the purple block on the red plate",
+   "pos": {
+    "o0": [
+     0.43699463402213246,
+     -0.35693110978015197
+    ],
+    "o1": [
+     0.40529316022800965,
+     0.08882286517420099
+    ],
+    "p0": [
+     0.324796143698259,
+     -0.14627141750319625
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 19,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": false,
+   "fell": false,
+   "other_moved": true,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": false,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [],
+   "reached": false
+  },
+  {
+   "env": 39,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.023,
+      0.07
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.046,
+      0.046,
+      0.07
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "red",
+     "hue": 0.0,
+     "rgb": [
+      0.8,
+      0.12,
+      0.12
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the purple cylinder on the red plate",
+   "pos": {
+    "o0": [
+     0.43699463402213246,
+     -0.35693110978015197
+    ],
+    "o1": [
+     0.40529316022800965,
+     0.08882286517420099
+    ],
+    "p0": [
+     0.324796143698259,
+     -0.14627141750319625
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 19,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 1.5199999809265137,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 40,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.058,
+      0.058,
+      0.052
+     ],
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ],
+     "half_h": 0.026,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.029,
+      0.052
+     ],
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ],
+     "half_h": 0.026,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "yellow",
+     "hue": 58.0,
+     "rgb": [
+      0.8,
+      0.777,
+      0.12
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "put the cyan cylinder on the yellow plate",
+   "pos": {
+    "o0": [
+     0.36150453793559784,
+     -0.36037605206043755
+    ],
+    "o1": [
+     0.34653239331606733,
+     0.07630059581437695
+    ],
+    "p0": [
+     0.4349077645854248,
+     -0.1318412929639346
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 20,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 2.259999990463257,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 41,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.058,
+      0.058,
+      0.052
+     ],
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ],
+     "half_h": 0.026,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.029,
+      0.052
+     ],
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ],
+     "half_h": 0.026,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "yellow",
+     "hue": 58.0,
+     "rgb": [
+      0.8,
+      0.777,
+      0.12
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the cyan block on the yellow plate",
+   "pos": {
+    "o0": [
+     0.36150453793559784,
+     -0.36037605206043755
+    ],
+    "o1": [
+     0.34653239331606733,
+     0.07630059581437695
+    ],
+    "p0": [
+     0.4349077645854248,
+     -0.1318412929639346
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 20,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 3.180000066757202,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 42,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.029,
+      0.052
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.026,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.058,
+      0.058,
+      0.052
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.026,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "green",
+     "hue": 120.0,
+     "rgb": [
+      0.12,
+      0.8,
+      0.12
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the purple cylinder on the green plate",
+   "pos": {
+    "o0": [
+     0.40024400755415385,
+     -0.3568092023106354
+    ],
+    "o1": [
+     0.35942573594313176,
+     0.07487264952214384
+    ],
+    "p0": [
+     0.4113627142141943,
+     -0.14494956756923166
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 21,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 2.2200000286102295,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 43,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.029,
+      0.052
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.026,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.058,
+      0.058,
+      0.052
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.026,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "green",
+     "hue": 120.0,
+     "rgb": [
+      0.12,
+      0.8,
+      0.12
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "put the purple block on the green plate",
+   "pos": {
+    "o0": [
+     0.40024400755415385,
+     -0.3568092023106354
+    ],
+    "o1": [
+     0.35942573594313176,
+     0.07487264952214384
+    ],
+    "p0": [
+     0.4113627142141943,
+     -0.14494956756923166
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 21,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 4.360000133514404,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 44,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.064,
+      0.064,
+      0.046
+     ],
+     "colour": "yellow",
+     "hue": 58.0,
+     "rgb": [
+      0.8,
+      0.777,
+      0.12
+     ],
+     "half_h": 0.023,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.032,
+      0.046
+     ],
+     "colour": "yellow",
+     "hue": 58.0,
+     "rgb": [
+      0.8,
+      0.777,
+      0.12
+     ],
+     "half_h": 0.023,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "red",
+     "hue": 0.0,
+     "rgb": [
+      0.8,
+      0.12,
+      0.12
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "put the yellow cylinder on the red plate",
+   "pos": {
+    "o0": [
+     0.3469281480787109,
+     -0.37149116929220233
+    ],
+    "o1": [
+     0.38323039668115233,
+     0.0886942212876173
+    ],
+    "p0": [
+     0.36325326517423967,
+     -0.14102253613550436
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 22,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 2.5999999046325684,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 45,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.064,
+      0.064,
+      0.046
+     ],
+     "colour": "yellow",
+     "hue": 58.0,
+     "rgb": [
+      0.8,
+      0.777,
+      0.12
+     ],
+     "half_h": 0.023,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.032,
+      0.046
+     ],
+     "colour": "yellow",
+     "hue": 58.0,
+     "rgb": [
+      0.8,
+      0.777,
+      0.12
+     ],
+     "half_h": 0.023,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "red",
+     "hue": 0.0,
+     "rgb": [
+      0.8,
+      0.12,
+      0.12
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the yellow block on the red plate",
+   "pos": {
+    "o0": [
+     0.3469281480787109,
+     -0.37149116929220233
+    ],
+    "o1": [
+     0.38323039668115233,
+     0.0886942212876173
+    ],
+    "p0": [
+     0.36325326517423967,
+     -0.14102253613550436
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 22,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 3.0199999809265137,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": false
+  },
+  {
+   "env": 46,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.029,
+      0.052
+     ],
+     "colour": "red",
+     "hue": 0.0,
+     "rgb": [
+      0.8,
+      0.12,
+      0.12
+     ],
+     "half_h": 0.026,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.058,
+      0.058,
+      0.052
+     ],
+     "colour": "red",
+     "hue": 0.0,
+     "rgb": [
+      0.8,
+      0.12,
+      0.12
+     ],
+     "half_h": 0.026,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "blue",
+     "hue": 228.0,
+     "rgb": [
+      0.12,
+      0.256,
+      0.8
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the red cylinder on the blue plate",
+   "pos": {
+    "o0": [
+     0.3985058513913511,
+     -0.368898045616877
+    ],
+    "o1": [
+     0.43927509587475133,
+     0.07686894507359841
+    ],
+    "p0": [
+     0.37618957579502615,
+     -0.1478293421880783
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 23,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 3.5999999046325684,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 47,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.029,
+      0.052
+     ],
+     "colour": "red",
+     "hue": 0.0,
+     "rgb": [
+      0.8,
+      0.12,
+      0.12
+     ],
+     "half_h": 0.026,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.058,
+      0.058,
+      0.052
+     ],
+     "colour": "red",
+     "hue": 0.0,
+     "rgb": [
+      0.8,
+      0.12,
+      0.12
+     ],
+     "half_h": 0.026,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "blue",
+     "hue": 228.0,
+     "rgb": [
+      0.12,
+      0.256,
+      0.8
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "put the red block on the blue plate",
+   "pos": {
+    "o0": [
+     0.3985058513913511,
+     -0.368898045616877
+    ],
+    "o1": [
+     0.43927509587475133,
+     0.07686894507359841
+    ],
+    "p0": [
+     0.37618957579502615,
+     -0.1478293421880783
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 23,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 1.4800000190734863,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 48,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.058,
+      0.058,
+      0.052
+     ],
+     "colour": "blue",
+     "hue": 228.0,
+     "rgb": [
+      0.12,
+      0.256,
+      0.8
+     ],
+     "half_h": 0.026,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.029,
+      0.052
+     ],
+     "colour": "blue",
+     "hue": 228.0,
+     "rgb": [
+      0.12,
+      0.256,
+      0.8
+     ],
+     "half_h": 0.026,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "yellow",
+     "hue": 58.0,
+     "rgb": [
+      0.8,
+      0.777,
+      0.12
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "put the blue cylinder on the yellow plate",
+   "pos": {
+    "o0": [
+     0.3477698199682774,
+     -0.3667787191906487
+    ],
+    "o1": [
+     0.42114714632059624,
+     0.09132825637498121
+    ],
+    "p0": [
+     0.41786120770986257,
+     -0.14663741270950267
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 24,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 2.3399999141693115,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 49,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.058,
+      0.058,
+      0.052
+     ],
+     "colour": "blue",
+     "hue": 228.0,
+     "rgb": [
+      0.12,
+      0.256,
+      0.8
+     ],
+     "half_h": 0.026,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.029,
+      0.052
+     ],
+     "colour": "blue",
+     "hue": 228.0,
+     "rgb": [
+      0.12,
+      0.256,
+      0.8
+     ],
+     "half_h": 0.026,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "yellow",
+     "hue": 58.0,
+     "rgb": [
+      0.8,
+      0.777,
+      0.12
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the blue block on the yellow plate",
+   "pos": {
+    "o0": [
+     0.3477698199682774,
+     -0.3667787191906487
+    ],
+    "o1": [
+     0.42114714632059624,
+     0.09132825637498121
+    ],
+    "p0": [
+     0.41786120770986257,
+     -0.14663741270950267
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 24,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": true,
+   "t_success": 2.9800000190734863,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 50,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.027,
+      0.058
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.029,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.054,
+      0.054,
+      0.058
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.029,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "yellow",
+     "hue": 58.0,
+     "rgb": [
+      0.8,
+      0.777,
+      0.12
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the purple cylinder on the yellow plate",
+   "pos": {
+    "o0": [
+     0.3876540671768528,
+     -0.3584653770270172
+    ],
+    "o1": [
+     0.412413065163213,
+     0.09170718180604995
+    ],
+    "p0": [
+     0.3150333950224467,
+     -0.14180189072296606
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 25,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 3.2799999713897705,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 51,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.027,
+      0.058
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.029,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.054,
+      0.054,
+      0.058
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.029,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "yellow",
+     "hue": 58.0,
+     "rgb": [
+      0.8,
+      0.777,
+      0.12
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "put the purple block on the yellow plate",
+   "pos": {
+    "o0": [
+     0.3876540671768528,
+     -0.3584653770270172
+    ],
+    "o1": [
+     0.412413065163213,
+     0.09170718180604995
+    ],
+    "p0": [
+     0.3150333950224467,
+     -0.14180189072296606
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 25,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 3.0999999046325684,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 52,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.058,
+      0.058,
+      0.052
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.026,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.029,
+      0.052
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.026,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "blue",
+     "hue": 228.0,
+     "rgb": [
+      0.12,
+      0.256,
+      0.8
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "put the purple cylinder on the blue plate",
+   "pos": {
+    "o0": [
+     0.3551021694071711,
+     -0.36232590565676775
+    ],
+    "o1": [
+     0.3606877627086619,
+     0.09254938888453436
+    ],
+    "p0": [
+     0.35995383289641003,
+     -0.1394577431891959
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 26,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 1.6799999475479126,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 53,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.058,
+      0.058,
+      0.052
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.026,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.029,
+      0.052
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.026,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "blue",
+     "hue": 228.0,
+     "rgb": [
+      0.12,
+      0.256,
+      0.8
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the purple block on the blue plate",
+   "pos": {
+    "o0": [
+     0.3551021694071711,
+     -0.36232590565676775
+    ],
+    "o1": [
+     0.3606877627086619,
+     0.09254938888453436
+    ],
+    "p0": [
+     0.35995383289641003,
+     -0.1394577431891959
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 26,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 3.799999952316284,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 54,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.032,
+      0.046
+     ],
+     "colour": "blue",
+     "hue": 228.0,
+     "rgb": [
+      0.12,
+      0.256,
+      0.8
+     ],
+     "half_h": 0.023,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.064,
+      0.064,
+      0.046
+     ],
+     "colour": "blue",
+     "hue": 228.0,
+     "rgb": [
+      0.12,
+      0.256,
+      0.8
+     ],
+     "half_h": 0.023,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "put the blue block on the purple plate",
+   "pos": {
+    "o0": [
+     0.3822948509281993,
+     -0.35341178396080836
+    ],
+    "o1": [
+     0.35873750299535223,
+     0.08021457549669574
+    ],
+    "p0": [
+     0.3253584027873934,
+     -0.14604452027812112
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 27,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 2.7200000286102295,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 55,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.032,
+      0.046
+     ],
+     "colour": "blue",
+     "hue": 228.0,
+     "rgb": [
+      0.12,
+      0.256,
+      0.8
+     ],
+     "half_h": 0.023,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.064,
+      0.064,
+      0.046
+     ],
+     "colour": "blue",
+     "hue": 228.0,
+     "rgb": [
+      0.12,
+      0.256,
+      0.8
+     ],
+     "half_h": 0.023,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the blue cylinder on the purple plate",
+   "pos": {
+    "o0": [
+     0.3822948509281993,
+     -0.35341178396080836
+    ],
+    "o1": [
+     0.35873750299535223,
+     0.08021457549669574
+    ],
+    "p0": [
+     0.3253584027873934,
+     -0.14604452027812112
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 27,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 2.440000057220459,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 56,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.046,
+      0.046,
+      0.07
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.023,
+      0.07
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "red",
+     "hue": 0.0,
+     "rgb": [
+      0.8,
+      0.12,
+      0.12
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "put the purple cylinder on the red plate",
+   "pos": {
+    "o0": [
+     0.34756897566223305,
+     -0.36717566328233264
+    ],
+    "o1": [
+     0.3162841252736091,
+     0.07398674849472264
+    ],
+    "p0": [
+     0.3398131533671217,
+     -0.1419589450229337
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 28,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": false,
+   "fell": false,
+   "other_moved": false,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": true,
+   "dropped": true,
+   "first_lifted": 1,
+   "on_plate_ever": [],
+   "reached": true
+  },
+  {
+   "env": 57,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.046,
+      0.046,
+      0.07
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.023,
+      0.07
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "red",
+     "hue": 0.0,
+     "rgb": [
+      0.8,
+      0.12,
+      0.12
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the purple block on the red plate",
+   "pos": {
+    "o0": [
+     0.34756897566223305,
+     -0.36717566328233264
+    ],
+    "o1": [
+     0.3162841252736091,
+     0.07398674849472264
+    ],
+    "p0": [
+     0.3398131533671217,
+     -0.1419589450229337
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 28,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 1.5199999809265137,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 58,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.027,
+      0.058
+     ],
+     "colour": "red",
+     "hue": 0.0,
+     "rgb": [
+      0.8,
+      0.12,
+      0.12
+     ],
+     "half_h": 0.029,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.054,
+      0.054,
+      0.058
+     ],
+     "colour": "red",
+     "hue": 0.0,
+     "rgb": [
+      0.8,
+      0.12,
+      0.12
+     ],
+     "half_h": 0.029,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "put the red block on the cyan plate",
+   "pos": {
+    "o0": [
+     0.32135791961302046,
+     -0.35899802839935513
+    ],
+    "o1": [
+     0.3701612967424032,
+     0.08219643224880849
+    ],
+    "p0": [
+     0.43964425018096376,
+     -0.1382847783159899
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 29,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 1.840000033378601,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 59,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.027,
+      0.058
+     ],
+     "colour": "red",
+     "hue": 0.0,
+     "rgb": [
+      0.8,
+      0.12,
+      0.12
+     ],
+     "half_h": 0.029,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.054,
+      0.054,
+      0.058
+     ],
+     "colour": "red",
+     "hue": 0.0,
+     "rgb": [
+      0.8,
+      0.12,
+      0.12
+     ],
+     "half_h": 0.029,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "cyan",
+     "hue": 182.0,
+     "rgb": [
+      0.12,
+      0.777,
+      0.8
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the red cylinder on the cyan plate",
+   "pos": {
+    "o0": [
+     0.32135791961302046,
+     -0.35899802839935513
+    ],
+    "o1": [
+     0.3701612967424032,
+     0.08219643224880849
+    ],
+    "p0": [
+     0.43964425018096376,
+     -0.1382847783159899
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 29,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 1.5399999618530273,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 60,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.064,
+      0.064,
+      0.046
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.023,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.032,
+      0.046
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.023,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "yellow",
+     "hue": 58.0,
+     "rgb": [
+      0.8,
+      0.777,
+      0.12
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the purple block on the yellow plate",
+   "pos": {
+    "o0": [
+     0.38801922060075666,
+     -0.3650367035688137
+    ],
+    "o1": [
+     0.32470854260856574,
+     0.07505228849983651
+    ],
+    "p0": [
+     0.353935897156564,
+     -0.14771728366305442
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 30,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": false,
+   "fell": false,
+   "other_moved": true,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [],
+   "reached": true
+  },
+  {
+   "env": 61,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.064,
+      0.064,
+      0.046
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.023,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.032,
+      0.046
+     ],
+     "colour": "purple",
+     "hue": 282.0,
+     "rgb": [
+      0.596,
+      0.12,
+      0.8
+     ],
+     "half_h": 0.023,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "yellow",
+     "hue": 58.0,
+     "rgb": [
+      0.8,
+      0.777,
+      0.12
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "put the purple cylinder on the yellow plate",
+   "pos": {
+    "o0": [
+     0.38801922060075666,
+     -0.3650367035688137
+    ],
+    "o1": [
+     0.32470854260856574,
+     0.07505228849983651
+    ],
+    "p0": [
+     0.353935897156564,
+     -0.14771728366305442
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 30,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 2.2799999713897705,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 62,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.029,
+      0.052
+     ],
+     "colour": "yellow",
+     "hue": 58.0,
+     "rgb": [
+      0.8,
+      0.777,
+      0.12
+     ],
+     "half_h": 0.026,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.058,
+      0.058,
+      0.052
+     ],
+     "colour": "yellow",
+     "hue": 58.0,
+     "rgb": [
+      0.8,
+      0.777,
+      0.12
+     ],
+     "half_h": 0.026,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "blue",
+     "hue": 228.0,
+     "rgb": [
+      0.12,
+      0.256,
+      0.8
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "put the yellow block on the blue plate",
+   "pos": {
+    "o0": [
+     0.3348957958164709,
+     -0.370834485305553
+    ],
+    "o1": [
+     0.4055221272528098,
+     0.08567129767307824
+    ],
+    "p0": [
+     0.4197802756940722,
+     -0.13104460922782096
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 31,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 2.4800000190734863,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 63,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.029,
+      0.052
+     ],
+     "colour": "yellow",
+     "hue": 58.0,
+     "rgb": [
+      0.8,
+      0.777,
+      0.12
+     ],
+     "half_h": 0.026,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.058,
+      0.058,
+      0.052
+     ],
+     "colour": "yellow",
+     "hue": 58.0,
+     "rgb": [
+      0.8,
+      0.777,
+      0.12
+     ],
+     "half_h": 0.026,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "blue",
+     "hue": 228.0,
+     "rgb": [
+      0.12,
+      0.256,
+      0.8
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the yellow cylinder on the blue plate",
+   "pos": {
+    "o0": [
+     0.3348957958164709,
+     -0.370834485305553
+    ],
+    "o1": [
+     0.4055221272528098,
+     0.08567129767307824
+    ],
+    "p0": [
+     0.4197802756940722,
+     -0.13104460922782096
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "pair": {
+    "id": 31,
+    "swap": "object"
+   },
+   "pre_handoff_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "observe_disp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 1.6200000047683716,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  }
+ ]
+}

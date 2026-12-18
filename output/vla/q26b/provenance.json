@@ -1,0 +1,22 @@
+{
+"date": "2026-12-15T13:16:56+01:00", "host": "denver",
+"gpus": "GPU 0: NVIDIA A40 (UUID: GPU-0b0ea61c-c638-f54d-1b58-bd701aaed098);GPU 1: NVIDIA A40 (UUID: GPU-7ccd29aa-3d67-273c-2703-1505d2f332aa);",
+"driver": "580.95.05",
+"sha256": {
+  "scripts/vla/q24/scene_look.py": "1ae92115ad4ecde9e9fa0965db5b79944a0598a8849d08888f4f0e3dec831a61",
+  "scripts/vla/q24/look.py": "9de885cf8575abbb6e9af68d848776449fff789cd20c9ade148987e795bd6d79",
+  "scripts/vla/q24/look_t.py": "80b5e79b122c3b45a882c3627ca33641db38cf4798bc3f01d7adb9daae400c8e",
+  "scripts/vla/q24/layout.py": "f1bb2f686ec8389594ab003d377f6faa0be0da3abde7e68c8055b77b88536e96",
+  "scripts/vla/q22/identity.py": "b1d08b206f4a0caa1f6de1a2cbc18363c9e7efb7774de06ba0e897e8d49ea682",
+  "scripts/vla/q22/vision.py": "5d90a757034cd1b454b7c8d061b2f256a1abc1dd2eafc3f590c60a082adbfc1d",
+  "output/vla/q22/shape.pt": "24fdc5af03f8109efe1683406ac311933b402ad54305d32ebd66267f5b2c50bf",
+  "scripts/vla/q16/challenges.py": "ebd7431192e0a8b0c02528165d48e8de5185dd7920f02d9236ba83f4853e5248",
+  "src/g1pp/perception.py": "275b106db6b84465a55b10ff5d4cf97222e91c6b957f3796a22822fa4090e7e9",
+  "src/g1pp/imu.py": "1fdec610d9181d6860199662ee544519b6b59f4293052b14943b04ca694a322a",
+  "src/g1pp/runtime.py": "31fcba6560f6a852dd9321004e48762566cf36319633fc7a3cefd22e398a20d4",
+  "output/deploy/v17b5400/policy.onnx": "ceba0ef5478b8a11e373aee23aba9faacc15642017a55b2a322290b41532d298",
+  "output/deploy/v17b5400/deploy_spec.json": "d17ddd8cb125ad1add2c2da8078ea2c626a70e64829d38047e7ae16d24e48f2b",
+  "_": ""},
+"versions": "python 3.11.15 torch 2.7.0+cu128 cuda 12.8 numpy 1.26.0",
+"command": "scripts/isaac/run.sh scripts/vla/q24/scene_look.py --export output/deploy/v17b5400 --num_envs 64 --seed SEED --hand_rate_limit --noise --pair --challenge shape --matched_size --selection learned --layout edge --look LOOK --timing TIMING --trace --name q26b/TAG"
+}

@@ -1,0 +1,55 @@
+Flash Attention 2 only supports torch.float16 and torch.bfloat16 dtypes, but the current dype in Qwen3VLForConditionalGeneration is torch.float32. You should run training or inference using Automatic Mixed-Precision via the `with torch.autocast(device_type='torch_device'):` decorator, or load the model with the `dtype` argument. Example: `model = AutoModel.from_pretrained("openai/whisper-tiny", attn_implementation="flash_attention_2", dtype=torch.float16)`
+Flash Attention 2 only supports torch.float16 and torch.bfloat16 dtypes, but the current dype in Qwen3VLModel is torch.float32. You should run training or inference using Automatic Mixed-Precision via the `with torch.autocast(device_type='torch_device'):` decorator, or load the model with the `dtype` argument. Example: `model = AutoModel.from_pretrained("openai/whisper-tiny", attn_implementation="flash_attention_2", dtype=torch.float16)`
+Flash Attention 2 only supports torch.float16 and torch.bfloat16 dtypes, but the current dype in Qwen3VLVisionModel is torch.float32. You should run training or inference using Automatic Mixed-Precision via the `with torch.autocast(device_type='torch_device'):` decorator, or load the model with the `dtype` argument. Example: `model = AutoModel.from_pretrained("openai/whisper-tiny", attn_implementation="flash_attention_2", dtype=torch.float16)`
+Flash Attention 2 only supports torch.float16 and torch.bfloat16 dtypes, but the current dype in Qwen3VLTextModel is torch.float32. You should run training or inference using Automatic Mixed-Precision via the `with torch.autocast(device_type='torch_device'):` decorator, or load the model with the `dtype` argument. Example: `model = AutoModel.from_pretrained("openai/whisper-tiny", attn_implementation="flash_attention_2", dtype=torch.float16)`
+Some weights of Qwen3VLForConditionalGeneration were not initialized from the model checkpoint at Qwen/Qwen3-VL-2B-Instruct and are newly initialized: ['lm_head.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+/raid/home/than/Mohammad/vla/Isaac-GR00T/gr00t/model/modules/dit.py:278: FutureWarning: Accessing config attribute `compute_dtype` directly via 'AlternateVLDiT' object attribute is deprecated. Please access 'compute_dtype' over 'AlternateVLDiT's config object instead, e.g. 'unet.config.compute_dtype'.
+  embedding_dim=self.inner_dim, compute_dtype=self.compute_dtype
+/raid/home/than/Mohammad/vla/Isaac-GR00T/gr00t/model/modules/dit.py:309: FutureWarning: Accessing config attribute `output_dim` directly via 'AlternateVLDiT' object attribute is deprecated. Please access 'output_dim' over 'AlternateVLDiT's config object instead, e.g. 'unet.config.output_dim'.
+  self.proj_out_2 = nn.Linear(self.inner_dim, self.output_dim)
+Total number of DiT parameters:  1091722240
+Total number of SelfAttentionTransformer parameters:  201433088
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.04it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.67it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.53it/s]
+denoising steps 4, action seed 150004
+READY port 5651 model /raid/home/than/Mohammad/vla/runs/v7
+client connected
+batch 64 4.95s
+batch 64 6.20s
+batch 64 6.14s
+batch 64 6.19s
+batch 64 6.17s
+batch 64 6.14s
+batch 64 6.12s
+batch 64 6.21s
+batch 64 6.05s
+batch 64 6.73s
+batch 64 6.22s
+batch 64 6.27s
+batch 64 6.18s
+batch 64 6.31s
+batch 64 6.10s
+batch 64 6.02s
+batch 64 6.08s
+batch 64 6.06s
+batch 64 6.03s
+batch 64 6.05s
+batch 64 6.03s
+batch 64 6.07s
+batch 64 6.13s
+batch 64 6.11s
+batch 64 6.10s
+batch 64 6.22s
+batch 64 6.10s
+batch 64 6.10s
+batch 64 6.46s
+batch 64 6.34s
+batch 64 6.30s
+batch 64 6.12s
+batch 64 6.09s
+batch 64 6.07s
+batch 64 6.08s
+batch 64 5.95s
+batch 64 6.27s
+batch 64 6.14s
+disconnected: client closed

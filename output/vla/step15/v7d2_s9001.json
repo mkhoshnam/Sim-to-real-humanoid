@@ -1,0 +1,6985 @@
+{
+ "summary": {
+  "grasp_lift": 0.765625,
+  "success": 0.421875,
+  "fell": 0.03125,
+  "dropped": 0.203125,
+  "success_at_end": 0.328125,
+  "other_object_moved_>3cm": 0.25,
+  "other_object_lifted": 0.03125,
+  "clean_success": 0.296875,
+  "reached_<4cm": 0.8125,
+  "target_seen_frac_frames": 0.727135419845581,
+  "mask_pixels_at_start_mean": {
+   "target": 86.0625,
+   "plate": 399.046875
+  },
+  "target_estimate_err_m": {
+   "mean": 0.023283852264285088,
+   "p95": 0.035458095371723175
+  },
+  "layout_ok": 1.0,
+  "distractors_dropped_mean": 0.59375,
+  "sim_seconds": 456.21660566329956,
+  "env_steps_per_s": 84.1705442619076,
+  "success_by": {
+   "n_objects": {
+    "1": [
+     0.0,
+     1
+    ],
+    "2": [
+     0.321,
+     28
+    ],
+    "3": [
+     0.36,
+     25
+    ],
+    "4": [
+     0.3,
+     10
+    ]
+   },
+   "n_plates": {
+    "1": [
+     0.429,
+     28
+    ],
+    "2": [
+     0.25,
+     36
+    ]
+   },
+   "target_kind": {
+    "block": [
+     0.324,
+     34
+    ],
+    "cylinder": [
+     0.333,
+     30
+    ]
+   },
+   "target_colour": {
+    "blue": [
+     0.25,
+     12
+    ],
+    "cyan": [
+     0.154,
+     13
+    ],
+    "green": [
+     0.222,
+     9
+    ],
+    "purple": [
+     0.6,
+     10
+    ],
+    "red": [
+     0.636,
+     11
+    ],
+    "yellow": [
+     0.111,
+     9
+    ]
+   }
+  },
+  "outcome": {
+   "placed_and_kept": 0.328125,
+   "placed_then_lost": 0.09375,
+   "never_placed": 0.578125,
+   "never_placed_by": {
+    "fell": 0.03125,
+    "lifted_wrong_object_first": 0.015625,
+    "lifted_not_placed": 0.34375,
+    "reached_not_lifted": 0.078125,
+    "not_reached": 0.109375
+   },
+   "placed_then_lost_with_fall": 0.0,
+   "placed_then_lost_with_drop": 0.03125
+  },
+  "vla": {
+   "port": 5650,
+   "exec_h": 8,
+   "queries": 38,
+   "query_s_mean": 6.0544801072070475,
+   "delay_s": null,
+   "delay_chunk_steps": 4,
+   "delay_jitter_s": null,
+   "delay_steps_mean": 4.972972972972973,
+   "blend": 0,
+   "rtc": [
+    0.0,
+    3.0
+   ],
+   "measured_steps": 2,
+   "delay_samples": "/raid/home/than/Mohammad/pick_place/output/vla/step14/d2_timing.json",
+   "delay_ticks": [
+    6,
+    5,
+    5,
+    5,
+    6,
+    4,
+    5,
+    5,
+    5,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    4,
+    4,
+    5,
+    5,
+    5,
+    6,
+    4,
+    5,
+    5,
+    5,
+    6,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    6,
+    4
+   ],
+   "command_change_p95_rad": 0.05300000309944153
+  },
+  "pair": false,
+  "hand_rate_limit": true,
+  "vla_img_noise": true,
+  "num_envs": 64,
+  "noise": true,
+  "seed": 9001,
+  "light": 500.0,
+  "export": "output/deploy/v17b5400",
+  "hue_tol": 22.0
+ },
+ "episodes": [
+  {
+   "env": 0,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.06,
+      0.045,
+      0.05
+     ],
+     "colour": "purple",
+     "hue": 285.8358158117057,
+     "rgb": [
+      0.444,
+      0.031,
+      0.572
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.025,
+      0.07
+     ],
+     "colour": "cyan",
+     "hue": 179.2341978504215,
+     "rgb": [
+      0.114,
+      0.804,
+      0.795
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.07,
+     "colour": "green",
+     "hue": 123.31002062387701,
+     "rgb": [
+      0.187,
+      0.883,
+      0.187
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.09,
+     "colour": "red",
+     "hue": 0.17431963153884666,
+     "rgb": [
+      0.841,
+      0.139,
+      0.139
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 1,
+   "instruction": "pick up the purple object and place it on the red plate",
+   "pos": {
+    "o0": [
+     0.3158666413229822,
+     -0.23962223649357672
+    ],
+    "p1": [
+     0.3210373108333114,
+     -0.0342376113903019
+    ],
+    "o1": [
+     0.4124095182731358,
+     0.15289489934731104
+    ],
+    "p0": [
+     0.428614510800546,
+     -0.47301470705018195
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": false,
+   "fell": false,
+   "other_moved": false,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [],
+   "reached": true
+  },
+  {
+   "env": 1,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.045,
+      0.045,
+      0.065
+     ],
+     "colour": "yellow",
+     "hue": 59.95696077314749,
+     "rgb": [
+      0.627,
+      0.626,
+      0.148
+     ],
+     "half_h": 0.0325,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.03,
+      0.06
+     ],
+     "colour": "purple",
+     "hue": 283.43991515181415,
+     "rgb": [
+      0.52,
+      0.103,
+      0.679
+     ],
+     "half_h": 0.03,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.08,
+     "colour": "blue",
+     "hue": 228.95157710906776,
+     "rgb": [
+      0.134,
+      0.227,
+      0.6
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.1,
+     "colour": "red",
+     "hue": 3.9537965307883027,
+     "rgb": [
+      0.677,
+      0.074,
+      0.074
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 1,
+   "instruction": "put the purple cylinder on the red plate",
+   "pos": {
+    "o1": [
+     0.3038540986012189,
+     -0.30905889705817624
+    ],
+    "p1": [
+     0.3194530100249608,
+     -0.06102036280184697
+    ],
+    "o0": [
+     0.4352758604781066,
+     -0.3475432258350515
+    ],
+    "p0": [
+     0.445836545011283,
+     0.19551581268656715
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 1,
+   "success": true,
+   "fell": false,
+   "other_moved": true,
+   "t_success": 1.8200000524520874,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [
+    1
+   ],
+   "reached": true
+  },
+  {
+   "env": 2,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.065,
+      0.05,
+      0.045
+     ],
+     "colour": "blue",
+     "hue": 227.01282971906318,
+     "rgb": [
+      0.092,
+      0.205,
+      0.617
+     ],
+     "half_h": 0.0225,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.022,
+      0.08
+     ],
+     "colour": "white",
+     "hue": 0.0,
+     "rgb": [
+      0.92,
+      0.892,
+      0.892
+     ],
+     "half_h": 0.04,
+     "coloured": false
+    },
+    {
+     "slot": 2,
+     "kind": "block",
+     "dims": [
+      0.06,
+      0.045,
+      0.05
+     ],
+     "colour": "cyan",
+     "hue": 182.15417351310205,
+     "rgb": [
+      0.263,
+      0.869,
+      0.891
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.09,
+     "colour": "yellow",
+     "hue": 53.97692872633766,
+     "rgb": [
+      0.617,
+      0.6,
+      0.096
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "pick up the blue block and place it on the yellow plate",
+   "pos": {
+    "o0": [
+     0.32475525217655254,
+     -0.014765146229817783
+    ],
+    "p0": [
+     0.3957899769590032,
+     -0.28066946535221493
+    ],
+    "o1": [
+     0.4470800474176012,
+     -0.011489387342060897
+    ],
+    "o2": [
+     0.4211186055667159,
+     0.20603853917065773
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": false,
+   "fell": true,
+   "other_moved": false,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": false,
+   "dropped": false,
+   "first_lifted": -1,
+   "on_plate_ever": [],
+   "reached": false
+  },
+  {
+   "env": 3,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.025,
+      0.07
+     ],
+     "colour": "green",
+     "hue": 117.94574295584752,
+     "rgb": [
+      0.132,
+      0.685,
+      0.113
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.033,
+      0.05
+     ],
+     "colour": "yellow",
+     "hue": 52.94381120438071,
+     "rgb": [
+      0.785,
+      0.702,
+      0.076
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 2,
+     "kind": "block",
+     "dims": [
+      0.045,
+      0.045,
+      0.065
+     ],
+     "colour": "grey",
+     "hue": 0.0,
+     "rgb": [
+      0.5,
+      0.485,
+      0.485
+     ],
+     "half_h": 0.0325,
+     "coloured": false
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.1,
+     "colour": "red",
+     "hue": 2.356580303450869,
+     "rgb": [
+      0.868,
+      0.215,
+      0.215
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the green cylinder on the plate",
+   "pos": {
+    "o0": [
+     0.30536744390359666,
+     -0.013062195400688703
+    ],
+    "p0": [
+     0.30525285951339953,
+     -0.3625099818560509
+    ],
+    "o1": [
+     0.2849008976551276,
+     0.18339688608123328
+    ],
+    "o2": [
+     0.4684658029220844,
+     -0.1631150051797976
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": false,
+   "fell": false,
+   "other_moved": false,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 4,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.03,
+      0.06
+     ],
+     "colour": "blue",
+     "hue": 225.2999700533594,
+     "rgb": [
+      0.05,
+      0.26,
+      0.907
+     ],
+     "half_h": 0.03,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "colour": "white",
+     "hue": 0.0,
+     "rgb": [
+      0.92,
+      0.892,
+      0.892
+     ],
+     "half_h": 0.025,
+     "coloured": false
+    },
+    {
+     "slot": 2,
+     "kind": "block",
+     "dims": [
+      0.065,
+      0.05,
+      0.045
+     ],
+     "colour": "white",
+     "hue": 0.0,
+     "rgb": [
+      0.92,
+      0.892,
+      0.892
+     ],
+     "half_h": 0.0225,
+     "coloured": false
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "yellow",
+     "hue": 53.82234536115853,
+     "rgb": [
+      0.709,
+      0.687,
+      0.049
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "move the blue object to the yellow plate",
+   "pos": {
+    "o0": [
+     0.2535220270078178,
+     -0.37655353036748945
+    ],
+    "p0": [
+     0.41339591086195515,
+     -0.30663464361282455
+    ],
+    "o1": [
+     0.37239669921546403,
+     -0.0629800471472044
+    ],
+    "o2": [
+     0.47411711598891515,
+     -0.13720422043285707
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 2.059999942779541,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 5,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.022,
+      0.08
+     ],
+     "colour": "cyan",
+     "hue": 176.72602399960408,
+     "rgb": [
+      0.059,
+      0.845,
+      0.802
+     ],
+     "half_h": 0.04,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.06,
+      0.045,
+      0.05
+     ],
+     "colour": "green",
+     "hue": 119.34558392425484,
+     "rgb": [
+      0.131,
+      0.758,
+      0.124
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 2,
+     "kind": "cylinder",
+     "dims": [
+      0.025,
+      0.07
+     ],
+     "colour": "purple",
+     "hue": 280.98623324835506,
+     "rgb": [
+      0.542,
+      0.116,
+      0.739
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    },
+    {
+     "slot": 3,
+     "kind": "cylinder",
+     "dims": [
+      0.033,
+      0.05
+     ],
+     "colour": "blue",
+     "hue": 225.9258274306515,
+     "rgb": [
+      0.073,
+      0.265,
+      0.892
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.07,
+     "colour": "red",
+     "hue": 4.250598231489409,
+     "rgb": [
+      0.925,
+      0.277,
+      0.277
+     ]
+    }
+   ],
+   "target": 2,
+   "target_plate": 0,
+   "instruction": "move the purple cylinder to the red plate",
+   "pos": {
+    "o2": [
+     0.38906186075810945,
+     -0.18114227425288804
+    ],
+    "p0": [
+     0.3341671723241133,
+     -0.3601566650974903
+    ],
+    "o0": [
+     0.29128330166553873,
+     0.05742698303248006
+    ],
+    "o1": [
+     0.4102914292063651,
+     0.01095376183604263
+    ],
+    "o3": [
+     0.5029985355483553,
+     -0.21899066625324304
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": false,
+   "fell": false,
+   "other_moved": false,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": false,
+   "dropped": true,
+   "first_lifted": -1,
+   "on_plate_ever": [],
+   "reached": true
+  },
+  {
+   "env": 6,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.033,
+      0.05
+     ],
+     "colour": "purple",
+     "hue": 276.37378419995525,
+     "rgb": [
+      0.391,
+      0.139,
+      0.555
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.045,
+      0.045,
+      0.065
+     ],
+     "colour": "white",
+     "hue": 0.0,
+     "rgb": [
+      0.92,
+      0.892,
+      0.892
+     ],
+     "half_h": 0.0325,
+     "coloured": false
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.08,
+     "colour": "green",
+     "hue": 116.45506226321636,
+     "rgb": [
+      0.048,
+      0.743,
+      0.048
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.1,
+     "colour": "cyan",
+     "hue": 180.422857233524,
+     "rgb": [
+      0.111,
+      0.691,
+      0.711
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "pick up the purple cylinder and place it on the green plate",
+   "pos": {
+    "o0": [
+     0.4072789257601994,
+     -0.05587694256187298
+    ],
+    "p0": [
+     0.32418063735735714,
+     -0.37886938984544605
+    ],
+    "o1": [
+     0.4192054202439437,
+     -0.20384961515410877
+    ],
+    "p1": [
+     0.48298317465266816,
+     0.22762205592637696
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 2,
+   "success": false,
+   "fell": false,
+   "other_moved": true,
+   "t_success": 1.6399999856948853,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": true,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 7,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "colour": "purple",
+     "hue": 287.522382009658,
+     "rgb": [
+      0.485,
+      0.105,
+      0.584
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.065,
+      0.05,
+      0.045
+     ],
+     "colour": "black",
+     "hue": 0.0,
+     "rgb": [
+      0.12,
+      0.116,
+      0.116
+     ],
+     "half_h": 0.0225,
+     "coloured": false
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.09,
+     "colour": "cyan",
+     "hue": 184.7635711558031,
+     "rgb": [
+      0.067,
+      0.749,
+      0.773
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "grab the purple cube and put it on the cyan plate",
+   "pos": {
+    "o0": [
+     0.26488693588802614,
+     -0.07381974807873731
+    ],
+    "p0": [
+     0.40466104017098464,
+     -0.24223308644549793
+    ],
+    "o1": [
+     0.29468213149454536,
+     -0.4796332559303144
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 1.4600000381469727,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 8,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.06,
+      0.045,
+      0.05
+     ],
+     "colour": "green",
+     "hue": 119.3893742833874,
+     "rgb": [
+      0.238,
+      0.904,
+      0.231
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.025,
+      0.07
+     ],
+     "colour": "black",
+     "hue": 0.0,
+     "rgb": [
+      0.12,
+      0.116,
+      0.116
+     ],
+     "half_h": 0.035,
+     "coloured": false
+    },
+    {
+     "slot": 2,
+     "kind": "cylinder",
+     "dims": [
+      0.033,
+      0.05
+     ],
+     "colour": "red",
+     "hue": -4.030884391824541,
+     "rgb": [
+      0.818,
+      0.187,
+      0.23
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.1,
+     "colour": "yellow",
+     "hue": 58.92196623043588,
+     "rgb": [
+      0.758,
+      0.737,
+      0.111
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the green object onto the plate",
+   "pos": {
+    "o0": [
+     0.3516114130942378,
+     0.0634386491838867
+    ],
+    "p0": [
+     0.3228514961696611,
+     -0.21297844744705635
+    ],
+    "o1": [
+     0.3956911379652892,
+     0.2420144255876444
+    ],
+    "o2": [
+     0.27791952545030063,
+     -0.4450133351363894
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": false,
+   "fell": true,
+   "other_moved": false,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": false,
+   "dropped": false,
+   "first_lifted": -1,
+   "on_plate_ever": [],
+   "reached": false
+  },
+  {
+   "env": 9,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.045,
+      0.045,
+      0.065
+     ],
+     "colour": "yellow",
+     "hue": 53.076131546434404,
+     "rgb": [
+      0.908,
+      0.809,
+      0.048
+     ],
+     "half_h": 0.0325,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.03,
+      0.06
+     ],
+     "colour": "purple",
+     "hue": 279.07857200964094,
+     "rgb": [
+      0.469,
+      0.152,
+      0.64
+     ],
+     "half_h": 0.03,
+     "coloured": true
+    },
+    {
+     "slot": 2,
+     "kind": "block",
+     "dims": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "colour": "red",
+     "hue": 3.105685454967823,
+     "rgb": [
+      0.602,
+      0.064,
+      0.034
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "green",
+     "hue": 123.7060524323578,
+     "rgb": [
+      0.174,
+      0.882,
+      0.174
+     ]
+    }
+   ],
+   "target": 2,
+   "target_plate": 0,
+   "instruction": "grab the red cube and put it on the green plate",
+   "pos": {
+    "o2": [
+     0.3717618555022892,
+     -0.3701811779631966
+    ],
+    "p0": [
+     0.4453820644480543,
+     -0.09140443853163666
+    ],
+    "o0": [
+     0.2823692546318516,
+     0.08000371861629185
+    ],
+    "o1": [
+     0.45057775313539966,
+     -0.27108824182654867
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": false,
+   "fell": false,
+   "other_moved": true,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": false,
+   "dropped": false,
+   "first_lifted": -1,
+   "on_plate_ever": [],
+   "reached": true
+  },
+  {
+   "env": 10,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.065,
+      0.05,
+      0.045
+     ],
+     "colour": "blue",
+     "hue": 230.16671828428846,
+     "rgb": [
+      0.13,
+      0.204,
+      0.586
+     ],
+     "half_h": 0.0225,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.022,
+      0.08
+     ],
+     "colour": "yellow",
+     "hue": 52.53120820112967,
+     "rgb": [
+      0.727,
+      0.653,
+      0.134
+     ],
+     "half_h": 0.04,
+     "coloured": true
+    },
+    {
+     "slot": 2,
+     "kind": "block",
+     "dims": [
+      0.06,
+      0.045,
+      0.05
+     ],
+     "colour": "red",
+     "hue": 3.9668333375128793,
+     "rgb": [
+      0.675,
+      0.095,
+      0.054
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 3,
+     "kind": "cylinder",
+     "dims": [
+      0.025,
+      0.07
+     ],
+     "colour": "purple",
+     "hue": 281.3556377382925,
+     "rgb": [
+      0.696,
+      0.21,
+      0.916
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.07,
+     "colour": "cyan",
+     "hue": 182.06724466643882,
+     "rgb": [
+      0.167,
+      0.823,
+      0.846
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.09,
+     "colour": "green",
+     "hue": 119.34170980466395,
+     "rgb": [
+      0.15,
+      0.894,
+      0.15
+     ]
+    }
+   ],
+   "target": 2,
+   "target_plate": 1,
+   "instruction": "put the red block on the green plate",
+   "pos": {
+    "o2": [
+     0.33683877048351385,
+     0.058756630618592764
+    ],
+    "p1": [
+     0.30553985543704604,
+     -0.21194638480757252
+    ],
+    "o0": [
+     0.5036793028684601,
+     -0.26262312239570684
+    ],
+    "o1": [
+     0.4923733297509281,
+     -0.031628873858834505
+    ],
+    "o3": [
+     0.5082667609512186,
+     0.20717101247568848
+    ],
+    "p0": [
+     0.3690759984698386,
+     -0.47024297706058676
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 2.9000000953674316,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 2,
+   "on_plate_ever": [
+    1
+   ],
+   "reached": true
+  },
+  {
+   "env": 11,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.025,
+      0.07
+     ],
+     "colour": "yellow",
+     "hue": 52.58837965226791,
+     "rgb": [
+      0.918,
+      0.838,
+      0.272
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.033,
+      0.05
+     ],
+     "colour": "cyan",
+     "hue": 176.96919626121294,
+     "rgb": [
+      0.046,
+      0.61,
+      0.582
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.08,
+     "colour": "green",
+     "hue": 114.8931532945231,
+     "rgb": [
+      0.107,
+      0.594,
+      0.107
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.1,
+     "colour": "blue",
+     "hue": 227.17101586177134,
+     "rgb": [
+      0.091,
+      0.187,
+      0.57
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 1,
+   "instruction": "place the yellow cylinder onto the blue plate",
+   "pos": {
+    "o0": [
+     0.31469546441380647,
+     -0.16053947846308828
+    ],
+    "p1": [
+     0.4362417054858153,
+     -0.37851564222907313
+    ],
+    "o1": [
+     0.48144238508456344,
+     0.02914215004028431
+    ],
+    "p0": [
+     0.31375299886389807,
+     0.1661505502492917
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 2,
+   "success": false,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 1.340000033378601,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    1
+   ],
+   "reached": true
+  },
+  {
+   "env": 12,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.03,
+      0.06
+     ],
+     "colour": "blue",
+     "hue": 233.88392535874917,
+     "rgb": [
+      0.089,
+      0.138,
+      0.566
+     ],
+     "half_h": 0.03,
+     "coloured": true
+    },
+    {
+     "slot": 2,
+     "kind": "block",
+     "dims": [
+      0.065,
+      0.05,
+      0.045
+     ],
+     "colour": "cyan",
+     "hue": 185.93997455856118,
+     "rgb": [
+      0.21,
+      0.696,
+      0.749
+     ],
+     "half_h": 0.0225,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.09,
+     "colour": "red",
+     "hue": -3.196611009110211,
+     "rgb": [
+      0.827,
+      0.229,
+      0.229
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.06,
+     "colour": "green",
+     "hue": 116.88612853808574,
+     "rgb": [
+      0.165,
+      0.686,
+      0.165
+     ]
+    }
+   ],
+   "target": 2,
+   "target_plate": 0,
+   "instruction": "pick up the cyan block and place it on the red plate",
+   "pos": {
+    "o2": [
+     0.2589128171255737,
+     -0.25404046802239044
+    ],
+    "p0": [
+     0.336902085364398,
+     0.08080308956859811
+    ],
+    "o0": [
+     0.3811074757636902,
+     -0.1263784772259729
+    ],
+    "p1": [
+     0.4164253622956443,
+     -0.31240144220963695
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 1,
+   "success": false,
+   "fell": false,
+   "other_moved": true,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 2,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 13,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.022,
+      0.08
+     ],
+     "colour": "red",
+     "hue": 0.2931953022714353,
+     "rgb": [
+      0.851,
+      0.053,
+      0.049
+     ],
+     "half_h": 0.04,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.06,
+      0.045,
+      0.05
+     ],
+     "colour": "blue",
+     "hue": 233.8460512688013,
+     "rgb": [
+      0.199,
+      0.254,
+      0.737
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 2,
+     "kind": "cylinder",
+     "dims": [
+      0.025,
+      0.07
+     ],
+     "colour": "green",
+     "hue": 117.3553664066122,
+     "rgb": [
+      0.17,
+      0.641,
+      0.149
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.1,
+     "colour": "purple",
+     "hue": 287.9723296640936,
+     "rgb": [
+      0.483,
+      0.164,
+      0.62
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.07,
+     "colour": "yellow",
+     "hue": 55.546324502326094,
+     "rgb": [
+      0.731,
+      0.712,
+      0.17
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the red cylinder on the purple plate",
+   "pos": {
+    "o0": [
+     0.26106446800973265,
+     0.0961785200160385
+    ],
+    "p0": [
+     0.40349756017512695,
+     -0.3525286072396042
+    ],
+    "o1": [
+     0.2786520774834931,
+     -0.0780506194491209
+    ],
+    "o2": [
+     0.5190247546629718,
+     0.015158121511075207
+    ],
+    "p1": [
+     0.4223528539681147,
+     0.21143736543663227
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 2.859999895095825,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 14,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.033,
+      0.05
+     ],
+     "colour": "cyan",
+     "hue": 187.21156521245362,
+     "rgb": [
+      0.176,
+      0.63,
+      0.692
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.045,
+      0.045,
+      0.065
+     ],
+     "colour": "black",
+     "hue": 0.0,
+     "rgb": [
+      0.12,
+      0.116,
+      0.116
+     ],
+     "half_h": 0.0325,
+     "coloured": false
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "yellow",
+     "hue": 58.96278809554255,
+     "rgb": [
+      0.89,
+      0.863,
+      0.1
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "pick up the cyan object and place it on the plate",
+   "pos": {
+    "o0": [
+     0.32413246534392115,
+     -0.3167022641611804
+    ],
+    "p0": [
+     0.30674023371861653,
+     0.08804075701353026
+    ],
+    "o1": [
+     0.3475639872193462,
+     -0.45076945953124414
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": false,
+   "fell": false,
+   "other_moved": true,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": false,
+   "dropped": true,
+   "first_lifted": -1,
+   "on_plate_ever": [],
+   "reached": false
+  },
+  {
+   "env": 15,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "colour": "green",
+     "hue": 123.14568789293153,
+     "rgb": [
+      0.126,
+      0.885,
+      0.166
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.065,
+      0.05,
+      0.045
+     ],
+     "colour": "blue",
+     "hue": 232.64001395469222,
+     "rgb": [
+      0.137,
+      0.221,
+      0.819
+     ],
+     "half_h": 0.0225,
+     "coloured": true
+    },
+    {
+     "slot": 2,
+     "kind": "cylinder",
+     "dims": [
+      0.022,
+      0.08
+     ],
+     "colour": "yellow",
+     "hue": 63.168837265888854,
+     "rgb": [
+      0.616,
+      0.648,
+      0.059
+     ],
+     "half_h": 0.04,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.07,
+     "colour": "purple",
+     "hue": 283.48478930266015,
+     "rgb": [
+      0.459,
+      0.097,
+      0.614
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.09,
+     "colour": "red",
+     "hue": -1.603712765969659,
+     "rgb": [
+      0.81,
+      0.242,
+      0.242
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "pick up the blue block and place it on the purple plate",
+   "pos": {
+    "o1": [
+     0.41056865579612767,
+     -0.1990540112330592
+    ],
+    "p0": [
+     0.3446746599045403,
+     -0.023766317069610854
+    ],
+    "o0": [
+     0.37137859614210444,
+     -0.45826687819921336
+    ],
+    "o2": [
+     0.3036799179078325,
+     -0.2843870686969319
+    ],
+    "p1": [
+     0.471864840828213,
+     0.23987193726113099
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 1,
+   "success": false,
+   "fell": false,
+   "other_moved": true,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": false,
+   "dropped": false,
+   "first_lifted": -1,
+   "on_plate_ever": [],
+   "reached": false
+  },
+  {
+   "env": 16,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.06,
+      0.045,
+      0.05
+     ],
+     "colour": "green",
+     "hue": 117.10346791847401,
+     "rgb": [
+      0.138,
+      0.897,
+      0.099
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.025,
+      0.07
+     ],
+     "colour": "grey",
+     "hue": 0.0,
+     "rgb": [
+      0.5,
+      0.485,
+      0.485
+     ],
+     "half_h": 0.035,
+     "coloured": false
+    },
+    {
+     "slot": 2,
+     "kind": "cylinder",
+     "dims": [
+      0.033,
+      0.05
+     ],
+     "colour": "yellow",
+     "hue": 54.16224951209615,
+     "rgb": [
+      0.635,
+      0.589,
+      0.168
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.08,
+     "colour": "purple",
+     "hue": 280.59407807832844,
+     "rgb": [
+      0.574,
+      0.216,
+      0.727
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.1,
+     "colour": "cyan",
+     "hue": 176.0147137984159,
+     "rgb": [
+      0.156,
+      0.554,
+      0.567
+     ]
+    }
+   ],
+   "target": 2,
+   "target_plate": 1,
+   "instruction": "put the yellow cylinder onto the cyan plate",
+   "pos": {
+    "o2": [
+     0.2522242750232542,
+     0.03824877046557673
+    ],
+    "p1": [
+     0.43332569179217684,
+     -0.3767593931474746
+    ],
+    "o0": [
+     0.45705738432442944,
+     0.10692180061912837
+    ],
+    "o1": [
+     0.43798840755314605,
+     -0.08655552134747302
+    ],
+    "p0": [
+     0.3131673955619866,
+     0.24070407608672828
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": false,
+   "fell": false,
+   "other_moved": true,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": true,
+   "dropped": true,
+   "first_lifted": 2,
+   "on_plate_ever": [
+    1
+   ],
+   "reached": true
+  },
+  {
+   "env": 17,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.045,
+      0.045,
+      0.065
+     ],
+     "colour": "blue",
+     "hue": 226.64542430625133,
+     "rgb": [
+      0.048,
+      0.219,
+      0.815
+     ],
+     "half_h": 0.0325,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.03,
+      0.06
+     ],
+     "colour": "yellow",
+     "hue": 62.86986431924224,
+     "rgb": [
+      0.739,
+      0.771,
+      0.088
+     ],
+     "half_h": 0.03,
+     "coloured": true
+    },
+    {
+     "slot": 2,
+     "kind": "block",
+     "dims": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "colour": "black",
+     "hue": 0.0,
+     "rgb": [
+      0.12,
+      0.116,
+      0.116
+     ],
+     "half_h": 0.025,
+     "coloured": false
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.09,
+     "colour": "green",
+     "hue": 119.6744911044023,
+     "rgb": [
+      0.163,
+      0.811,
+      0.163
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.06,
+     "colour": "cyan",
+     "hue": 186.19461094022435,
+     "rgb": [
+      0.084,
+      0.542,
+      0.557
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 1,
+   "instruction": "put the blue object on the cyan plate",
+   "pos": {
+    "o0": [
+     0.2543928047951513,
+     -0.3173111950228483
+    ],
+    "p1": [
+     0.37744166837044646,
+     -0.2099845289804238
+    ],
+    "o1": [
+     0.3163793635930964,
+     -0.04615185990612558
+    ],
+    "o2": [
+     0.4675000071851656,
+     -0.420988449358486
+    ],
+    "p0": [
+     0.3443248523568898,
+     0.2466129764752687
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 1,
+   "success": false,
+   "fell": false,
+   "other_moved": false,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": false,
+   "dropped": false,
+   "first_lifted": -1,
+   "on_plate_ever": [],
+   "reached": false
+  },
+  {
+   "env": 18,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.065,
+      0.05,
+      0.045
+     ],
+     "colour": "cyan",
+     "hue": 182.10816507830614,
+     "rgb": [
+      0.121,
+      0.576,
+      0.593
+     ],
+     "half_h": 0.0225,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.022,
+      0.08
+     ],
+     "colour": "blue",
+     "hue": 232.67803554880481,
+     "rgb": [
+      0.122,
+      0.212,
+      0.858
+     ],
+     "half_h": 0.04,
+     "coloured": true
+    },
+    {
+     "slot": 2,
+     "kind": "block",
+     "dims": [
+      0.06,
+      0.045,
+      0.05
+     ],
+     "colour": "green",
+     "hue": 114.35875280852298,
+     "rgb": [
+      0.22,
+      0.848,
+      0.155
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.1,
+     "colour": "red",
+     "hue": 3.680125887386641,
+     "rgb": [
+      0.826,
+      0.134,
+      0.134
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.07,
+     "colour": "purple",
+     "hue": 285.9776007720798,
+     "rgb": [
+      0.531,
+      0.18,
+      0.682
+     ]
+    }
+   ],
+   "target": 2,
+   "target_plate": 0,
+   "instruction": "pick up the green block and place it on the red plate",
+   "pos": {
+    "o2": [
+     0.2580844593681361,
+     -0.3046967798930016
+    ],
+    "p0": [
+     0.3635422851635672,
+     0.03632428694662554
+    ],
+    "o0": [
+     0.2933917210971558,
+     0.24923327823694796
+    ],
+    "o1": [
+     0.4592683769278111,
+     -0.4176113115908421
+    ],
+    "p1": [
+     0.4819666472826692,
+     -0.23416806621803685
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 1,
+   "success": false,
+   "fell": false,
+   "other_moved": false,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 2,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 19,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.025,
+      0.07
+     ],
+     "colour": "purple",
+     "hue": 285.0892131532104,
+     "rgb": [
+      0.604,
+      0.097,
+      0.772
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.033,
+      0.05
+     ],
+     "colour": "black",
+     "hue": 0.0,
+     "rgb": [
+      0.12,
+      0.116,
+      0.116
+     ],
+     "half_h": 0.025,
+     "coloured": false
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "blue",
+     "hue": 224.43948195043865,
+     "rgb": [
+      0.18,
+      0.315,
+      0.855
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.08,
+     "colour": "yellow",
+     "hue": 62.06771321237318,
+     "rgb": [
+      0.949,
+      0.926,
+      0.279
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "move the purple cylinder to the blue plate",
+   "pos": {
+    "o0": [
+     0.4066003365939934,
+     -0.217796258529398
+    ],
+    "p0": [
+     0.33972263493983007,
+     -0.009366782347586478
+    ],
+    "o1": [
+     0.5095858525920542,
+     0.2162648038397803
+    ],
+    "p1": [
+     0.3708595861622269,
+     -0.45208159247050406
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 2,
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 1.3600000143051147,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 20,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.03,
+      0.06
+     ],
+     "colour": "blue",
+     "hue": 233.15409923056126,
+     "rgb": [
+      0.218,
+      0.289,
+      0.841
+     ],
+     "half_h": 0.03,
+     "coloured": true
+    },
+    {
+     "slot": 3,
+     "kind": "cylinder",
+     "dims": [
+      0.022,
+      0.08
+     ],
+     "colour": "green",
+     "hue": 118.47100124334126,
+     "rgb": [
+      0.161,
+      0.882,
+      0.143
+     ],
+     "half_h": 0.04,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.07,
+     "colour": "yellow",
+     "hue": 57.79531869705856,
+     "rgb": [
+      0.832,
+      0.81,
+      0.157
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.09,
+     "colour": "purple",
+     "hue": 279.7167114141656,
+     "rgb": [
+      0.526,
+      0.043,
+      0.733
+     ]
+    }
+   ],
+   "target": 3,
+   "target_plate": 0,
+   "instruction": "put the green cylinder onto the yellow plate",
+   "pos": {
+    "o3": [
+     0.36522946697572656,
+     -0.19804646283017707
+    ],
+    "p0": [
+     0.35127653326923436,
+     0.07828719660646366
+    ],
+    "o0": [
+     0.49335667288149876,
+     -0.27389209923712526
+    ],
+    "p1": [
+     0.33743314017911513,
+     -0.4724737900160671
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 2,
+   "success": false,
+   "fell": false,
+   "other_moved": true,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": false,
+   "dropped": true,
+   "first_lifted": -1,
+   "on_plate_ever": [],
+   "reached": false
+  },
+  {
+   "env": 21,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.022,
+      0.08
+     ],
+     "colour": "purple",
+     "hue": 281.0543587925134,
+     "rgb": [
+      0.559,
+      0.051,
+      0.794
+     ],
+     "half_h": 0.04,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.06,
+      0.045,
+      0.05
+     ],
+     "colour": "grey",
+     "hue": 0.0,
+     "rgb": [
+      0.5,
+      0.485,
+      0.485
+     ],
+     "half_h": 0.025,
+     "coloured": false
+    },
+    {
+     "slot": 2,
+     "kind": "cylinder",
+     "dims": [
+      0.025,
+      0.07
+     ],
+     "colour": "green",
+     "hue": 123.84071853393124,
+     "rgb": [
+      0.177,
+      0.639,
+      0.206
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.08,
+     "colour": "cyan",
+     "hue": 187.91221049139136,
+     "rgb": [
+      0.072,
+      0.824,
+      0.849
+     ]
+    }
+   ],
+   "target": 2,
+   "target_plate": 0,
+   "instruction": "place the green cylinder onto the cyan plate",
+   "pos": {
+    "o2": [
+     0.4271759669316648,
+     -0.024379689071084065
+    ],
+    "p0": [
+     0.4394196463888994,
+     -0.2873632368685437
+    ],
+    "o0": [
+     0.2909229080443829,
+     -0.47202731846806373
+    ],
+    "o1": [
+     0.37843337898723134,
+     0.24170907851080337
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 3.5799999237060547,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 2,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 22,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.033,
+      0.05
+     ],
+     "colour": "purple",
+     "hue": 280.3629533279564,
+     "rgb": [
+      0.693,
+      0.248,
+      0.91
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.045,
+      0.045,
+      0.065
+     ],
+     "colour": "grey",
+     "hue": 0.0,
+     "rgb": [
+      0.5,
+      0.485,
+      0.485
+     ],
+     "half_h": 0.0325,
+     "coloured": false
+    },
+    {
+     "slot": 2,
+     "kind": "cylinder",
+     "dims": [
+      0.03,
+      0.06
+     ],
+     "colour": "yellow",
+     "hue": 55.6036406707114,
+     "rgb": [
+      0.633,
+      0.589,
+      0.032
+     ],
+     "half_h": 0.03,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.09,
+     "colour": "red",
+     "hue": 4.948194813647264,
+     "rgb": [
+      0.78,
+      0.073,
+      0.073
+     ]
+    }
+   ],
+   "target": 2,
+   "target_plate": 0,
+   "instruction": "grab the yellow cylinder and put it on the red plate",
+   "pos": {
+    "o2": [
+     0.2795667322323915,
+     0.01008670435294845
+    ],
+    "p0": [
+     0.33654225581492236,
+     -0.20508962922628815
+    ],
+    "o0": [
+     0.3624278435134235,
+     -0.4373488115842601
+    ],
+    "o1": [
+     0.4703142091830963,
+     0.10081422590443556
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 1.5,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 2,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 23,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "colour": "purple",
+     "hue": 278.085454415945,
+     "rgb": [
+      0.576,
+      0.115,
+      0.841
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 2,
+     "kind": "cylinder",
+     "dims": [
+      0.022,
+      0.08
+     ],
+     "colour": "cyan",
+     "hue": 177.80248338835537,
+     "rgb": [
+      0.165,
+      0.568,
+      0.553
+     ],
+     "half_h": 0.04,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.1,
+     "colour": "green",
+     "hue": 118.26857679329595,
+     "rgb": [
+      0.184,
+      0.759,
+      0.184
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.07,
+     "colour": "red",
+     "hue": -3.0048324023867212,
+     "rgb": [
+      0.925,
+      0.248,
+      0.248
+     ]
+    }
+   ],
+   "target": 2,
+   "target_plate": 1,
+   "instruction": "pick up the cyan cylinder and place it on the red plate",
+   "pos": {
+    "o2": [
+     0.30761236989688223,
+     -0.1157041146395319
+    ],
+    "p1": [
+     0.43993024048705676,
+     -0.32746767171177854
+    ],
+    "o0": [
+     0.49719621413620263,
+     -0.1493815026099911
+    ],
+    "p0": [
+     0.46511796569682684,
+     0.14611371504688841
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 2,
+   "success": false,
+   "fell": false,
+   "other_moved": false,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": true,
+   "dropped": true,
+   "first_lifted": 2,
+   "on_plate_ever": [],
+   "reached": true
+  },
+  {
+   "env": 24,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.06,
+      0.045,
+      0.05
+     ],
+     "colour": "yellow",
+     "hue": 59.592276507055054,
+     "rgb": [
+      0.562,
+      0.559,
+      0.042
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.025,
+      0.07
+     ],
+     "colour": "red",
+     "hue": 4.976482014049889,
+     "rgb": [
+      0.567,
+      0.079,
+      0.035
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    },
+    {
+     "slot": 2,
+     "kind": "cylinder",
+     "dims": [
+      0.033,
+      0.05
+     ],
+     "colour": "white",
+     "hue": 0.0,
+     "rgb": [
+      0.92,
+      0.892,
+      0.892
+     ],
+     "half_h": 0.025,
+     "coloured": false
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "cyan",
+     "hue": 182.992333233588,
+     "rgb": [
+      0.113,
+      0.542,
+      0.557
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.08,
+     "colour": "green",
+     "hue": 121.090069624924,
+     "rgb": [
+      0.048,
+      0.61,
+      0.048
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 1,
+   "instruction": "grab the red cylinder and put it on the green plate",
+   "pos": {
+    "o1": [
+     0.2812043381016942,
+     -0.0583475209399148
+    ],
+    "p1": [
+     0.4411437448074498,
+     -0.1672729202411264
+    ],
+    "o0": [
+     0.48482634393871515,
+     -0.3748718768448013
+    ],
+    "o2": [
+     0.34655492883018413,
+     -0.3530973110592547
+    ],
+    "p0": [
+     0.482818642451287,
+     0.1356899638568574
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": false,
+   "fell": false,
+   "other_moved": false,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [
+    1
+   ],
+   "reached": true
+  },
+  {
+   "env": 25,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.045,
+      0.045,
+      0.065
+     ],
+     "colour": "blue",
+     "hue": 226.0722367201493,
+     "rgb": [
+      0.13,
+      0.315,
+      0.928
+     ],
+     "half_h": 0.0325,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.03,
+      0.06
+     ],
+     "colour": "grey",
+     "hue": 0.0,
+     "rgb": [
+      0.5,
+      0.485,
+      0.485
+     ],
+     "half_h": 0.03,
+     "coloured": false
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.07,
+     "colour": "cyan",
+     "hue": 183.17074803737543,
+     "rgb": [
+      0.19,
+      0.737,
+      0.756
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.09,
+     "colour": "yellow",
+     "hue": 60.97711270393354,
+     "rgb": [
+      0.661,
+      0.646,
+      0.189
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 1,
+   "instruction": "place the blue block onto the yellow plate",
+   "pos": {
+    "o0": [
+     0.26012764692243906,
+     -0.04642830434896256
+    ],
+    "p1": [
+     0.32886635653635227,
+     -0.273111152387692
+    ],
+    "o1": [
+     0.3538473465797492,
+     0.18564027610535405
+    ],
+    "p0": [
+     0.4372587128465619,
+     -0.007744765989814939
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 2,
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 5.539999961853027,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    1
+   ],
+   "reached": true
+  },
+  {
+   "env": 26,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.065,
+      0.05,
+      0.045
+     ],
+     "colour": "cyan",
+     "hue": 180.31403246978388,
+     "rgb": [
+      0.142,
+      0.756,
+      0.759
+     ],
+     "half_h": 0.0225,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.022,
+      0.08
+     ],
+     "colour": "green",
+     "hue": 121.09456897657005,
+     "rgb": [
+      0.036,
+      0.607,
+      0.047
+     ],
+     "half_h": 0.04,
+     "coloured": true
+    },
+    {
+     "slot": 2,
+     "kind": "block",
+     "dims": [
+      0.06,
+      0.045,
+      0.05
+     ],
+     "colour": "blue",
+     "hue": 229.9322815581915,
+     "rgb": [
+      0.172,
+      0.293,
+      0.89
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.08,
+     "colour": "purple",
+     "hue": 279.23084852102926,
+     "rgb": [
+      0.64,
+      0.141,
+      0.854
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.1,
+     "colour": "red",
+     "hue": 0.67184632751135,
+     "rgb": [
+      0.645,
+      0.062,
+      0.062
+     ]
+    }
+   ],
+   "target": 2,
+   "target_plate": 0,
+   "instruction": "grab the blue block and put it on the purple plate",
+   "pos": {
+    "o2": [
+     0.30129012404361255,
+     0.09431605335129867
+    ],
+    "p0": [
+     0.41236332151141397,
+     -0.10011507979879103
+    ],
+    "o0": [
+     0.5123807421071777,
+     -0.3701214987036691
+    ],
+    "o1": [
+     0.27773262250283026,
+     -0.3860259496524089
+    ],
+    "p1": [
+     0.4958798934809604,
+     0.20526894521393302
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": false,
+   "fell": false,
+   "other_moved": false,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 2,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 27,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.025,
+      0.07
+     ],
+     "colour": "cyan",
+     "hue": 183.75773701456086,
+     "rgb": [
+      0.103,
+      0.849,
+      0.899
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.033,
+      0.05
+     ],
+     "colour": "white",
+     "hue": 0.0,
+     "rgb": [
+      0.92,
+      0.892,
+      0.892
+     ],
+     "half_h": 0.025,
+     "coloured": false
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.09,
+     "colour": "yellow",
+     "hue": 54.622487849731215,
+     "rgb": [
+      0.87,
+      0.849,
+      0.241
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.06,
+     "colour": "red",
+     "hue": 5.393680486992309,
+     "rgb": [
+      0.899,
+      0.155,
+      0.155
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 1,
+   "instruction": "put the cyan cylinder onto the red plate",
+   "pos": {
+    "o0": [
+     0.26032391869139726,
+     -0.20383570099911935
+    ],
+    "p1": [
+     0.4462922089554915,
+     -0.17026098459319233
+    ],
+    "o1": [
+     0.37931914677039835,
+     -0.35100548399427445
+    ],
+    "p0": [
+     0.31253844737917463,
+     0.1795183216221785
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": false,
+   "fell": false,
+   "other_moved": true,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": true,
+   "dropped": true,
+   "first_lifted": 0,
+   "on_plate_ever": [],
+   "reached": true
+  },
+  {
+   "env": 28,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.03,
+      0.06
+     ],
+     "colour": "yellow",
+     "hue": 55.83993908597053,
+     "rgb": [
+      0.938,
+      0.878,
+      0.076
+     ],
+     "half_h": 0.03,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "colour": "grey",
+     "hue": 0.0,
+     "rgb": [
+      0.5,
+      0.485,
+      0.485
+     ],
+     "half_h": 0.025,
+     "coloured": false
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.1,
+     "colour": "green",
+     "hue": 121.45885576743342,
+     "rgb": [
+      0.13,
+      0.667,
+      0.13
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.07,
+     "colour": "blue",
+     "hue": 225.4566907316017,
+     "rgb": [
+      0.112,
+      0.216,
+      0.634
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the yellow cylinder onto the green plate",
+   "pos": {
+    "o0": [
+     0.26353863436786507,
+     -0.09453599388192985
+    ],
+    "p0": [
+     0.3543717672287406,
+     -0.33065550589094905
+    ],
+    "o1": [
+     0.4941546414923777,
+     -0.09014784311573881
+    ],
+    "p1": [
+     0.4441871697398526,
+     0.13441129578844468
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 2,
+   "success": false,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 2.140000104904175,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": true,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 29,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.022,
+      0.08
+     ],
+     "colour": "blue",
+     "hue": 227.2327855039156,
+     "rgb": [
+      0.155,
+      0.296,
+      0.819
+     ],
+     "half_h": 0.04,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.06,
+      0.045,
+      0.05
+     ],
+     "colour": "purple",
+     "hue": 276.8618145003859,
+     "rgb": [
+      0.435,
+      0.066,
+      0.667
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 2,
+     "kind": "cylinder",
+     "dims": [
+      0.025,
+      0.07
+     ],
+     "colour": "black",
+     "hue": 0.0,
+     "rgb": [
+      0.12,
+      0.116,
+      0.116
+     ],
+     "half_h": 0.035,
+     "coloured": false
+    },
+    {
+     "slot": 3,
+     "kind": "cylinder",
+     "dims": [
+      0.033,
+      0.05
+     ],
+     "colour": "yellow",
+     "hue": 62.93240587093288,
+     "rgb": [
+      0.743,
+      0.771,
+      0.195
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "green",
+     "hue": 122.55410235612248,
+     "rgb": [
+      0.076,
+      0.806,
+      0.076
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "grab the blue cylinder and put it on the plate",
+   "pos": {
+    "o0": [
+     0.2637848874771504,
+     0.0672017075699351
+    ],
+    "p0": [
+     0.39163183021824666,
+     -0.24032708289794355
+    ],
+    "o1": [
+     0.4797231472764654,
+     0.13224307050206097
+    ],
+    "o2": [
+     0.334489150451864,
+     0.24295012015121276
+    ],
+    "o3": [
+     0.4694401878759624,
+     -0.4540801661178647
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": false,
+   "fell": false,
+   "other_moved": false,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [],
+   "reached": true
+  },
+  {
+   "env": 30,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.033,
+      0.05
+     ],
+     "colour": "blue",
+     "hue": 233.73238216176495,
+     "rgb": [
+      0.086,
+      0.156,
+      0.75
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.045,
+      0.045,
+      0.065
+     ],
+     "colour": "green",
+     "hue": 114.83113281634859,
+     "rgb": [
+      0.186,
+      0.688,
+      0.138
+     ],
+     "half_h": 0.0325,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.07,
+     "colour": "yellow",
+     "hue": 54.191374927853644,
+     "rgb": [
+      0.863,
+      0.839,
+      0.133
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.09,
+     "colour": "red",
+     "hue": -1.2562862210788461,
+     "rgb": [
+      0.93,
+      0.257,
+      0.257
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "grab the green block and put it on the yellow plate",
+   "pos": {
+    "o1": [
+     0.309542667695981,
+     -0.168733104037159
+    ],
+    "p0": [
+     0.4170284976716115,
+     -0.35163112167027566
+    ],
+    "o0": [
+     0.4771323667167484,
+     -0.06968418907665536
+    ],
+    "p1": [
+     0.4939424647312153,
+     0.21184798444814257
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 1,
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 1.9199999570846558,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 31,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "colour": "yellow",
+     "hue": 57.549812658487625,
+     "rgb": [
+      0.942,
+      0.911,
+      0.198
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.065,
+      0.05,
+      0.045
+     ],
+     "colour": "red",
+     "hue": 5.338867500290272,
+     "rgb": [
+      0.91,
+      0.303,
+      0.243
+     ],
+     "half_h": 0.0225,
+     "coloured": true
+    },
+    {
+     "slot": 2,
+     "kind": "cylinder",
+     "dims": [
+      0.022,
+      0.08
+     ],
+     "colour": "purple",
+     "hue": 283.2779613578333,
+     "rgb": [
+      0.677,
+      0.061,
+      0.915
+     ],
+     "half_h": 0.04,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.08,
+     "colour": "cyan",
+     "hue": 180.0957168170593,
+     "rgb": [
+      0.112,
+      0.686,
+      0.705
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "put the red block onto the cyan plate",
+   "pos": {
+    "o1": [
+     0.31402606570784786,
+     -0.30498779409982235
+    ],
+    "p0": [
+     0.3510617107228214,
+     -0.010948842356595045
+    ],
+    "o0": [
+     0.43728105061733885,
+     -0.4738080679140057
+    ],
+    "o2": [
+     0.4734831179126181,
+     0.1740272041449048
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 1.7799999713897705,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 32,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.06,
+      0.045,
+      0.05
+     ],
+     "colour": "yellow",
+     "hue": 58.02329837517988,
+     "rgb": [
+      0.828,
+      0.805,
+      0.127
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.025,
+      0.07
+     ],
+     "colour": "green",
+     "hue": 115.26150865859864,
+     "rgb": [
+      0.334,
+      0.946,
+      0.281
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    },
+    {
+     "slot": 2,
+     "kind": "cylinder",
+     "dims": [
+      0.033,
+      0.05
+     ],
+     "colour": "cyan",
+     "hue": 179.83503023831352,
+     "rgb": [
+      0.148,
+      0.871,
+      0.869
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 3,
+     "kind": "block",
+     "dims": [
+      0.045,
+      0.045,
+      0.065
+     ],
+     "colour": "purple",
+     "hue": 285.23280014558856,
+     "rgb": [
+      0.498,
+      0.086,
+      0.633
+     ],
+     "half_h": 0.0325,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.09,
+     "colour": "red",
+     "hue": -0.8075785300674294,
+     "rgb": [
+      0.803,
+      0.126,
+      0.126
+     ]
+    }
+   ],
+   "target": 3,
+   "target_plate": 0,
+   "instruction": "put the purple block on the plate",
+   "pos": {
+    "o3": [
+     0.31997388866282156,
+     0.06537290118423505
+    ],
+    "p0": [
+     0.3218272998758833,
+     -0.15158331974801076
+    ],
+    "o0": [
+     0.4262306648620492,
+     0.20021538942782668
+    ],
+    "o1": [
+     0.5001949026250099,
+     0.09561161785843197
+    ],
+    "o2": [
+     0.3916561731653981,
+     -0.3652401595348426
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 1.8799999952316284,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 3,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 33,
+   "objects": [
+    {
+     "slot": 2,
+     "kind": "block",
+     "dims": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "colour": "blue",
+     "hue": 225.91339784107151,
+     "rgb": [
+      0.1,
+      0.207,
+      0.557
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.1,
+     "colour": "yellow",
+     "hue": 60.694734126883446,
+     "rgb": [
+      0.563,
+      0.549,
+      0.143
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.07,
+     "colour": "green",
+     "hue": 119.3595845078899,
+     "rgb": [
+      0.106,
+      0.93,
+      0.106
+     ]
+    }
+   ],
+   "target": 2,
+   "target_plate": 0,
+   "instruction": "place the blue object onto the yellow plate",
+   "pos": {
+    "o2": [
+     0.3834093506386307,
+     -0.031162484733299356
+    ],
+    "p0": [
+     0.41583589156911704,
+     -0.3281618117101271
+    ],
+    "p1": [
+     0.3810596168053739,
+     0.20411791940199508
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 2,
+   "success": false,
+   "fell": false,
+   "other_moved": false,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 2,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 34,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.065,
+      0.05,
+      0.045
+     ],
+     "colour": "yellow",
+     "hue": 55.34791634238493,
+     "rgb": [
+      0.925,
+      0.869,
+      0.21
+     ],
+     "half_h": 0.0225,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.022,
+      0.08
+     ],
+     "colour": "cyan",
+     "hue": 183.3815694399855,
+     "rgb": [
+      0.087,
+      0.584,
+      0.614
+     ],
+     "half_h": 0.04,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "blue",
+     "hue": 228.95951667732461,
+     "rgb": [
+      0.197,
+      0.294,
+      0.686
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.08,
+     "colour": "green",
+     "hue": 115.1982762093674,
+     "rgb": [
+      0.166,
+      0.654,
+      0.166
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 1,
+   "instruction": "place the yellow block onto the green plate",
+   "pos": {
+    "o0": [
+     0.41327159858318907,
+     -0.3182214078609301
+    ],
+    "p1": [
+     0.32851944204332645,
+     -0.09037465160335562
+    ],
+    "o1": [
+     0.27051914181306813,
+     0.11265599026614914
+    ],
+    "p0": [
+     0.3677132092405494,
+     0.24402382459457062
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": false,
+   "fell": false,
+   "other_moved": false,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": false,
+   "dropped": false,
+   "first_lifted": -1,
+   "on_plate_ever": [],
+   "reached": false
+  },
+  {
+   "env": 35,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.025,
+      0.07
+     ],
+     "colour": "green",
+     "hue": 116.2502813852683,
+     "rgb": [
+      0.225,
+      0.701,
+      0.193
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    },
+    {
+     "slot": 2,
+     "kind": "block",
+     "dims": [
+      0.045,
+      0.045,
+      0.065
+     ],
+     "colour": "yellow",
+     "hue": 57.29021443929903,
+     "rgb": [
+      0.938,
+      0.902,
+      0.138
+     ],
+     "half_h": 0.0325,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.07,
+     "colour": "purple",
+     "hue": 283.9766467558664,
+     "rgb": [
+      0.466,
+      0.037,
+      0.65
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.09,
+     "colour": "blue",
+     "hue": 224.35749158453123,
+     "rgb": [
+      0.149,
+      0.288,
+      0.843
+     ]
+    }
+   ],
+   "target": 2,
+   "target_plate": 1,
+   "instruction": "grab the yellow block and put it on the blue plate",
+   "pos": {
+    "o2": [
+     0.3931267989954895,
+     -0.20929228005676095
+    ],
+    "p1": [
+     0.38797572509287315,
+     0.05600415135433523
+    ],
+    "o0": [
+     0.3114207780870052,
+     -0.3404937478531212
+    ],
+    "p0": [
+     0.464465848879663,
+     -0.42484068690545973
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 2,
+   "success": false,
+   "fell": false,
+   "other_moved": true,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": false,
+   "dropped": false,
+   "first_lifted": -1,
+   "on_plate_ever": [],
+   "reached": false
+  },
+  {
+   "env": 36,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.03,
+      0.06
+     ],
+     "colour": "purple",
+     "hue": 278.4057152960868,
+     "rgb": [
+      0.62,
+      0.107,
+      0.909
+     ],
+     "half_h": 0.03,
+     "coloured": true
+    },
+    {
+     "slot": 3,
+     "kind": "cylinder",
+     "dims": [
+      0.022,
+      0.08
+     ],
+     "colour": "red",
+     "hue": 3.1758155093260907,
+     "rgb": [
+      0.847,
+      0.281,
+      0.249
+     ],
+     "half_h": 0.04,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.08,
+     "colour": "yellow",
+     "hue": 54.88150226141806,
+     "rgb": [
+      0.597,
+      0.582,
+      0.174
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.1,
+     "colour": "blue",
+     "hue": 227.93199473089297,
+     "rgb": [
+      0.091,
+      0.191,
+      0.592
+     ]
+    }
+   ],
+   "target": 3,
+   "target_plate": 0,
+   "instruction": "put the red cylinder onto the yellow plate",
+   "pos": {
+    "o3": [
+     0.3202061140299243,
+     -0.03771710528424155
+    ],
+    "p0": [
+     0.3558563631538229,
+     -0.36421296593338076
+    ],
+    "o0": [
+     0.5003150703319971,
+     -0.20812436708650578
+    ],
+    "p1": [
+     0.4405734849577778,
+     0.1953452322525958
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 2,
+   "success": false,
+   "fell": false,
+   "other_moved": false,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": true,
+   "dropped": true,
+   "first_lifted": 3,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 37,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.022,
+      0.08
+     ],
+     "colour": "blue",
+     "hue": 224.31963473806877,
+     "rgb": [
+      0.124,
+      0.252,
+      0.614
+     ],
+     "half_h": 0.04,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.06,
+      0.045,
+      0.05
+     ],
+     "colour": "green",
+     "hue": 118.99379635649504,
+     "rgb": [
+      0.196,
+      0.801,
+      0.185
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.09,
+     "colour": "red",
+     "hue": -5.356319288820325,
+     "rgb": [
+      0.677,
+      0.101,
+      0.101
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.06,
+     "colour": "purple",
+     "hue": 284.62177063691934,
+     "rgb": [
+      0.493,
+      0.038,
+      0.688
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "put the green block on the red plate",
+   "pos": {
+    "o1": [
+     0.2873883409998253,
+     -0.06883614393216114
+    ],
+    "p0": [
+     0.3255496535280621,
+     -0.31404666162783124
+    ],
+    "o0": [
+     0.30577494472708533,
+     0.0784774477742296
+    ],
+    "p1": [
+     0.42820088537061496,
+     0.1969476022812947
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 2,
+   "success": false,
+   "fell": false,
+   "other_moved": false,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 38,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.033,
+      0.05
+     ],
+     "colour": "red",
+     "hue": 3.5934156236602632,
+     "rgb": [
+      0.689,
+      0.144,
+      0.109
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.045,
+      0.045,
+      0.065
+     ],
+     "colour": "cyan",
+     "hue": 178.04589313636674,
+     "rgb": [
+      0.103,
+      0.691,
+      0.672
+     ],
+     "half_h": 0.0325,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.1,
+     "colour": "yellow",
+     "hue": 54.24751385155777,
+     "rgb": [
+      0.889,
+      0.867,
+      0.219
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.07,
+     "colour": "green",
+     "hue": 121.02034915659593,
+     "rgb": [
+      0.065,
+      0.866,
+      0.065
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 1,
+   "instruction": "grab the cyan block and put it on the green plate",
+   "pos": {
+    "o1": [
+     0.26303295604777127,
+     0.06511260582861844
+    ],
+    "p1": [
+     0.4110067083279269,
+     -0.11826712909185222
+    ],
+    "o0": [
+     0.512920847818646,
+     0.07669007506778824
+    ],
+    "p0": [
+     0.43076978260273985,
+     -0.3991875074588255
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 1,
+   "success": false,
+   "fell": false,
+   "other_moved": false,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [],
+   "reached": true
+  },
+  {
+   "env": 39,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "colour": "purple",
+     "hue": 278.40749975790845,
+     "rgb": [
+      0.562,
+      0.17,
+      0.782
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.065,
+      0.05,
+      0.045
+     ],
+     "colour": "cyan",
+     "hue": 180.40667642403508,
+     "rgb": [
+      0.179,
+      0.622,
+      0.625
+     ],
+     "half_h": 0.0225,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "red",
+     "hue": 2.2064027218515996,
+     "rgb": [
+      0.828,
+      0.082,
+      0.082
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.08,
+     "colour": "yellow",
+     "hue": 54.88040238132715,
+     "rgb": [
+      0.593,
+      0.577,
+      0.105
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the purple cube onto the red plate",
+   "pos": {
+    "o0": [
+     0.3999691164778604,
+     -0.16731436909980826
+    ],
+    "p0": [
+     0.3797671970165889,
+     -0.3759172229176872
+    ],
+    "o1": [
+     0.2725782603931688,
+     -0.05948990071837895
+    ],
+    "p1": [
+     0.450907292128956,
+     0.17865728136252323
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 2,
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 2.9800000190734863,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 40,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.06,
+      0.045,
+      0.05
+     ],
+     "colour": "green",
+     "hue": 125.97677164174173,
+     "rgb": [
+      0.178,
+      0.784,
+      0.238
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.025,
+      0.07
+     ],
+     "colour": "red",
+     "hue": -3.2266378073331485,
+     "rgb": [
+      0.748,
+      0.131,
+      0.165
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    },
+    {
+     "slot": 2,
+     "kind": "cylinder",
+     "dims": [
+      0.033,
+      0.05
+     ],
+     "colour": "yellow",
+     "hue": 58.2795338280053,
+     "rgb": [
+      0.814,
+      0.796,
+      0.198
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.07,
+     "colour": "purple",
+     "hue": 282.9731042243583,
+     "rgb": [
+      0.707,
+      0.186,
+      0.93
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.09,
+     "colour": "cyan",
+     "hue": 182.6297233460076,
+     "rgb": [
+      0.177,
+      0.758,
+      0.778
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the green block on the purple plate",
+   "pos": {
+    "o0": [
+     0.2689794378588609,
+     -0.3011107379141983
+    ],
+    "p0": [
+     0.33694248483458555,
+     -0.12078274926289434
+    ],
+    "o1": [
+     0.5166287247639201,
+     -0.1272938738693445
+    ],
+    "o2": [
+     0.44072541983662605,
+     -0.27582563915613023
+    ],
+    "p1": [
+     0.39782341091379503,
+     0.22537638645099023
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": false,
+   "fell": false,
+   "other_moved": true,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": false
+  },
+  {
+   "env": 41,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.045,
+      0.045,
+      0.065
+     ],
+     "colour": "yellow",
+     "hue": 55.33495500212633,
+     "rgb": [
+      0.726,
+      0.677,
+      0.09
+     ],
+     "half_h": 0.0325,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.03,
+      0.06
+     ],
+     "colour": "white",
+     "hue": 0.0,
+     "rgb": [
+      0.92,
+      0.892,
+      0.892
+     ],
+     "half_h": 0.03,
+     "coloured": false
+    },
+    {
+     "slot": 2,
+     "kind": "block",
+     "dims": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "colour": "red",
+     "hue": 3.566627717146279,
+     "rgb": [
+      0.687,
+      0.192,
+      0.161
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.08,
+     "colour": "purple",
+     "hue": 286.0011727448208,
+     "rgb": [
+      0.692,
+      0.221,
+      0.893
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.1,
+     "colour": "cyan",
+     "hue": 176.57379064846273,
+     "rgb": [
+      0.147,
+      0.593,
+      0.608
+     ]
+    }
+   ],
+   "target": 2,
+   "target_plate": 1,
+   "instruction": "grab the red object and put it on the cyan plate",
+   "pos": {
+    "o2": [
+     0.3325316501854809,
+     0.08247156609715955
+    ],
+    "p1": [
+     0.3783451174767471,
+     -0.3527370979223953
+    ],
+    "o0": [
+     0.47295966149506674,
+     -0.00500776093144889
+    ],
+    "o1": [
+     0.47531220280435177,
+     -0.13741340309946126
+    ],
+    "p0": [
+     0.48922223292064687,
+     0.1943652545896053
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 4.420000076293945,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 2,
+   "on_plate_ever": [
+    1
+   ],
+   "reached": true
+  },
+  {
+   "env": 42,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.065,
+      0.05,
+      0.045
+     ],
+     "colour": "purple",
+     "hue": 284.324671449584,
+     "rgb": [
+      0.693,
+      0.145,
+      0.887
+     ],
+     "half_h": 0.0225,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.022,
+      0.08
+     ],
+     "colour": "grey",
+     "hue": 0.0,
+     "rgb": [
+      0.5,
+      0.485,
+      0.485
+     ],
+     "half_h": 0.04,
+     "coloured": false
+    },
+    {
+     "slot": 2,
+     "kind": "block",
+     "dims": [
+      0.06,
+      0.045,
+      0.05
+     ],
+     "colour": "green",
+     "hue": 122.80161323241654,
+     "rgb": [
+      0.104,
+      0.812,
+      0.137
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.09,
+     "colour": "cyan",
+     "hue": 178.47422461546682,
+     "rgb": [
+      0.053,
+      0.604,
+      0.623
+     ]
+    }
+   ],
+   "target": 2,
+   "target_plate": 0,
+   "instruction": "place the green block onto the plate",
+   "pos": {
+    "o2": [
+     0.44422453607565604,
+     -0.05561915509924725
+    ],
+    "p0": [
+     0.39457928320913005,
+     -0.29966846853387896
+    ],
+    "o0": [
+     0.3159424756259991,
+     0.03990329863980402
+    ],
+    "o1": [
+     0.5068151518535001,
+     0.18567084529490385
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": false,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 5.199999809265137,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 2,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 43,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.025,
+      0.07
+     ],
+     "colour": "red",
+     "hue": 3.5112801763757933,
+     "rgb": [
+      0.913,
+      0.099,
+      0.048
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.033,
+      0.05
+     ],
+     "colour": "cyan",
+     "hue": 176.65318464882242,
+     "rgb": [
+      0.052,
+      0.716,
+      0.679
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 2,
+     "kind": "block",
+     "dims": [
+      0.045,
+      0.045,
+      0.065
+     ],
+     "colour": "yellow",
+     "hue": 53.562772982744185,
+     "rgb": [
+      0.949,
+      0.872,
+      0.23
+     ],
+     "half_h": 0.0325,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.1,
+     "colour": "blue",
+     "hue": 223.04824122662498,
+     "rgb": [
+      0.135,
+      0.266,
+      0.791
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the red cylinder on the blue plate",
+   "pos": {
+    "o0": [
+     0.25575548363550404,
+     0.031211877206203054
+    ],
+    "p0": [
+     0.3984013620617872,
+     -0.22904407803288424
+    ],
+    "o1": [
+     0.27534041046355234,
+     0.20591579996670606
+    ],
+    "o2": [
+     0.43800981059462973,
+     -0.47336001370067726
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 1.5,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 44,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.03,
+      0.06
+     ],
+     "colour": "yellow",
+     "hue": 60.13580431663386,
+     "rgb": [
+      0.878,
+      0.88,
+      0.116
+     ],
+     "half_h": 0.03,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "colour": "cyan",
+     "hue": 176.46034515553384,
+     "rgb": [
+      0.065,
+      0.57,
+      0.54
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "purple",
+     "hue": 285.3488362267937,
+     "rgb": [
+      0.621,
+      0.183,
+      0.809
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.08,
+     "colour": "blue",
+     "hue": 229.52375493397116,
+     "rgb": [
+      0.195,
+      0.32,
+      0.822
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 1,
+   "instruction": "put the cyan cube onto the blue plate",
+   "pos": {
+    "o1": [
+     0.28245465235990613,
+     -0.08238956402437908
+    ],
+    "p1": [
+     0.432608194519547,
+     0.0865726682502928
+    ],
+    "o0": [
+     0.3388789935662117,
+     -0.2835501787648376
+    ],
+    "p0": [
+     0.43662123017805077,
+     -0.4419806502444438
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": false,
+   "fell": false,
+   "other_moved": false,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [
+    1
+   ],
+   "reached": true
+  },
+  {
+   "env": 45,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.022,
+      0.08
+     ],
+     "colour": "purple",
+     "hue": 276.05326621885126,
+     "rgb": [
+      0.557,
+      0.086,
+      0.87
+     ],
+     "half_h": 0.04,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.06,
+      0.045,
+      0.05
+     ],
+     "colour": "red",
+     "hue": -2.2395102873517296,
+     "rgb": [
+      0.838,
+      0.093,
+      0.121
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.07,
+     "colour": "cyan",
+     "hue": 184.15700017283956,
+     "rgb": [
+      0.043,
+      0.699,
+      0.722
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.09,
+     "colour": "yellow",
+     "hue": 61.87055019853797,
+     "rgb": [
+      0.63,
+      0.611,
+      0.046
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 1,
+   "instruction": "move the red block to the yellow plate",
+   "pos": {
+    "o1": [
+     0.3180791321834858,
+     -0.1899544037129994
+    ],
+    "p1": [
+     0.310562565054321,
+     0.08482237571586942
+    ],
+    "o0": [
+     0.4839434195992113,
+     -0.12653192729845097
+    ],
+    "p0": [
+     0.34787183194142873,
+     -0.4155468280292144
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 2,
+   "success": false,
+   "fell": false,
+   "other_moved": false,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": false,
+   "dropped": false,
+   "first_lifted": -1,
+   "on_plate_ever": [],
+   "reached": true
+  },
+  {
+   "env": 46,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.033,
+      0.05
+     ],
+     "colour": "red",
+     "hue": -4.160580001816434,
+     "rgb": [
+      0.738,
+      0.147,
+      0.187
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.045,
+      0.045,
+      0.065
+     ],
+     "colour": "blue",
+     "hue": 225.01133907569542,
+     "rgb": [
+      0.202,
+      0.379,
+      0.912
+     ],
+     "half_h": 0.0325,
+     "coloured": true
+    },
+    {
+     "slot": 2,
+     "kind": "cylinder",
+     "dims": [
+      0.03,
+      0.06
+     ],
+     "colour": "white",
+     "hue": 0.0,
+     "rgb": [
+      0.92,
+      0.892,
+      0.892
+     ],
+     "half_h": 0.03,
+     "coloured": false
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.08,
+     "colour": "yellow",
+     "hue": 54.99690645791065,
+     "rgb": [
+      0.853,
+      0.826,
+      0.051
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "pick up the red object and place it on the yellow plate",
+   "pos": {
+    "o0": [
+     0.34697189427839037,
+     -0.2941335071581249
+    ],
+    "p0": [
+     0.32521241472645307,
+     -0.08476288774139668
+    ],
+    "o1": [
+     0.5197278042269162,
+     0.2416436923776073
+    ],
+    "o2": [
+     0.46639362598217726,
+     -0.31925848421592407
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 1.3799999952316284,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 47,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "colour": "green",
+     "hue": 119.2400586063568,
+     "rgb": [
+      0.048,
+      0.621,
+      0.041
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.065,
+      0.05,
+      0.045
+     ],
+     "colour": "yellow",
+     "hue": 54.99007661170306,
+     "rgb": [
+      0.827,
+      0.77,
+      0.139
+     ],
+     "half_h": 0.0225,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.09,
+     "colour": "cyan",
+     "hue": 185.91340978327486,
+     "rgb": [
+      0.117,
+      0.584,
+      0.6
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.06,
+     "colour": "red",
+     "hue": -5.777265151853835,
+     "rgb": [
+      0.872,
+      0.214,
+      0.214
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 1,
+   "instruction": "grab the yellow block and put it on the red plate",
+   "pos": {
+    "o1": [
+     0.31226657849433886,
+     -0.15835902642320723
+    ],
+    "p1": [
+     0.4106875837224358,
+     -0.33747105177274767
+    ],
+    "o0": [
+     0.45951470514054304,
+     -0.09147052014591128
+    ],
+    "p0": [
+     0.33265620189028916,
+     0.17929985543612126
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 2,
+   "success": false,
+   "fell": false,
+   "other_moved": true,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [],
+   "reached": false
+  },
+  {
+   "env": 48,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.06,
+      0.045,
+      0.05
+     ],
+     "colour": "cyan",
+     "hue": 181.61844983385643,
+     "rgb": [
+      0.104,
+      0.692,
+      0.708
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.025,
+      0.07
+     ],
+     "colour": "purple",
+     "hue": 280.9412033040228,
+     "rgb": [
+      0.652,
+      0.192,
+      0.865
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    },
+    {
+     "slot": 2,
+     "kind": "cylinder",
+     "dims": [
+      0.033,
+      0.05
+     ],
+     "colour": "grey",
+     "hue": 0.0,
+     "rgb": [
+      0.5,
+      0.485,
+      0.485
+     ],
+     "half_h": 0.025,
+     "coloured": false
+    },
+    {
+     "slot": 3,
+     "kind": "block",
+     "dims": [
+      0.045,
+      0.045,
+      0.065
+     ],
+     "colour": "black",
+     "hue": 0.0,
+     "rgb": [
+      0.12,
+      0.116,
+      0.116
+     ],
+     "half_h": 0.0325,
+     "coloured": false
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.1,
+     "colour": "green",
+     "hue": 121.57639868910839,
+     "rgb": [
+      0.071,
+      0.649,
+      0.071
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "grab the cyan block and put it on the plate",
+   "pos": {
+    "o0": [
+     0.2749444316678253,
+     -0.07082465251427433
+    ],
+    "p0": [
+     0.3435306433447101,
+     -0.3091936306029397
+    ],
+    "o1": [
+     0.5046689626949941,
+     0.11282184613909607
+    ],
+    "o2": [
+     0.31545156843128963,
+     0.050028593263160226
+    ],
+    "o3": [
+     0.4686441423843183,
+     -0.005331736966436962
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": false,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 1.7200000286102295,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 49,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.045,
+      0.045,
+      0.065
+     ],
+     "colour": "purple",
+     "hue": 282.98598381903855,
+     "rgb": [
+      0.614,
+      0.065,
+      0.832
+     ],
+     "half_h": 0.0325,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.03,
+      0.06
+     ],
+     "colour": "blue",
+     "hue": 225.56775340374094,
+     "rgb": [
+      0.179,
+      0.285,
+      0.619
+     ],
+     "half_h": 0.03,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "red",
+     "hue": 2.718300840977367,
+     "rgb": [
+      0.816,
+      0.231,
+      0.231
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "move the blue cylinder to the plate",
+   "pos": {
+    "o1": [
+     0.2695507696730934,
+     -0.37980890086955316
+    ],
+    "p0": [
+     0.4062569044440616,
+     -0.26803415085608384
+    ],
+    "o0": [
+     0.3251773501849032,
+     -0.10584584002508635
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": false,
+   "fell": false,
+   "other_moved": false,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": true,
+   "dropped": true,
+   "first_lifted": 1,
+   "on_plate_ever": [],
+   "reached": true
+  },
+  {
+   "env": 50,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.065,
+      0.05,
+      0.045
+     ],
+     "colour": "yellow",
+     "hue": 54.80148792503553,
+     "rgb": [
+      0.555,
+      0.519,
+      0.139
+     ],
+     "half_h": 0.0225,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.022,
+      0.08
+     ],
+     "colour": "red",
+     "hue": -3.8182298592073365,
+     "rgb": [
+      0.682,
+      0.043,
+      0.083
+     ],
+     "half_h": 0.04,
+     "coloured": true
+    },
+    {
+     "slot": 2,
+     "kind": "block",
+     "dims": [
+      0.06,
+      0.045,
+      0.05
+     ],
+     "colour": "green",
+     "hue": 121.34189394014265,
+     "rgb": [
+      0.219,
+      0.819,
+      0.232
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.07,
+     "colour": "cyan",
+     "hue": 182.58306476041705,
+     "rgb": [
+      0.204,
+      0.909,
+      0.933
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.09,
+     "colour": "purple",
+     "hue": 281.9398580948997,
+     "rgb": [
+      0.429,
+      0.058,
+      0.588
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "place the yellow block onto the cyan plate",
+   "pos": {
+    "o0": [
+     0.39110530741594773,
+     -0.2870364991890515
+    ],
+    "p0": [
+     0.35909458375384684,
+     -0.060056121703761234
+    ],
+    "o1": [
+     0.47526447550021,
+     -0.4031459118865799
+    ],
+    "o2": [
+     0.2704588160277144,
+     -0.47129655544527205
+    ],
+    "p1": [
+     0.4417262959328815,
+     0.2114317858037782
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": false,
+   "fell": false,
+   "other_moved": false,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": false,
+   "dropped": false,
+   "first_lifted": -1,
+   "on_plate_ever": [],
+   "reached": true
+  },
+  {
+   "env": 51,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.025,
+      0.07
+     ],
+     "colour": "blue",
+     "hue": 228.3906921277019,
+     "rgb": [
+      0.227,
+      0.357,
+      0.897
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.033,
+      0.05
+     ],
+     "colour": "red",
+     "hue": 4.3117806372302585,
+     "rgb": [
+      0.697,
+      0.234,
+      0.198
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 2,
+     "kind": "block",
+     "dims": [
+      0.045,
+      0.045,
+      0.065
+     ],
+     "colour": "purple",
+     "hue": 278.1992300519417,
+     "rgb": [
+      0.4,
+      0.033,
+      0.61
+     ],
+     "half_h": 0.0325,
+     "coloured": true
+    },
+    {
+     "slot": 3,
+     "kind": "cylinder",
+     "dims": [
+      0.03,
+      0.06
+     ],
+     "colour": "yellow",
+     "hue": 62.1409219457201,
+     "rgb": [
+      0.809,
+      0.834,
+      0.122
+     ],
+     "half_h": 0.03,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.08,
+     "colour": "cyan",
+     "hue": 181.39168683171803,
+     "rgb": [
+      0.107,
+      0.679,
+      0.699
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "move the blue cylinder to the cyan plate",
+   "pos": {
+    "o0": [
+     0.33231569950173423,
+     -0.10885647188186576
+    ],
+    "p0": [
+     0.4290724907587497,
+     -0.36868126159335846
+    ],
+    "o1": [
+     0.4646005809451772,
+     -0.08932718007373658
+    ],
+    "o2": [
+     0.41819614554272744,
+     0.21236425850230756
+    ],
+    "o3": [
+     0.4711776826805759,
+     0.03224332138473707
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": false,
+   "fell": false,
+   "other_moved": false,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 52,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.03,
+      0.06
+     ],
+     "colour": "purple",
+     "hue": 283.8122033099771,
+     "rgb": [
+      0.641,
+      0.144,
+      0.824
+     ],
+     "half_h": 0.03,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "colour": "red",
+     "hue": -1.968543703561993,
+     "rgb": [
+      0.822,
+      0.138,
+      0.16
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 2,
+     "kind": "block",
+     "dims": [
+      0.065,
+      0.05,
+      0.045
+     ],
+     "colour": "blue",
+     "hue": 226.5010583952403,
+     "rgb": [
+      0.188,
+      0.314,
+      0.748
+     ],
+     "half_h": 0.0225,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.09,
+     "colour": "cyan",
+     "hue": 181.8167386608016,
+     "rgb": [
+      0.194,
+      0.735,
+      0.754
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "put the purple cylinder on the cyan plate",
+   "pos": {
+    "o0": [
+     0.26802659975855136,
+     -0.005848436122150025
+    ],
+    "p0": [
+     0.42217478398089076,
+     -0.21644867583570462
+    ],
+    "o1": [
+     0.2823005315417808,
+     -0.460347645092877
+    ],
+    "o2": [
+     0.28445334094819025,
+     0.19666102709924205
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 1.340000033378601,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 53,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.022,
+      0.08
+     ],
+     "colour": "yellow",
+     "hue": 56.895454218166414,
+     "rgb": [
+      0.769,
+      0.731,
+      0.044
+     ],
+     "half_h": 0.04,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.06,
+      0.045,
+      0.05
+     ],
+     "colour": "red",
+     "hue": 1.9657479025163394,
+     "rgb": [
+      0.877,
+      0.224,
+      0.202
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 2,
+     "kind": "cylinder",
+     "dims": [
+      0.025,
+      0.07
+     ],
+     "colour": "green",
+     "hue": 122.79901272814584,
+     "rgb": [
+      0.076,
+      0.804,
+      0.11
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    },
+    {
+     "slot": 3,
+     "kind": "cylinder",
+     "dims": [
+      0.033,
+      0.05
+     ],
+     "colour": "cyan",
+     "hue": 176.70642140378746,
+     "rgb": [
+      0.209,
+      0.721,
+      0.693
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.1,
+     "colour": "blue",
+     "hue": 230.4265741792379,
+     "rgb": [
+      0.203,
+      0.34,
+      0.886
+     ]
+    }
+   ],
+   "target": 3,
+   "target_plate": 0,
+   "instruction": "place the cyan cylinder onto the plate",
+   "pos": {
+    "o3": [
+     0.37671593281377214,
+     -0.07214974021742293
+    ],
+    "p0": [
+     0.3492047107816418,
+     -0.3614172148313576
+    ],
+    "o0": [
+     0.47023218959564056,
+     0.06804890091726423
+    ],
+    "o1": [
+     0.4276404061241577,
+     0.24698065427298355
+    ],
+    "o2": [
+     0.5072279408754199,
+     -0.19892774399174123
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": false,
+   "fell": false,
+   "other_moved": false,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 3,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 54,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.033,
+      0.05
+     ],
+     "colour": "yellow",
+     "hue": 57.91785293740571,
+     "rgb": [
+      0.747,
+      0.727,
+      0.183
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.045,
+      0.045,
+      0.065
+     ],
+     "colour": "purple",
+     "hue": 280.8525661682517,
+     "rgb": [
+      0.695,
+      0.219,
+      0.919
+     ],
+     "half_h": 0.0325,
+     "coloured": true
+    },
+    {
+     "slot": 2,
+     "kind": "cylinder",
+     "dims": [
+      0.03,
+      0.06
+     ],
+     "colour": "grey",
+     "hue": 0.0,
+     "rgb": [
+      0.5,
+      0.485,
+      0.485
+     ],
+     "half_h": 0.03,
+     "coloured": false
+    },
+    {
+     "slot": 3,
+     "kind": "block",
+     "dims": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "colour": "blue",
+     "hue": 226.5443357374877,
+     "rgb": [
+      0.209,
+      0.335,
+      0.772
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "red",
+     "hue": -1.3150537802943827,
+     "rgb": [
+      0.789,
+      0.072,
+      0.072
+     ]
+    }
+   ],
+   "target": 3,
+   "target_plate": 0,
+   "instruction": "move the blue object to the plate",
+   "pos": {
+    "o3": [
+     0.28258659613427334,
+     -0.1738534688040062
+    ],
+    "p0": [
+     0.4393519747905651,
+     -0.06896378749767074
+    ],
+    "o0": [
+     0.5021745263658626,
+     0.12077304558863966
+    ],
+    "o1": [
+     0.43295256304832475,
+     -0.28062596466560175
+    ],
+    "o2": [
+     0.46230999147426743,
+     -0.4685683391378852
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": true,
+   "fell": false,
+   "other_moved": true,
+   "t_success": 1.659999966621399,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 3,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 55,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "colour": "green",
+     "hue": 117.2019423826913,
+     "rgb": [
+      0.242,
+      0.902,
+      0.209
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.065,
+      0.05,
+      0.045
+     ],
+     "colour": "blue",
+     "hue": 231.89921091182202,
+     "rgb": [
+      0.165,
+      0.267,
+      0.918
+     ],
+     "half_h": 0.0225,
+     "coloured": true
+    },
+    {
+     "slot": 2,
+     "kind": "cylinder",
+     "dims": [
+      0.022,
+      0.08
+     ],
+     "colour": "red",
+     "hue": -5.52804275531701,
+     "rgb": [
+      0.609,
+      0.079,
+      0.128
+     ],
+     "half_h": 0.04,
+     "coloured": true
+    },
+    {
+     "slot": 3,
+     "kind": "block",
+     "dims": [
+      0.06,
+      0.045,
+      0.05
+     ],
+     "colour": "cyan",
+     "hue": 187.3928615069827,
+     "rgb": [
+      0.118,
+      0.532,
+      0.591
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.07,
+     "colour": "yellow",
+     "hue": 56.49373624732259,
+     "rgb": [
+      0.774,
+      0.756,
+      0.228
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "grab the blue block and put it on the yellow plate",
+   "pos": {
+    "o1": [
+     0.26394558356810566,
+     -0.10672051723863069
+    ],
+    "p0": [
+     0.3194388208495055,
+     -0.33338892526197345
+    ],
+    "o0": [
+     0.4651544393562642,
+     -0.011636087980830379
+    ],
+    "o2": [
+     0.5173968063071459,
+     -0.26727965405370563
+    ],
+    "o3": [
+     0.2742057125712347,
+     0.20250639021571248
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": false,
+   "fell": false,
+   "other_moved": false,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": false,
+   "dropped": false,
+   "first_lifted": -1,
+   "on_plate_ever": [],
+   "reached": false
+  },
+  {
+   "env": 56,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.06,
+      0.045,
+      0.05
+     ],
+     "colour": "red",
+     "hue": -1.0704581292829403,
+     "rgb": [
+      0.589,
+      0.067,
+      0.077
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.025,
+      0.07
+     ],
+     "colour": "cyan",
+     "hue": 176.40969252249909,
+     "rgb": [
+      0.093,
+      0.746,
+      0.707
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    },
+    {
+     "slot": 2,
+     "kind": "cylinder",
+     "dims": [
+      0.033,
+      0.05
+     ],
+     "colour": "black",
+     "hue": 0.0,
+     "rgb": [
+      0.12,
+      0.116,
+      0.116
+     ],
+     "half_h": 0.025,
+     "coloured": false
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.08,
+     "colour": "green",
+     "hue": 125.38092884866005,
+     "rgb": [
+      0.199,
+      0.72,
+      0.199
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "place the cyan cylinder onto the green plate",
+   "pos": {
+    "o1": [
+     0.4296167354936453,
+     -0.2525504578218005
+    ],
+    "p0": [
+     0.43941053875635616,
+     0.06764079737324463
+    ],
+    "o0": [
+     0.3341491719023455,
+     0.23622698828047872
+    ],
+    "o2": [
+     0.3841664143570783,
+     -0.41058154592533147
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": false,
+   "fell": false,
+   "other_moved": true,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": false,
+   "dropped": true,
+   "first_lifted": 2,
+   "on_plate_ever": [],
+   "reached": false
+  },
+  {
+   "env": 57,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.045,
+      0.045,
+      0.065
+     ],
+     "colour": "blue",
+     "hue": 224.62572304814086,
+     "rgb": [
+      0.192,
+      0.366,
+      0.87
+     ],
+     "half_h": 0.0325,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.03,
+      0.06
+     ],
+     "colour": "red",
+     "hue": 3.0112967214976827,
+     "rgb": [
+      0.729,
+      0.214,
+      0.186
+     ],
+     "half_h": 0.03,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.09,
+     "colour": "green",
+     "hue": 121.80977796166349,
+     "rgb": [
+      0.052,
+      0.778,
+      0.052
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "pick up the red object and place it on the green plate",
+   "pos": {
+    "o1": [
+     0.2764651824756552,
+     -0.017879328293329277
+    ],
+    "p0": [
+     0.4358129349119683,
+     -0.15120116638534362
+    ],
+    "o0": [
+     0.37325970900510214,
+     -0.42704787705565395
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 10.239999771118164,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 58,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.065,
+      0.05,
+      0.045
+     ],
+     "colour": "purple",
+     "hue": 277.01409807431304,
+     "rgb": [
+      0.573,
+      0.149,
+      0.836
+     ],
+     "half_h": 0.0225,
+     "coloured": true
+    },
+    {
+     "slot": 2,
+     "kind": "block",
+     "dims": [
+      0.06,
+      0.045,
+      0.05
+     ],
+     "colour": "cyan",
+     "hue": 180.85824336460388,
+     "rgb": [
+      0.168,
+      0.715,
+      0.722
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.1,
+     "colour": "green",
+     "hue": 118.8482915359057,
+     "rgb": [
+      0.167,
+      0.74,
+      0.167
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.07,
+     "colour": "blue",
+     "hue": 230.12763264314455,
+     "rgb": [
+      0.206,
+      0.311,
+      0.73
+     ]
+    }
+   ],
+   "target": 2,
+   "target_plate": 1,
+   "instruction": "grab the cyan block and put it on the blue plate",
+   "pos": {
+    "o2": [
+     0.2554620003027156,
+     -0.16675069217379976
+    ],
+    "p1": [
+     0.43923522701719764,
+     -0.27033347550709347
+    ],
+    "o0": [
+     0.48189666001256526,
+     -0.06308454491798177
+    ],
+    "p0": [
+     0.3648155097239061,
+     0.18970928649306118
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 1,
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 2.3399999141693115,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 2,
+   "on_plate_ever": [
+    1
+   ],
+   "reached": true
+  },
+  {
+   "env": 59,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.025,
+      0.07
+     ],
+     "colour": "red",
+     "hue": -5.70233960205686,
+     "rgb": [
+      0.823,
+      0.114,
+      0.181
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "cylinder",
+     "dims": [
+      0.033,
+      0.05
+     ],
+     "colour": "purple",
+     "hue": 283.3568452499007,
+     "rgb": [
+      0.705,
+      0.132,
+      0.924
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 2,
+     "kind": "block",
+     "dims": [
+      0.045,
+      0.045,
+      0.065
+     ],
+     "colour": "green",
+     "hue": 122.91780228799134,
+     "rgb": [
+      0.126,
+      0.745,
+      0.156
+     ],
+     "half_h": 0.0325,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.06,
+     "colour": "blue",
+     "hue": 228.6800734452158,
+     "rgb": [
+      0.141,
+      0.261,
+      0.74
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.08,
+     "colour": "yellow",
+     "hue": 58.16749515651284,
+     "rgb": [
+      0.909,
+      0.882,
+      0.075
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "put the purple cylinder on the blue plate",
+   "pos": {
+    "o1": [
+     0.2994074471972912,
+     0.07076951309955043
+    ],
+    "p0": [
+     0.3430855761826043,
+     -0.2661627224251587
+    ],
+    "o0": [
+     0.446435825929249,
+     -0.10831950020132447
+    ],
+    "o2": [
+     0.44694198703763177,
+     -0.4218382844059012
+    ],
+    "p1": [
+     0.4987505172797819,
+     0.16688963885538077
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": false,
+   "fell": false,
+   "other_moved": true,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": false,
+   "dropped": true,
+   "first_lifted": -1,
+   "on_plate_ever": [],
+   "reached": true
+  },
+  {
+   "env": 60,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.03,
+      0.06
+     ],
+     "colour": "cyan",
+     "hue": 176.63389096095753,
+     "rgb": [
+      0.202,
+      0.755,
+      0.724
+     ],
+     "half_h": 0.03,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "colour": "blue",
+     "hue": 233.04588958995262,
+     "rgb": [
+      0.189,
+      0.263,
+      0.826
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 2,
+     "kind": "block",
+     "dims": [
+      0.065,
+      0.05,
+      0.045
+     ],
+     "colour": "grey",
+     "hue": 0.0,
+     "rgb": [
+      0.5,
+      0.485,
+      0.485
+     ],
+     "half_h": 0.0225,
+     "coloured": false
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.07,
+     "colour": "red",
+     "hue": 5.787885660474759,
+     "rgb": [
+      0.924,
+      0.141,
+      0.141
+     ]
+    }
+   ],
+   "target": 0,
+   "target_plate": 0,
+   "instruction": "grab the cyan object and put it on the red plate",
+   "pos": {
+    "o0": [
+     0.29889644168765045,
+     -0.08922433175326278
+    ],
+    "p0": [
+     0.41344228986473675,
+     -0.2529763515159239
+    ],
+    "o1": [
+     0.4439598690740554,
+     -0.46009428658980894
+    ],
+    "o2": [
+     0.4971671353022046,
+     0.22598023202564388
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": false,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 2.680000066757202,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 0,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  },
+  {
+   "env": 61,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.022,
+      0.08
+     ],
+     "colour": "red",
+     "hue": 4.463646980827058,
+     "rgb": [
+      0.79,
+      0.104,
+      0.049
+     ],
+     "half_h": 0.04,
+     "coloured": true
+    },
+    {
+     "slot": 2,
+     "kind": "cylinder",
+     "dims": [
+      0.025,
+      0.07
+     ],
+     "colour": "yellow",
+     "hue": 61.049917780139495,
+     "rgb": [
+      0.738,
+      0.748,
+      0.139
+     ],
+     "half_h": 0.035,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.08,
+     "colour": "purple",
+     "hue": 277.5641472333875,
+     "rgb": [
+      0.737,
+      0.246,
+      0.948
+     ]
+    },
+    {
+     "slot": 1,
+     "half": 0.1,
+     "colour": "green",
+     "hue": 123.27494716575046,
+     "rgb": [
+      0.188,
+      0.947,
+      0.188
+     ]
+    }
+   ],
+   "target": 2,
+   "target_plate": 0,
+   "instruction": "pick up the yellow cylinder and place it on the purple plate",
+   "pos": {
+    "o2": [
+     0.3875594836293818,
+     -0.11857460198187042
+    ],
+    "p0": [
+     0.3487312810485515,
+     -0.3297552207557613
+    ],
+    "o0": [
+     0.5197281529480048,
+     -0.4110566196700909
+    ],
+    "p1": [
+     0.3935866460803769,
+     0.13400716858637984
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 2,
+   "success": false,
+   "fell": false,
+   "other_moved": false,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": true,
+   "dropped": true,
+   "first_lifted": 2,
+   "on_plate_ever": [],
+   "reached": true
+  },
+  {
+   "env": 62,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "cylinder",
+     "dims": [
+      0.033,
+      0.05
+     ],
+     "colour": "green",
+     "hue": 115.95835858812185,
+     "rgb": [
+      0.08,
+      0.579,
+      0.044
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.045,
+      0.045,
+      0.065
+     ],
+     "colour": "yellow",
+     "hue": 58.33110207671659,
+     "rgb": [
+      0.82,
+      0.801,
+      0.122
+     ],
+     "half_h": 0.0325,
+     "coloured": true
+    },
+    {
+     "slot": 2,
+     "kind": "cylinder",
+     "dims": [
+      0.03,
+      0.06
+     ],
+     "colour": "purple",
+     "hue": 285.80052942516244,
+     "rgb": [
+      0.568,
+      0.152,
+      0.697
+     ],
+     "half_h": 0.03,
+     "coloured": true
+    },
+    {
+     "slot": 3,
+     "kind": "block",
+     "dims": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "colour": "cyan",
+     "hue": 180.22839475700886,
+     "rgb": [
+      0.227,
+      0.798,
+      0.8
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.09,
+     "colour": "red",
+     "hue": 2.1308106228384833,
+     "rgb": [
+      0.822,
+      0.08,
+      0.08
+     ]
+    }
+   ],
+   "target": 3,
+   "target_plate": 0,
+   "instruction": "grab the cyan block and put it on the red plate",
+   "pos": {
+    "o3": [
+     0.2607513591153119,
+     -0.10514536999796231
+    ],
+    "p0": [
+     0.3686510952907418,
+     0.09112131464050466
+    ],
+    "o0": [
+     0.366031119085659,
+     -0.18047560283712977
+    ],
+    "o1": [
+     0.28916462092998013,
+     -0.4511800176342958
+    ],
+    "o2": [
+     0.5178334563051267,
+     -0.4770562493554967
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": false,
+   "fell": false,
+   "other_moved": true,
+   "t_success": null,
+   "placed_ever": false,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 3,
+   "on_plate_ever": [],
+   "reached": true
+  },
+  {
+   "env": 63,
+   "objects": [
+    {
+     "slot": 0,
+     "kind": "block",
+     "dims": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "colour": "purple",
+     "hue": 276.6856963969499,
+     "rgb": [
+      0.548,
+      0.086,
+      0.842
+     ],
+     "half_h": 0.025,
+     "coloured": true
+    },
+    {
+     "slot": 1,
+     "kind": "block",
+     "dims": [
+      0.065,
+      0.05,
+      0.045
+     ],
+     "colour": "cyan",
+     "hue": 176.84761220192757,
+     "rgb": [
+      0.179,
+      0.763,
+      0.732
+     ],
+     "half_h": 0.0225,
+     "coloured": true
+    }
+   ],
+   "plates": [
+    {
+     "slot": 0,
+     "half": 0.1,
+     "colour": "green",
+     "hue": 124.9402092242635,
+     "rgb": [
+      0.116,
+      0.847,
+      0.116
+     ]
+    }
+   ],
+   "target": 1,
+   "target_plate": 0,
+   "instruction": "move the cyan object to the plate",
+   "pos": {
+    "o1": [
+     0.3036955100537166,
+     -0.3633060514895749
+    ],
+    "p0": [
+     0.34025852150341596,
+     -0.06693222620800549
+    ],
+    "o0": [
+     0.435280740922447,
+     -0.3694661879928877
+    ]
+   },
+   "layout_ok": true,
+   "n_dropped": 0,
+   "success": true,
+   "fell": false,
+   "other_moved": false,
+   "t_success": 1.600000023841858,
+   "placed_ever": true,
+   "lifted": true,
+   "dropped": false,
+   "first_lifted": 1,
+   "on_plate_ever": [
+    0
+   ],
+   "reached": true
+  }
+ ]
+}

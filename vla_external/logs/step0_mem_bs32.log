@@ -1,0 +1,81 @@
+/raid/home/than/Mohammad/vla/Isaac-GR00T/.venv/lib/python3.12/site-packages/albumentations/__init__.py:13: UserWarning: A new version of Albumentations is available: 2.0.8 (you have 1.4.18). Upgrade using: pip install -U albumentations. To disable automatic update checks, set the environment variable NO_ALBUMENTATIONS_UPDATE to 1.
+  check_for_updates()
+/raid/home/than/Mohammad/vla/Isaac-GR00T/gr00t/experiment/experiment.py:122: UserWarning: image_crop_size and image_target_size will be deprecated in the future. Please use shortest_image_edge and crop_fraction instead.
+  warnings.warn(
+12/12/2026 18:10:31 - INFO - Saved config to /raid/home/than/Mohammad/vla/runs/step0_mem_bs32/experiment_cfg
+Flash Attention 2 only supports torch.float16 and torch.bfloat16 dtypes, but the current dype in Qwen3VLForConditionalGeneration is torch.float32. You should run training or inference using Automatic Mixed-Precision via the `with torch.autocast(device_type='torch_device'):` decorator, or load the model with the `dtype` argument. Example: `model = AutoModel.from_pretrained("openai/whisper-tiny", attn_implementation="flash_attention_2", dtype=torch.float16)`
+Flash Attention 2 only supports torch.float16 and torch.bfloat16 dtypes, but the current dype in Qwen3VLModel is torch.float32. You should run training or inference using Automatic Mixed-Precision via the `with torch.autocast(device_type='torch_device'):` decorator, or load the model with the `dtype` argument. Example: `model = AutoModel.from_pretrained("openai/whisper-tiny", attn_implementation="flash_attention_2", dtype=torch.float16)`
+Flash Attention 2 only supports torch.float16 and torch.bfloat16 dtypes, but the current dype in Qwen3VLVisionModel is torch.float32. You should run training or inference using Automatic Mixed-Precision via the `with torch.autocast(device_type='torch_device'):` decorator, or load the model with the `dtype` argument. Example: `model = AutoModel.from_pretrained("openai/whisper-tiny", attn_implementation="flash_attention_2", dtype=torch.float16)`
+Flash Attention 2 only supports torch.float16 and torch.bfloat16 dtypes, but the current dype in Qwen3VLTextModel is torch.float32. You should run training or inference using Automatic Mixed-Precision via the `with torch.autocast(device_type='torch_device'):` decorator, or load the model with the `dtype` argument. Example: `model = AutoModel.from_pretrained("openai/whisper-tiny", attn_implementation="flash_attention_2", dtype=torch.float16)`
+Some weights of Qwen3VLForConditionalGeneration were not initialized from the model checkpoint at Qwen/Qwen3-VL-2B-Instruct and are newly initialized: ['lm_head.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+/raid/home/than/Mohammad/vla/Isaac-GR00T/gr00t/model/modules/dit.py:278: FutureWarning: Accessing config attribute `compute_dtype` directly via 'AlternateVLDiT' object attribute is deprecated. Please access 'compute_dtype' over 'AlternateVLDiT's config object instead, e.g. 'unet.config.compute_dtype'.
+  embedding_dim=self.inner_dim, compute_dtype=self.compute_dtype
+/raid/home/than/Mohammad/vla/Isaac-GR00T/gr00t/model/modules/dit.py:309: FutureWarning: Accessing config attribute `output_dim` directly via 'AlternateVLDiT' object attribute is deprecated. Please access 'output_dim' over 'AlternateVLDiT's config object instead, e.g. 'unet.config.output_dim'.
+  self.proj_out_2 = nn.Linear(self.inner_dim, self.output_dim)
+12/12/2026 18:10:33 - INFO - Using AlternateVLDiT for diffusion model
+Loaded modality config: examples/SO100/so100_config.py
+Total number of DiT parameters:  1091722240
+Total number of SelfAttentionTransformer parameters:  201433088
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.13it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.81it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.66it/s]
+12/12/2026 18:10:39 - INFO - Total parameters: 3,144,016,000
+12/12/2026 18:10:39 - INFO - Trainable parameters: 1,620,515,968 (51.54%)
+12/12/2026 18:10:39 - INFO - N1.7 letter_box_transform=False
+Initializing datasets:   0%|          | 0/1 [00:00<?, ?it/s]Generating stats for demo_data/cube_to_bowl_5
+
+Collecting all parquet files...:   0%|          | 0/5 [00:00<?, ?it/s][ACollecting all parquet files...: 100%|██████████| 5/5 [00:00<00:00, 321.49it/s]
+Computing statistics for action...
+Computing statistics for observation.state...
+Computing statistics for timestamp...
+Generating relative stats for demo_data/cube_to_bowl_5 EmbodimentTag.NEW_EMBODIMENT single_arm
+
+Loading trajectories for key single_arm:   0%|          | 0/5 [00:00<?, ?it/s][A
+Loading trajectories for key single_arm:  40%|████      | 2/5 [00:00<00:00, 14.79it/s][A
+Loading trajectories for key single_arm:  80%|████████  | 4/5 [00:00<00:00, 10.58it/s][ALoading trajectories for key single_arm: 100%|██████████| 5/5 [00:00<00:00, 11.81it/s]
+Initializing datasets: 100%|██████████| 1/1 [00:00<00:00,  2.07it/s]Initializing datasets: 100%|██████████| 1/1 [00:00<00:00,  2.07it/s]
+12/12/2026 18:10:46 - INFO - Overriding statistics for embodiment 'new_embodiment'
+12/12/2026 18:10:46 - INFO - Saved dataset statistics for inference
+/raid/home/than/Mohammad/vla/Isaac-GR00T/.venv/lib/python3.12/site-packages/torch/backends/__init__.py:46: UserWarning: Please use the new API settings to control TF32 behavior, such as torch.backends.cudnn.conv.fp32_precision = 'tf32' or torch.backends.cuda.matmul.fp32_precision = 'ieee'. Old settings, e.g, torch.backends.cuda.matmul.allow_tf32 = True, torch.backends.cudnn.allow_tf32 = True, allowTF32CuDNN() and allowTF32CuBLAS() will be deprecated after Pytorch 2.9. Please see https://pytorch.org/docs/main/notes/cuda.html#tensorfloat-32-tf32-on-ampere-and-later-devices (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:80.)
+  self.setter(val)
+12/12/2026 18:10:56 - INFO - 🚀 Starting training...
+Generated 4 shards for dataset demo_data/cube_to_bowl_5
+Total steps: 4073, average shard length: 1018.25, shard length std: 1.7853571071357126
+Current global step: 0
+Creating custom train dataloader
+  0%|          | 0/60 [00:00<?, ?it/s]Casting fp32 inputs back to torch.bfloat16 for flash-attn compatibility.
+Could not estimate the number of tokens of the input, floating-point operations will not be computed
+  2%|▏         | 1/60 [00:08<08:11,  8.33s/it]  3%|▎         | 2/60 [00:09<04:00,  4.14s/it]  5%|▌         | 3/60 [00:10<02:44,  2.89s/it]  7%|▋         | 4/60 [00:12<02:06,  2.26s/it]  8%|▊         | 5/60 [00:13<01:45,  1.91s/it] 10%|█         | 6/60 [00:14<01:31,  1.70s/it] 12%|█▏        | 7/60 [00:16<01:23,  1.57s/it] 13%|█▎        | 8/60 [00:17<01:16,  1.48s/it] 15%|█▌        | 9/60 [00:18<01:12,  1.42s/it] 17%|█▋        | 10/60 [00:19<01:08,  1.38s/it]                                                17%|█▋        | 10/60 [00:20<01:08,  1.38s/it] 18%|█▊        | 11/60 [00:21<01:06,  1.35s/it] 20%|██        | 12/60 [00:22<01:04,  1.34s/it] 22%|██▏       | 13/60 [00:23<01:02,  1.32s/it] 23%|██▎       | 14/60 [00:25<01:00,  1.32s/it] 25%|██▌       | 15/60 [00:26<00:58,  1.31s/it] 27%|██▋       | 16/60 [00:27<00:57,  1.30s/it] 28%|██▊       | 17/60 [00:29<00:55,  1.30s/it] 30%|███       | 18/60 [00:30<00:54,  1.30s/it] 32%|███▏      | 19/60 [00:31<00:53,  1.30s/it] 33%|███▎      | 20/60 [00:32<00:51,  1.29s/it]                                                33%|███▎      | 20/60 [00:33<00:51,  1.29s/it] 35%|███▌      | 21/60 [00:34<00:50,  1.30s/it] 37%|███▋      | 22/60 [00:35<00:49,  1.30s/it] 38%|███▊      | 23/60 [00:36<00:47,  1.30s/it] 40%|████      | 24/60 [00:38<00:46,  1.30s/it] 42%|████▏     | 25/60 [00:39<00:45,  1.30s/it] 43%|████▎     | 26/60 [00:40<00:44,  1.29s/it] 45%|████▌     | 27/60 [00:41<00:42,  1.29s/it] 47%|████▋     | 28/60 [00:43<00:41,  1.30s/it] 48%|████▊     | 29/60 [00:44<00:40,  1.32s/it] 50%|█████     | 30/60 [00:45<00:39,  1.30s/it]                                                50%|█████     | 30/60 [00:46<00:39,  1.30s/it] 52%|█████▏    | 31/60 [00:47<00:37,  1.30s/it] 53%|█████▎    | 32/60 [00:48<00:36,  1.30s/it] 55%|█████▌    | 33/60 [00:49<00:35,  1.30s/it] 57%|█████▋    | 34/60 [00:51<00:33,  1.30s/it] 58%|█████▊    | 35/60 [00:52<00:32,  1.30s/it] 60%|██████    | 36/60 [00:53<00:31,  1.30s/it] 62%|██████▏   | 37/60 [00:55<00:29,  1.30s/it] 63%|██████▎   | 38/60 [00:56<00:28,  1.30s/it] 65%|██████▌   | 39/60 [00:57<00:27,  1.30s/it] 67%|██████▋   | 40/60 [00:58<00:25,  1.30s/it]                                                67%|██████▋   | 40/60 [00:59<00:25,  1.30s/it] 68%|██████▊   | 41/60 [01:00<00:24,  1.30s/it] 70%|███████   | 42/60 [01:01<00:23,  1.30s/it] 72%|███████▏  | 43/60 [01:02<00:22,  1.30s/it] 73%|███████▎  | 44/60 [01:04<00:20,  1.30s/it] 75%|███████▌  | 45/60 [01:05<00:19,  1.30s/it] 77%|███████▋  | 46/60 [01:06<00:18,  1.30s/it] 78%|███████▊  | 47/60 [01:08<00:16,  1.30s/it] 80%|████████  | 48/60 [01:09<00:15,  1.30s/it] 82%|████████▏ | 49/60 [01:10<00:14,  1.30s/it] 83%|████████▎ | 50/60 [01:11<00:13,  1.30s/it]                                                83%|████████▎ | 50/60 [01:12<00:13,  1.30s/it] 85%|████████▌ | 51/60 [01:13<00:11,  1.30s/it] 87%|████████▋ | 52/60 [01:14<00:10,  1.30s/it] 88%|████████▊ | 53/60 [01:15<00:09,  1.30s/it] 90%|█████████ | 54/60 [01:17<00:07,  1.30s/it] 92%|█████████▏| 55/60 [01:18<00:06,  1.30s/it] 93%|█████████▎| 56/60 [01:19<00:05,  1.31s/it] 95%|█████████▌| 57/60 [01:21<00:03,  1.30s/it] 97%|█████████▋| 58/60 [01:22<00:02,  1.30s/it] 98%|█████████▊| 59/60 [01:23<00:01,  1.30s/it]100%|██████████| 60/60 [01:24<00:00,  1.30s/it]                                               100%|██████████| 60/60 [01:25<00:00,  1.30s/it]{'loss': 1.1282, 'grad_norm': 0.4930262863636017, 'learning_rate': 9.729086208503174e-05}
+{'loss': 1.0734, 'grad_norm': 0.296939879655838, 'learning_rate': 8.178618741049842e-05}
+{'loss': 1.0249, 'grad_norm': 0.6126607656478882, 'learning_rate': 5.686767789092041e-05}
+{'loss': 1.0306, 'grad_norm': 0.36799144744873047, 'learning_rate': 2.991522876735154e-05}
+{'loss': 1.0428, 'grad_norm': 0.4200211763381958, 'learning_rate': 8.911109238737747e-06}
+{'loss': 1.0526, 'grad_norm': 0.3075656592845917, 'learning_rate': 7.59241783341913e-08}
+Traceback (most recent call last):
+  File "/raid/home/than/Mohammad/vla/tools/launch_finetune_testonly.py", line 140, in <module>
+    run(config)
+  File "/raid/home/than/Mohammad/vla/Isaac-GR00T/gr00t/experiment/experiment.py", line 367, in run
+    trainer.train(resume_from_checkpoint=config.training.resume_from_checkpoint)
+  File "/raid/home/than/Mohammad/vla/Isaac-GR00T/gr00t/experiment/trainer.py", line 248, in train
+    return super().train(resume_from_checkpoint=latest_checkpoint, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/raid/home/than/Mohammad/vla/Isaac-GR00T/.venv/lib/python3.12/site-packages/transformers/trainer.py", line 2325, in train
+    return inner_training_loop(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/raid/home/than/Mohammad/vla/Isaac-GR00T/.venv/lib/python3.12/site-packages/transformers/trainer.py", line 2756, in _inner_training_loop
+    self._maybe_log_save_evaluate(
+  File "/raid/home/than/Mohammad/vla/Isaac-GR00T/.venv/lib/python3.12/site-packages/transformers/trainer.py", line 3228, in _maybe_log_save_evaluate
+    self._save_checkpoint(model, trial)
+  File "/raid/home/than/Mohammad/vla/Isaac-GR00T/.venv/lib/python3.12/site-packages/transformers/trainer.py", line 3325, in _save_checkpoint
+    self.save_model(output_dir, _internal_call=True)
+  File "/raid/home/than/Mohammad/vla/Isaac-GR00T/.venv/lib/python3.12/site-packages/transformers/trainer.py", line 4227, in save_model
+    self._save(output_dir)
+  File "/raid/home/than/Mohammad/vla/Isaac-GR00T/.venv/lib/python3.12/site-packages/transformers/trainer.py", line 4331, in _save
+    self.model.save_pretrained(
+  File "/raid/home/than/Mohammad/vla/Isaac-GR00T/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4173, in save_pretrained
+    safe_save_file(shard, os.path.join(save_directory, shard_file), metadata=metadata)
+  File "/raid/home/than/Mohammad/vla/Isaac-GR00T/.venv/lib/python3.12/site-packages/safetensors/torch.py", line 307, in save_file
+    serialize_file(_flatten(tensors), filename, metadata=metadata)
+safetensors_rust.SafetensorError: Error while serializing: I/O error: Disk quota exceeded (os error 122)
+100%|██████████| 60/60 [01:52<00:00,  1.87s/it]
+TRAIN_EXIT 1
+PEAK_MIB 41007

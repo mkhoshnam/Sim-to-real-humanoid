@@ -1,0 +1,878 @@
+{
+  "about": "G1+Dex3 pick-and-place actor (camera-only object state). Produced by scripts/export_policy.py.",
+  "checkpoint": "logs/rsl_rl/g1_pick_place/v13_init/model_3800.pt",
+  "timing": {
+    "physics_dt": 0.002,
+    "decimation": 10,
+    "policy_dt": 0.02,
+    "episode_length_s": 12.0
+  },
+  "joints": {
+    "left_hip_pitch_joint": {
+      "default_pos": -0.31200000643730164,
+      "kp": 400.0,
+      "kd": 10.0,
+      "effort_limit": 88.0,
+      "armature": 0.01017752004132231,
+      "cmd_delay_physics_steps": [
+        0,
+        0
+      ]
+    },
+    "left_hip_roll_joint": {
+      "default_pos": 0.0,
+      "kp": 600.0,
+      "kd": 24.0,
+      "effort_limit": 139.0,
+      "armature": 0.025101924999999997,
+      "cmd_delay_physics_steps": [
+        0,
+        0
+      ]
+    },
+    "left_hip_yaw_joint": {
+      "default_pos": 0.0,
+      "kp": 400.0,
+      "kd": 10.0,
+      "effort_limit": 88.0,
+      "armature": 0.01017752004132231,
+      "cmd_delay_physics_steps": [
+        0,
+        0
+      ]
+    },
+    "left_knee_joint": {
+      "default_pos": 0.6690000295639038,
+      "kp": 600.0,
+      "kd": 24.0,
+      "effort_limit": 139.0,
+      "armature": 0.025101924999999997,
+      "cmd_delay_physics_steps": [
+        0,
+        0
+      ]
+    },
+    "left_ankle_pitch_joint": {
+      "default_pos": -0.3630000054836273,
+      "kp": 700.0,
+      "kd": 25.0,
+      "effort_limit": 50.0,
+      "armature": 0.00721945,
+      "cmd_delay_physics_steps": [
+        0,
+        0
+      ]
+    },
+    "left_ankle_roll_joint": {
+      "default_pos": 0.0,
+      "kp": 700.0,
+      "kd": 25.0,
+      "effort_limit": 50.0,
+      "armature": 0.00721945,
+      "cmd_delay_physics_steps": [
+        0,
+        0
+      ]
+    },
+    "right_hip_pitch_joint": {
+      "default_pos": -0.31200000643730164,
+      "kp": 400.0,
+      "kd": 10.0,
+      "effort_limit": 88.0,
+      "armature": 0.01017752004132231,
+      "cmd_delay_physics_steps": [
+        0,
+        0
+      ]
+    },
+    "right_hip_roll_joint": {
+      "default_pos": 0.0,
+      "kp": 600.0,
+      "kd": 24.0,
+      "effort_limit": 139.0,
+      "armature": 0.025101924999999997,
+      "cmd_delay_physics_steps": [
+        0,
+        0
+      ]
+    },
+    "right_hip_yaw_joint": {
+      "default_pos": 0.0,
+      "kp": 400.0,
+      "kd": 10.0,
+      "effort_limit": 88.0,
+      "armature": 0.01017752004132231,
+      "cmd_delay_physics_steps": [
+        0,
+        0
+      ]
+    },
+    "right_knee_joint": {
+      "default_pos": 0.6690000295639038,
+      "kp": 600.0,
+      "kd": 24.0,
+      "effort_limit": 139.0,
+      "armature": 0.025101924999999997,
+      "cmd_delay_physics_steps": [
+        0,
+        0
+      ]
+    },
+    "right_ankle_pitch_joint": {
+      "default_pos": -0.3630000054836273,
+      "kp": 700.0,
+      "kd": 25.0,
+      "effort_limit": 50.0,
+      "armature": 0.00721945,
+      "cmd_delay_physics_steps": [
+        0,
+        0
+      ]
+    },
+    "right_ankle_roll_joint": {
+      "default_pos": 0.0,
+      "kp": 700.0,
+      "kd": 25.0,
+      "effort_limit": 50.0,
+      "armature": 0.00721945,
+      "cmd_delay_physics_steps": [
+        0,
+        0
+      ]
+    },
+    "waist_yaw_joint": {
+      "default_pos": 0.0,
+      "kp": 200.0,
+      "kd": 5.0,
+      "effort_limit": 88.0,
+      "armature": 0.01017752004132231,
+      "cmd_delay_physics_steps": [
+        1,
+        10
+      ]
+    },
+    "waist_roll_joint": {
+      "default_pos": 0.0,
+      "kp": 200.0,
+      "kd": 5.0,
+      "effort_limit": 50.0,
+      "armature": 0.00721945,
+      "cmd_delay_physics_steps": [
+        0,
+        0
+      ]
+    },
+    "waist_pitch_joint": {
+      "default_pos": 0.0,
+      "kp": 200.0,
+      "kd": 5.0,
+      "effort_limit": 50.0,
+      "armature": 0.00721945,
+      "cmd_delay_physics_steps": [
+        1,
+        10
+      ]
+    },
+    "left_shoulder_pitch_joint": {
+      "default_pos": 0.20000000298023224,
+      "kp": 60.0,
+      "kd": 1.5,
+      "effort_limit": 25.0,
+      "armature": 0.003609725,
+      "cmd_delay_physics_steps": [
+        1,
+        10
+      ]
+    },
+    "left_shoulder_roll_joint": {
+      "default_pos": 0.25,
+      "kp": 60.0,
+      "kd": 1.5,
+      "effort_limit": 25.0,
+      "armature": 0.003609725,
+      "cmd_delay_physics_steps": [
+        1,
+        10
+      ]
+    },
+    "left_shoulder_yaw_joint": {
+      "default_pos": 0.0,
+      "kp": 60.0,
+      "kd": 1.5,
+      "effort_limit": 25.0,
+      "armature": 0.003609725,
+      "cmd_delay_physics_steps": [
+        1,
+        10
+      ]
+    },
+    "left_elbow_joint": {
+      "default_pos": 1.2000000476837158,
+      "kp": 60.0,
+      "kd": 1.5,
+      "effort_limit": 25.0,
+      "armature": 0.003609725,
+      "cmd_delay_physics_steps": [
+        1,
+        10
+      ]
+    },
+    "left_wrist_roll_joint": {
+      "default_pos": 0.0,
+      "kp": 40.0,
+      "kd": 1.0,
+      "effort_limit": 25.0,
+      "armature": 0.003609725,
+      "cmd_delay_physics_steps": [
+        1,
+        10
+      ]
+    },
+    "left_wrist_pitch_joint": {
+      "default_pos": 0.0,
+      "kp": 20.0,
+      "kd": 0.5,
+      "effort_limit": 5.0,
+      "armature": 0.00425,
+      "cmd_delay_physics_steps": [
+        1,
+        10
+      ]
+    },
+    "left_wrist_yaw_joint": {
+      "default_pos": 0.0,
+      "kp": 20.0,
+      "kd": 0.5,
+      "effort_limit": 5.0,
+      "armature": 0.00425,
+      "cmd_delay_physics_steps": [
+        1,
+        10
+      ]
+    },
+    "left_hand_thumb_0_joint": {
+      "default_pos": 0.0,
+      "kp": 2.0,
+      "kd": 0.1,
+      "effort_limit": 2.45,
+      "armature": 0.003,
+      "cmd_delay_physics_steps": [
+        1,
+        10
+      ]
+    },
+    "left_hand_thumb_1_joint": {
+      "default_pos": 0.0,
+      "kp": 2.0,
+      "kd": 0.1,
+      "effort_limit": 1.4,
+      "armature": 0.003,
+      "cmd_delay_physics_steps": [
+        1,
+        10
+      ]
+    },
+    "left_hand_thumb_2_joint": {
+      "default_pos": 0.0,
+      "kp": 2.0,
+      "kd": 0.1,
+      "effort_limit": 1.4,
+      "armature": 0.003,
+      "cmd_delay_physics_steps": [
+        1,
+        10
+      ]
+    },
+    "left_hand_middle_0_joint": {
+      "default_pos": 0.0,
+      "kp": 2.0,
+      "kd": 0.1,
+      "effort_limit": 1.4,
+      "armature": 0.003,
+      "cmd_delay_physics_steps": [
+        1,
+        10
+      ]
+    },
+    "left_hand_middle_1_joint": {
+      "default_pos": 0.0,
+      "kp": 2.0,
+      "kd": 0.1,
+      "effort_limit": 1.4,
+      "armature": 0.003,
+      "cmd_delay_physics_steps": [
+        1,
+        10
+      ]
+    },
+    "left_hand_index_0_joint": {
+      "default_pos": 0.0,
+      "kp": 2.0,
+      "kd": 0.1,
+      "effort_limit": 1.4,
+      "armature": 0.003,
+      "cmd_delay_physics_steps": [
+        1,
+        10
+      ]
+    },
+    "left_hand_index_1_joint": {
+      "default_pos": 0.0,
+      "kp": 2.0,
+      "kd": 0.1,
+      "effort_limit": 1.4,
+      "armature": 0.003,
+      "cmd_delay_physics_steps": [
+        1,
+        10
+      ]
+    },
+    "right_shoulder_pitch_joint": {
+      "default_pos": -0.10000000149011612,
+      "kp": 60.0,
+      "kd": 1.5,
+      "effort_limit": 25.0,
+      "armature": 0.003609725,
+      "cmd_delay_physics_steps": [
+        1,
+        10
+      ]
+    },
+    "right_shoulder_roll_joint": {
+      "default_pos": -0.5,
+      "kp": 60.0,
+      "kd": 1.5,
+      "effort_limit": 25.0,
+      "armature": 0.003609725,
+      "cmd_delay_physics_steps": [
+        1,
+        10
+      ]
+    },
+    "right_shoulder_yaw_joint": {
+      "default_pos": 0.0,
+      "kp": 60.0,
+      "kd": 1.5,
+      "effort_limit": 25.0,
+      "armature": 0.003609725,
+      "cmd_delay_physics_steps": [
+        1,
+        10
+      ]
+    },
+    "right_elbow_joint": {
+      "default_pos": 0.0,
+      "kp": 60.0,
+      "kd": 1.5,
+      "effort_limit": 25.0,
+      "armature": 0.003609725,
+      "cmd_delay_physics_steps": [
+        1,
+        10
+      ]
+    },
+    "right_wrist_roll_joint": {
+      "default_pos": 0.0,
+      "kp": 40.0,
+      "kd": 1.0,
+      "effort_limit": 25.0,
+      "armature": 0.003609725,
+      "cmd_delay_physics_steps": [
+        1,
+        10
+      ]
+    },
+    "right_wrist_pitch_joint": {
+      "default_pos": 0.0,
+      "kp": 20.0,
+      "kd": 0.5,
+      "effort_limit": 5.0,
+      "armature": 0.00425,
+      "cmd_delay_physics_steps": [
+        1,
+        10
+      ]
+    },
+    "right_wrist_yaw_joint": {
+      "default_pos": 0.0,
+      "kp": 20.0,
+      "kd": 0.5,
+      "effort_limit": 5.0,
+      "armature": 0.00425,
+      "cmd_delay_physics_steps": [
+        1,
+        10
+      ]
+    },
+    "right_hand_thumb_0_joint": {
+      "default_pos": 0.0,
+      "kp": 2.0,
+      "kd": 0.1,
+      "effort_limit": 2.45,
+      "armature": 0.003,
+      "cmd_delay_physics_steps": [
+        1,
+        10
+      ]
+    },
+    "right_hand_thumb_1_joint": {
+      "default_pos": 0.0,
+      "kp": 2.0,
+      "kd": 0.1,
+      "effort_limit": 1.4,
+      "armature": 0.003,
+      "cmd_delay_physics_steps": [
+        1,
+        10
+      ]
+    },
+    "right_hand_thumb_2_joint": {
+      "default_pos": 0.0,
+      "kp": 2.0,
+      "kd": 0.1,
+      "effort_limit": 1.4,
+      "armature": 0.003,
+      "cmd_delay_physics_steps": [
+        1,
+        10
+      ]
+    },
+    "right_hand_middle_0_joint": {
+      "default_pos": 0.0,
+      "kp": 2.0,
+      "kd": 0.1,
+      "effort_limit": 1.4,
+      "armature": 0.003,
+      "cmd_delay_physics_steps": [
+        1,
+        10
+      ]
+    },
+    "right_hand_middle_1_joint": {
+      "default_pos": 0.0,
+      "kp": 2.0,
+      "kd": 0.1,
+      "effort_limit": 1.4,
+      "armature": 0.003,
+      "cmd_delay_physics_steps": [
+        1,
+        10
+      ]
+    },
+    "right_hand_index_0_joint": {
+      "default_pos": 0.0,
+      "kp": 2.0,
+      "kd": 0.1,
+      "effort_limit": 1.4,
+      "armature": 0.003,
+      "cmd_delay_physics_steps": [
+        1,
+        10
+      ]
+    },
+    "right_hand_index_1_joint": {
+      "default_pos": 0.0,
+      "kp": 2.0,
+      "kd": 0.1,
+      "effort_limit": 1.4,
+      "armature": 0.003,
+      "cmd_delay_physics_steps": [
+        1,
+        10
+      ]
+    }
+  },
+  "start_pose": {
+    "down": {
+      "right_shoulder_pitch_joint": 0.2,
+      "right_shoulder_roll_joint": -0.25,
+      "right_elbow_joint": 1.2
+    },
+    "p_down": 0.5,
+    "ready_max": 0.1,
+    "noise": 0.05
+  },
+  "root_init": {
+    "pos": [
+      0.0,
+      0.0,
+      0.76
+    ],
+    "rot_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "observation": {
+    "order": [
+      {
+        "term": "joint_pos",
+        "dim": 17
+      },
+      {
+        "term": "joint_vel",
+        "dim": 17
+      },
+      {
+        "term": "imu",
+        "dim": 6
+      },
+      {
+        "term": "last_action",
+        "dim": 10
+      },
+      {
+        "term": "objects",
+        "dim": 13
+      }
+    ],
+    "total_dim": 63,
+    "joint_pos": "encoder q - default_pos, for obs_joint_names (in this order)",
+    "joint_vel": "encoder dq, for obs_joint_names",
+    "imu": "[gyro (3) rad/s = raw pelvis IMU gyroscope, gravity (3) = g1pp.imu.GravityEstimator(gyro, accelerometer) unit vector in the IMU (pelvis) frame]; run the estimator once per policy step",
+    "last_action": "previous raw policy output (10), zeros at start",
+    "objects": "cube [x,y,z,valid,age_s], plate [x,y,z,valid,age_s] in the pelvis frame from perception.py + EstimateTracker (see perception.tracker); if perception.cube_velocity: + cube [vx,vy,vz] m/s from EstimateTracker(with_vel=True) (consecutive camera estimates)",
+    "obs_joint_names": [
+      "waist_yaw_joint",
+      "waist_roll_joint",
+      "waist_pitch_joint",
+      "right_shoulder_pitch_joint",
+      "right_shoulder_roll_joint",
+      "right_shoulder_yaw_joint",
+      "right_elbow_joint",
+      "right_wrist_roll_joint",
+      "right_wrist_pitch_joint",
+      "right_wrist_yaw_joint",
+      "right_hand_thumb_0_joint",
+      "right_hand_thumb_1_joint",
+      "right_hand_thumb_2_joint",
+      "right_hand_middle_0_joint",
+      "right_hand_middle_1_joint",
+      "right_hand_index_0_joint",
+      "right_hand_index_1_joint"
+    ],
+    "train_noise": {
+      "joint_pos": 0.01,
+      "joint_vel": 0.3,
+      "encoder_bias": 0.015,
+      "imu": {
+        "gyro_bias": 0.02,
+        "gyro_noise": 0.02,
+        "acc_bias": 0.15,
+        "acc_noise": 0.15
+      }
+    },
+    "imu_pos_pelvis": [
+      0.04525,
+      0.0,
+      -0.08339
+    ],
+    "imu_estimator": {
+      "module": "src/g1pp/imu.py",
+      "k": 0.04,
+      "acc_sigma": 3.0,
+      "init_gate": 1.0,
+      "start": "upright (0,0,-1) unless the first accelerometer sample is within init_gate of g"
+    }
+  },
+  "action": {
+    "order": [
+      "arm (9)",
+      "grasp (1)"
+    ],
+    "clip": null,
+    "arm_joint_names": [
+      "waist_yaw_joint",
+      "waist_pitch_joint",
+      "right_shoulder_pitch_joint",
+      "right_shoulder_roll_joint",
+      "right_shoulder_yaw_joint",
+      "right_elbow_joint",
+      "right_wrist_roll_joint",
+      "right_wrist_pitch_joint",
+      "right_wrist_yaw_joint"
+    ],
+    "arm_scale": [
+      0.4000000059604645,
+      0.15000000596046448,
+      0.6000000238418579,
+      0.6000000238418579,
+      0.6000000238418579,
+      0.6000000238418579,
+      0.800000011920929,
+      0.800000011920929,
+      0.800000011920929
+    ],
+    "arm_offset": [
+      0.0,
+      0.0,
+      -0.10000000149011612,
+      -0.5,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "arm_max_vel_rad_s": [
+      0.5,
+      0.30000001192092896,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.5,
+      1.5,
+      1.5
+    ],
+    "arm_speed_scale_trained": [
+      0.5,
+      1.0
+    ],
+    "arm_speed_scale_deploy": 0.75,
+    "arm_target_interpolation": true,
+    "arm_rule": "desired = offset + scale*a; cmd += clamp(desired - cmd, -s*max_vel*dt, s*max_vel*dt) (s = speed scale); cmd starts at the measured encoder positions at episode start; PD target = cmd, or, with arm_target_interpolation, linear from the previous cmd to cmd over the control period at the motor rate",
+    "grasp_joint_names": [
+      "right_hand_thumb_0_joint",
+      "right_hand_thumb_1_joint",
+      "right_hand_thumb_2_joint",
+      "right_hand_index_0_joint",
+      "right_hand_index_1_joint",
+      "right_hand_middle_0_joint",
+      "right_hand_middle_1_joint"
+    ],
+    "grasp_open": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "grasp_closed": [
+      0.0,
+      -0.14,
+      -1.06,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "grasp_max_rate_per_s": 5.0,
+    "grasp_rule": "g = clamp(a,-1,1); gc += clamp(g-gc, -rate*dt, rate*dt) (gc=-1 at start); target = open + (gc+1)/2*(closed-open)",
+    "held_joint_names": [
+      "left_hip_pitch_joint",
+      "left_hip_roll_joint",
+      "left_hip_yaw_joint",
+      "left_knee_joint",
+      "left_ankle_pitch_joint",
+      "left_ankle_roll_joint",
+      "right_hip_pitch_joint",
+      "right_hip_roll_joint",
+      "right_hip_yaw_joint",
+      "right_knee_joint",
+      "right_ankle_pitch_joint",
+      "right_ankle_roll_joint",
+      "waist_roll_joint",
+      "left_shoulder_pitch_joint",
+      "left_shoulder_roll_joint",
+      "left_shoulder_yaw_joint",
+      "left_elbow_joint",
+      "left_wrist_roll_joint",
+      "left_wrist_pitch_joint",
+      "left_wrist_yaw_joint",
+      "left_hand_thumb_0_joint",
+      "left_hand_thumb_1_joint",
+      "left_hand_thumb_2_joint",
+      "left_hand_middle_0_joint",
+      "left_hand_middle_1_joint",
+      "left_hand_index_0_joint",
+      "left_hand_index_1_joint"
+    ],
+    "held_rule": "PD target = default_pos"
+  },
+  "camera": {
+    "parent_body": "torso_link",
+    "pos": [
+      0.0576235,
+      0.01753,
+      0.42987
+    ],
+    "quat_wxyz_mujoco_convention": [
+      0.6592524816810239,
+      0.2557071868317572,
+      -0.2557071868317572,
+      -0.6592524816810239
+    ],
+    "convention": "MuJoCo/OpenGL camera: looks along -z, y up (same as Isaac 'opengl' convention)",
+    "fovy_deg": 42.0,
+    "width": 128,
+    "height": 72,
+    "depth": "planar distance to image plane (m), 0 = no return"
+  },
+  "perception": {
+    "module": "src/g1pp/perception.py (pure torch, shared sim/real)",
+    "masks": "perception.color_masks(colour image) with these HSV thresholds (no detector, no labels)",
+    "color_seg": {
+      "red_hue": 25.0,
+      "blue_hue": [
+        185.0,
+        260.0
+      ],
+      "s_min": 0.3,
+      "v_min": 0.12,
+      "open_px": 1
+    },
+    "train_camera_model": {
+      "depth_noise_a": 0.001,
+      "depth_noise_b": 0.0035,
+      "depth_scale_err": 0.01,
+      "hole_prob_max": 0.08,
+      "edge_jump": 0.03,
+      "edge_drop_prob_max": 0.5,
+      "edge_fly_prob_max": 0.3,
+      "shadow_px": 2,
+      "auto_exposure": true,
+      "exposure": [
+        0.35,
+        0.7
+      ],
+      "ae_gain": [
+        0.25,
+        4.0
+      ],
+      "white_balance": 0.06,
+      "gamma": [
+        0.85,
+        1.2
+      ],
+      "desaturate_max": 0.35,
+      "pixel_noise_max": 8.0,
+      "rgbd_shift_px": 1,
+      "frame_drop_prob": 0.03
+    },
+    "cube_band": 0.05,
+    "plate_band": 0.1,
+    "min_pixels": 4,
+    "frame_period": 2,
+    "latency_steps": [
+      1,
+      4
+    ],
+    "max_age_s": 2.0,
+    "cube_velocity": true,
+    "cube_velocity_filter": {
+      "alpha": 0.5,
+      "max_m_s": 1.0,
+      "max_gap_s": 0.25
+    },
+    "tracker": "perception.EstimateTracker: valid = detected in the newest delivered frame; the last valid estimate is held and age_s grows (capped at max_age_s). At episode start: est 0, valid 0, age max_age_s",
+    "waist_joint_names": [
+      "waist_yaw_joint",
+      "waist_roll_joint",
+      "waist_pitch_joint"
+    ]
+  },
+  "scene": {
+    "table_half": [
+      0.3,
+      0.55,
+      0.5
+    ],
+    "table_front_x": [
+      0.17,
+      0.21
+    ],
+    "table_height": [
+      0.72,
+      0.78
+    ],
+    "table_yaw": [
+      -0.05,
+      0.05
+    ],
+    "cube_half": 0.025,
+    "cube_mass": 0.1,
+    "cube_rgba": "red",
+    "plate_half": [
+      0.08,
+      0.08,
+      0.006
+    ],
+    "plate_mass": 0.3,
+    "plate_rgba": "blue",
+    "layout_pelvis_frame": {
+      "cube_x": [
+        0.25,
+        0.45
+      ],
+      "cube_y": [
+        -0.38,
+        0.1
+      ],
+      "plate_x": [
+        0.3,
+        0.45
+      ],
+      "plate_y": [
+        -0.38,
+        0.1
+      ]
+    },
+    "appearance_dr": {
+      "cube": {
+        "hue": [
+          -15.0,
+          15.0
+        ],
+        "sat": [
+          0.3,
+          0.95
+        ],
+        "val": [
+          0.45,
+          0.95
+        ]
+      },
+      "plate": {
+        "hue": [
+          212.0,
+          240.0
+        ],
+        "sat": [
+          0.6,
+          0.95
+        ],
+        "val": [
+          0.55,
+          0.95
+        ]
+      },
+      "table": {
+        "hue": [
+          30.0,
+          60.0
+        ],
+        "sat": [
+          0.0,
+          0.35
+        ],
+        "val": [
+          0.3,
+          0.95
+        ]
+      }
+    },
+    "setup_rule": "cube clearly red, plate clearly blue (hue 212-240 deg), nothing else strongly red or blue in view, table low saturation",
+    "start": "the policy starts from wherever the arm rests (hanging at the side or near the ready pose), robot standing still; no move-to-ready script",
+    "min_separation": 0.15,
+    "plate_yaw": [
+      -0.4,
+      0.4
+    ],
+    "success": "cube xy within plate_half-0.015 of plate centre, cube z within 1.2 cm of resting on the plate, no hand contact and hand >5 cm away, cube speed <5 cm/s, after having been carried"
+  }
+}

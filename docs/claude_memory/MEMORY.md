@@ -1,0 +1,9 @@
+- [No privileged obs rule](no-privileged-obs-rule.md) — HARD RULE: actor inputs only from raw sensors via the real pipeline; no sim labels/ground truth even noised (e.g. seg masks); privileged only in critic/reward
+- [G1 pick-place setup](g1-pick-place-setup.md) — runs on Denver via ssh, own uv env, Isaac read-only, shared GPUs, tmux pp_*
+- [Keep NOTES.md, prune junk](keep-notes-prune-junk.md) — update project NOTES.md each step; delete bad runs/obsolete files
+- [Videos in output/video](videos-in-output-folder.md) — all videos in output/video; real milestones get MuJoCo + Isaac videos
+- [Frozen results, never touch](frozen-results-never-touch.md) — frozen runs (v15/v13/v12 + candidates v17b 5400, GRU 6199): never modify; default code path must reproduce them
+- [Keep working, change copies](keep-working-change-copies.md) — continuous autonomous progress, 30-min checks; freeze what works, change only copies; don't stop until asked
+- [denver disk quota](denver-disk-quota.md) — hidden per-user quota; df lies; dd-test space before big writes
+- [VLA: advance only on improvement](vla-auto-advance-steps.md) — next step only if results improved realistically; else stop, write NOTES in detail, draft messages for user + reviewer
+- [No real-robot talk for now](no-real-robot-talk-for-now.md) — robot not connected: don't propose real-robot/camera tests; focus on sim work

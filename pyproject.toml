@@ -1,0 +1,30 @@
+[project]
+name = "g1-pick-place"
+version = "0.1.0"
+description = "Unitree G1 + Dex3: perception-based (no privileged state) pick-and-place RL policy in MuJoCo (mjlab), built for sim-to-real and sim-to-sim (Isaac) transfer."
+requires-python = ">=3.12"
+dependencies = [
+    "mjlab==1.6.0",
+    "onnx>=1.17",
+    "imageio[ffmpeg]>=2.34",
+]
+
+# mjlab imports every package registered here, so our tasks appear in `uv run train/play`.
+[project.entry-points."mjlab.tasks"]
+g1pp = "g1pp.tasks"
+
+[build-system]
+requires = ["uv_build>=0.12.3,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "g1pp"
+
+[tool.uv]
+# Same pin as the carry project: mjviser>=0.0.17 pulls mujoco-core 4.x which clobbers
+# the mujoco 3.11 package mjlab 1.6.0 needs.
+constraint-dependencies = ["mjviser<0.0.17"]
+
+[tool.ruff]
+line-length = 110
+exclude = ["third_party"]
