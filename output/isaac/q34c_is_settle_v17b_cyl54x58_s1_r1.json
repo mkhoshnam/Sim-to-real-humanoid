@@ -1,0 +1,104 @@
+{
+  "grasp_lift": 0.859375,
+  "success": 0.7265625,
+  "fell": 0.015625,
+  "dropped": 0.25,
+  "success_loose_pre_v12": 0.765625,
+  "success_at_end": 0.625,
+  "start_arm_from_encoder": true,
+  "time_to_success_s_median": 1.840000033378601,
+  "mask_pixels_at_start_mean": {
+    "cube": 111.21875,
+    "plate": 511.9140625
+  },
+  "image_at_start": {
+    "raw_rgb_mean": 148.44021606445312,
+    "raw_rgb_clipped_frac": 0.0
+  },
+  "gravity_estimate_err_deg": {
+    "mean": 2.213200330734253,
+    "p95": 4.961371898651123
+  },
+  "light": 500.0,
+  "cube_visibility": {
+    "at_start": 0.921875,
+    "ever": 0.9921875,
+    "frac_frames": 0.7420052289962769,
+    "success_if_seen_at_start": 0.7203390002250671,
+    "success_if_not_seen_at_start": 0.800000011920929
+  },
+  "stages": {
+    "reached_<4cm": 0.9453125,
+    "reached_<2cm": 0.5234375,
+    "closed_hand_near_cube": 0.9453125,
+    "cube_lifted_>2cm": 0.90625,
+    "min_hand_cube_dist_median": 0.019031258299946785
+  },
+  "cube_estimate_err_m": {
+    "mean": 0.02221468649804592,
+    "p95": 0.028431881219148636,
+    "mean_vec_xyz_cm": [
+      -0.8432926535606384,
+      0.5009090304374695,
+      1.6653718948364258
+    ],
+    "first_step_vec_xyz_cm": [
+      -0.7559134364128113,
+      0.4622097611427307,
+      1.3511378765106201
+    ]
+  },
+  "failure_breakdown": {
+    "fell": 0.0078125,
+    "object_off_table": 0.2109375,
+    "never_seen": 0.0,
+    "not_reached": 0.0,
+    "not_lifted": 0.03125,
+    "lost_in_carry": 0.0,
+    "placed_off_centre": 0.0078125,
+    "not_released": 0.015625
+  },
+  "falls": {
+    "n": 2,
+    "rows_t_heightcause_gx_gy_carried_dhandcube_grasp": [
+      [
+        1.8,
+        0.0,
+        -0.51,
+        -0.033,
+        0.0,
+        0.507,
+        -1.0
+      ],
+      [
+        9.24,
+        0.0,
+        -0.488,
+        0.054,
+        1.0,
+        1.128,
+        -0.631
+      ]
+    ]
+  },
+  "max_tilt_deg_not_fallen": {
+    "p50": 2.8708536624908447,
+    "p95": 4.278110504150391,
+    "max": 4.843794345855713
+  },
+  "cube_velocity_input": {
+    "at_rest_p50_p90": [
+      0.02251288667321205,
+      0.07263743877410889
+    ],
+    "moving_p50": 0.20471437275409698,
+    "zeroed": false
+  },
+  "hold": false,
+  "num_envs": 128,
+  "noise": false,
+  "simulator": "Isaac Sim (PhysX)",
+  "export": "output/deploy/v17b5400",
+  "seed": 0,
+  "camera_timing": "shared_rgbd"
+}

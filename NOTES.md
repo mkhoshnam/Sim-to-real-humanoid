@@ -31,7 +31,7 @@ good policies and milestones only go in `output/video/`.
 | 9 | **Collision avoidance / safety** (user question, 2026-12-06) | analysed, not started: see section 5b. Proposed order: runtime safety layer + Isaac self-collision, then a colliding pusher (hand) in training, then table obstacles |
 | 10 | **Language-conditioned manipulation** | **Dec 16. [Step 28A2](#step28a2-results): with one confidence rule on both views, turning helps only when the first view has no defensible target; look − always-act +18.9 pp both kept (replicated); reference = look_raise_abs. Focus moved to grasping ([Step 30](#step30-orient)): V19a/b STOP; [V19c passed the MuJoCo shape screen](#step30-p3-results) but [does not transfer to Isaac](#step30-p4-results) (both kept +0.4 pp); v17b stays.** [Step 28A](#step28a-results): arm clearance adopted (removes turn disturbance, outcomes unchanged). **Dec 15. [Independent review of Steps 26–27](#review-26-27). Conditional look improved both-kept by 13.8 pp over always-act on fresh edge scenes. Always-look had the highest raw completion. Turning sometimes moves the object before the grasp controller starts. Next proposal covers turn clearance, fresh recovery and matched controls. No new runs launched.** Original plan: idea parked: use v13 as the expert in sim to generate demos (Isaac RTX images at VLA resolution ~224², proprio, actions, language "put the red cube on the blue plate", successes only, all DR kept) → LeRobot format → fine-tune GR00T (supports G1 + dexterous hands) or π0/π0.5 (openpi), SmolVLA if GPU-limited; same 10-dim action space at 50 Hz as action chunks (inference 50–150 ms); evaluate with the existing Isaac/MuJoCo tests; add a few hundred real demos. Fits the hard rule (camera + proprio only). Expect below-RL success at first; gains language and non-colour-coded objects |
 
-**FROZEN (user, 2026-12-11): v15 `model_4799` + `v15_bodysafe/export` + `output/dev/safety/safety_cfg_v15.json`; also v12, `v13_init`, v13 `model_4400`. Never modify or delete; new work starts from copies. Re-confirmed 23:50 ("keep them intact and never touch them"); file list, checksums and reproduction: section 2h. Shared-code changes must keep the default code path identical (opt-in flags) and be re-verified with the reproduction in section 2g.** **Handoff (Dec 18):** the repository is prepared for GitHub (see [HANDOFF.md](HANDOFF.md): setup, what is not in git, how to commit). Not committed yet. **Next step (Dec 18, proposal only)** [31B feasibility check and decision after it](#step31b-next). Check how many grasp failures could realistically be prevented before training. Keep the current reference frozen. No new runs launched. **Status (Dec 18, Step 31B.1 done, offline)** [Feasibility screen](#step31b1). Early prediction of tall-cylinder grasp failure from robot-observable signals is weak: grouped-CV AUC 0.65 [0.55, 0.73] at the robot's own closure-command onset, 0.56 [0.47, 0.66] 0.3 s earlier. At most 4–17 of the 43 repeat-0 candidates are catchable (5–20% of successful lifts flagged), below the reviewer's bar of 31. The early-warning grasp-correction hypothesis STOPS on this sample. No simulation or training was launched. **Status (Dec 18, Step 31A2 reviewed)** [Independent review and proposed feasibility test](#step31a2-review) · [Protocol](#step31a2) · [Results](#step31a2-results). Keep v17b 5400 + `look_raise_abs` + `--done_hold` as the simulation reference. All four stress comparisons passed the registered margins. Observed falls after placement fell from 30 to 0 across stresses. Repeat 0 had 25 mismatches in 1,651 live firings, 18 already present at expert handover. The required diagnosis is below. No new runs launched. **Status (Dec 17, Step 31A reviewed)** [Independent review and proposed next experiments](#step31a-review). Reference = v17b 5400 + look_raise_abs + `--done_hold` under the [registered adoption rule](#step31a-live). [Live results](#step31a-results) show late falls 10 → 1, same 1,125/1,536 kept requests, both kept 412 → 424 of 768. V19c stays rejected. Trigger firings can occur without a correct lift. Check robustness and recovery first, then matched 31B. No new runs launched. Earlier: **Status (Dec 17, independent review)** [Phase 4 audit and next steps](#step30-p4-review). V19c failed the Isaac promotion test. v17b + `look_raise_abs` remains the reference. Under abs, 41 vs 11 placements were followed by a fall, while losses without a fall were 67 vs 74 (V19c vs v17b). All 15 traced V19c abs placement losses with a fall kept the target within 1 cm horizontally up to the fall. Diagnose late balance separately from tall-cylinder acquisition. Retain the comparison checkpoints. [Registered results](#step30-p4-results). No new runs launched. Earlier: **Status (Dec 16, 21:30 Berlin)** [Step 30 Phase 3 results](#step30-p3-results): **V19c (topple term, 35% cylinders) PASSES the shape screen**: standing cylinders +6.6 pp, blocks +5.6, falls −1.0; it repeats on 6 new seeds; pusher L4 +1.8, L0 −3.1 (at end −0.5). The V19d control (no topple) is worse than v17b, so the gain is not just extra training. Reviewer approved (Dec 17): V19c exported to `output/deploy/v19c6199`; [Phase 4 Isaac comparison](#step30-p4) (96 runs + 12 MuJoCo L0 jobs) running in `pp_q30i`. Earlier (18:44) V19c and V19d were started on the two A40s, with 45 MuJoCo jobs queued in `pp_v19cd_eval`. [Independent 28B geometry check](#review-28b-yaw) found a bottom-edge confound and an absolute-yaw shortcut. [Phase 3 decision and queue](#step30-p3). V19c tests the topple term at 35% cylinders. V19d is matched extra training without that term. v17b stays frozen. Step 30 Phase 2 screen done ([results](#step30-p2-results)): V19b (topple penalty) standing cylinders +7.4 pp, dropped off table −5.7, but blocks −3.5 and pusher success −2.9/−4.4; V19a weaker. Both STOP under the pre-registered gate (no export, no Isaac). 28B geometry: from the start pose only the right edge can hide a reachable object ([28B prep](#step28b-geometry)). [Reviewer review of 28A2 and V19 handoff](#review-28a2-v19). [28A2](#step28a2-results) complete. V1 +9.4 pp, B1 +18.9 pp. Use `look_raise_abs` as the working reference under the adoption rule. The 186 lone/lone rejections stayed below threshold on both views. [Step 30](#step30-p2) tests grasp acquisition after the [wrapper screen](#step30-p1-dev). Step 28A finished ([results](#step28a-results); 216 runs, protocol PASS): arm clearance `raise` ADOPTED for conditional look (pre-handoff disturbance >1 cm 5.0% → 0.8%, both kept +0.3 [−4.0, +4.4]); not for always-look (both kept −4.0). See the 28A2 review for the revised interpretation of the turning benefit. Always-look no longer beats look on fresh seeds (−0.3) and costs 6× the time.  Step 27 finished ([results](#step27)): on fresh seeds with the sensor-consistent controller, look − always-act both-kept +13.8 pp [+9.2, +18.4] (H1 confirmed); look beats wait (+9.1) and abstain (+13.2); look vs always-look −5.5 [−11.2, +0.1] (no claim; always-look slower, more disturbance).  Step 26b finished ([results](#step26b)): the timing-corrected controller removes stale releases (97% → 2%) but does not improve outcomes; by the pre-registered rule always-act keeps legacy timing, look-fixed passes narrowly. Looking again beats always-act by +7 to +9 pp kept (CIs exclude 0) with 3 repeats.  Step 26 audit ([results](#step26)): head RGB from Isaac RTX is never bit-repeatable, even on the same GPU. The policy replay matched on both GPUs at batch 64. Identical runs disagreed on about 19.5% of outcomes with equal aggregate GPU totals. The cause of 19 early physics differences remains open. Step 25 finished. Both registered tests failed. Looking again recovered 19 of 34 triggered requests, all strict, in an exploratory analysis. No promotion or new jobs. See [Step 25 independent review and Step 26 plan](#step25-review) in §2i for the corrected counts, timing audit and research roadmap. v7 two-step A remains the VLA reference. No robot motion. Candidate v17b `model_5400` packaged in `output/deploy/v17b5400/`. Reference v15 (frozen).** Final policy now v15 `model_4799` (`2026-12-11_14-03-05_v15_bodysafe/export`, same inputs as v13).** v14 timing experiment: no difference. v16 pusher clearance: negative result, stopped. **Previous final (fallback): v13 `model_4400`** (moving cube; export `2026-12-05_18-37-18_v13/export`, 63 inputs incl. camera-based cube velocity, deploy speed 0.75). MuJoCo (384 envs, `check_pusher.py`): cube moved elsewhere during the reach (stage 4, 16–17 cm p50 before the grasp) 76.8–82.6% vs v12 71.1%; static 78.1–82.0% vs v12 76.3%. Isaac zero-shot (2×64, v11b colours, strict 4 cm rule), v13 / v12: clean static 83.6 / 81.3, clean moving 83.6 / 86.7, noise static 70.3 / 63.3, noise moving 64.8 / 63.3; mean 75.6 / 73.6; falls 2.7 / 2.0%. Videos: `output/video/v13_it4400_mujoco_push4.mp4`, `output/video/v13_it4400_isaac_push4.mp4`. Fallback: v12 `model_3800` (`v12/export`, 60 inputs).
+**FROZEN (user, 2026-12-11): v15 `model_4799` + `v15_bodysafe/export` + `output/dev/safety/safety_cfg_v15.json`; also v12, `v13_init`, v13 `model_4400`. Never modify or delete; new work starts from copies. Re-confirmed 23:50 ("keep them intact and never touch them"); file list, checksums and reproduction: section 2h. Shared-code changes must keep the default code path identical (opt-in flags) and be re-verified with the reproduction in section 2g.** **Handoff (Dec 18)** [Setup and archives](HANDOFF.md). **Dec 20 · [Step 35C results](#step35c-results)** · hand-over test (192 runs, v15 recheck 110/128 PASS): F1 and F2 BOTH CONFIRMED. C_close on sustained lift, by how long the policy is in control: whole episode −17.4, from the first grasp −19.1 [−23.4, −15.0], after the first grasp −7.5 [−11.9, −3.1], never +0.4. A shared approach does not reduce the disagreement; sharing the first grasp removes 11.6 [+6.2, +17.2] pp of it; the rest arises in the retries. The disagreement is created by the closed-loop interaction of policy and engine, in two stages (first grasp, retries), and is invisible open loop. Nothing running; reviewer message drafted ([reviewer_message_35.md](output/vla/q35/reviewer_message_35.md)). **Dec 20 · [Step 35B results](#step35b-results)** · open-loop replay of identical commands in both engines (96 runs): without the policy the engines AGREE on the closing-rate effect on sustained lift (MuJoCo +27.3, Isaac +26.9, difference **+0.4 [−4.0, +4.7]**; B1 and B2 not confirmed). The closed-loop disagreement (35A: −17.4) therefore comes from the policy's feedback. Exploratory: most of the closed-loop difference already exists by the end of the first grasp attempt (c13 − c07 by attempt 1: MuJoCo −2.0, Isaac +12.6). Identical commands still leave the wrist 1.7–3.6 cm apart between engines. Next: 35C hand-over test (identical commands up to the start / end of the first grasp, then the policy). **Dec 20 · [Step 35A2 results](#step35a2-results)** · held-out decision test on fresh seeds 5+6 (144 runs): following MuJoCo's grip choice costs **5.6 [3.2, 7.8] pp** stable finish in Isaac (D1, D4 confirmed); MuJoCo's own preference is weak on stable finish (+2.1 [−0.3, +4.6], D2 not confirmed) but clear on kept (+4.5 [2.1, 6.9]). Nothing running. **Dec 20 · [Step 35A results](#step35a-results)** · 168 runs, seed 4: grip-rate disagreement replicated a 3rd time (H2, −14.9 [−19.9, −10.2]); for lifting, the closing rate alone carries it (H3: C_close −17.4, C_open −1.1); for stable finish, closing and opening contribute about equally (H1 not confirmed). MuJoCo's best choice is slow opening, Isaac's fast closing; held-out cost of following MuJoCo 5.9 [−0.7, 11.7] pp, not established. v15 recheck PASS (110/128). Disk: deleted 11 GB of per-episode npz traces of finished Steps 24–31A2 (reports, JSON and logs kept). **Dec 19 · [Step 34E2 results](#step34e2-results)** · confirmation on new layouts (seed 3, 120 runs): H1 CONFIRMED (grip rate ×1.3, which scales closing AND opening, on stable finish: MuJoCo −3.2, Isaac +3.5, difference −6.6 [−11.5, −1.8]); H2 NOT confirmed (slow arm difference −2.7 [−8.2, +3.0], same direction); H3 half (V19c agrees; grip ×0.7 now disagrees, +7.7 [+3.2, +12.1]); H4 CONFIRMED (per-trial excess > 0 on all 4 objects). Pooled regret 4.6 [0.0, 10.7], rule not met. Seeds 2+3 (descriptive): Isaac rewards a faster grip rate strongly (gr13 − gr07 = +11.5 pp), MuJoCo does not (−1.1); difference −12.7 [−16.5, −9.1], same sign on all four objects. Correction after the 2nd review of Dec 19: `--grasp_rate` limits closing and opening symmetrically in both engines, so this is a grip-rate effect, not a closing-speed effect. Nothing running. **Dec 19 · [Step 34C/E](#step34ce)** · 34E (fresh layouts, 120 runs): the engines disagree on the effect of 2 of 4 changes on stable finish; faster grip closing ×1.3 is −3.3 pp in MuJoCo and +5.5 in Isaac (difference −8.7 [−13.5, −4.1]); slower arm +2.1 vs +7.6. Pooled best choice is the same (slow arm, regret 0); tall narrow cylinder regret 6–9 pp. Per-trial disagreement replicates on fresh layouts. 34C: identical body parameters; solver, damping, integrator, self-collision and a settled start do not remove the early arm-response gap or the outcome disagreement. **Dec 19 · [Step 34A/B](#step34)** · v15 default-path check PASS (109/128). Removing the three MuJoCo-only differences (finger offset, balance feedback, cube inertia) does not reduce cross-engine disagreement (topple excess change −5.9 to +5.0 pp, stable finish 0 to +3.7, CIs mostly include 0). Redrawing finger offsets per run drops repeat AUC 0.92 → 0.78. Without any policy, holding the start pose already gives a 20–27 mm wrist gap within 0.2 s despite identical nominal parameters. Reference unchanged, nothing running. **Dec 19 · [Step 33 independent review](#step33-review)** · [Overnight data](#step33) show excess disagreement between engines on matched starts, also on the common stable finish. Repeat-based AUC measures ranking from known starts. No sensor limit established. More than half the +0.4 s positives had already toppled. Re-standardization reduces alarms on successes but also timely warnings on failures. [Step 32A](#step32a) interventions remain unproven. Reference unchanged. Check v15 before committing the new Isaac changes. No new runs launched in review. **Dec 18 · [Research review and new offline evidence](#view-value-review)** · Assigning the turn by instruction beat random allocation at the same turn count in two archive reconstructions. Simple score models showed no clear improvement over the absolute rule. [Literature, caveats and 28B pilot](docs/ACTIVE_PERCEPTION_REVIEW.md). Reference unchanged. Nothing launched. **Dec 18 · [Step 31B.3 complete](#step31b3-results)**. Matched scoring on 5,376 saved trials confirms a diameter gap in both engines. Narrow cylinders were much more tilted at lift. Loss stages differed by simulator. The opt-in startup change missed its threshold and stays off. [31B.1 v3](output/vla/q31b1_v3/report.md) removes raw mask timing leakage and still stops. Six Isaac checks complete, v15 success 109/128, no pending jobs. Keep v17b 5400 + `look_raise_abs` + `--done_hold`. [31B.3 plan](#step31b3) · [31B.2 protocol](#step31b2) · [Report](output/vla/q31b3/report.md). **Status (Dec 18, Step 31A2 reviewed)** [Independent review and proposed feasibility test](#step31a2-review) · [Protocol](#step31a2) · [Results](#step31a2-results). Keep v17b 5400 + `look_raise_abs` + `--done_hold` as the simulation reference. All four stress comparisons passed the registered margins. Observed falls after placement fell from 30 to 0 across stresses. Repeat 0 had 25 mismatches in 1,651 live firings, 18 already present at expert handover. The required diagnosis is below. No new runs launched. **Status (Dec 17, Step 31A reviewed)** [Independent review and proposed next experiments](#step31a-review). Reference = v17b 5400 + look_raise_abs + `--done_hold` under the [registered adoption rule](#step31a-live). [Live results](#step31a-results) show late falls 10 → 1, same 1,125/1,536 kept requests, both kept 412 → 424 of 768. V19c stays rejected. Trigger firings can occur without a correct lift. Check robustness and recovery first, then matched 31B. No new runs launched. Earlier: **Status (Dec 17, independent review)** [Phase 4 audit and next steps](#step30-p4-review). V19c failed the Isaac promotion test. v17b + `look_raise_abs` remains the reference. Under abs, 41 vs 11 placements were followed by a fall, while losses without a fall were 67 vs 74 (V19c vs v17b). All 15 traced V19c abs placement losses with a fall kept the target within 1 cm horizontally up to the fall. Diagnose late balance separately from tall-cylinder acquisition. Retain the comparison checkpoints. [Registered results](#step30-p4-results). No new runs launched. Earlier: **Status (Dec 16, 21:30 Berlin)** [Step 30 Phase 3 results](#step30-p3-results): **V19c (topple term, 35% cylinders) PASSES the shape screen**: standing cylinders +6.6 pp, blocks +5.6, falls −1.0; it repeats on 6 new seeds; pusher L4 +1.8, L0 −3.1 (at end −0.5). The V19d control (no topple) is worse than v17b, so the gain is not just extra training. Reviewer approved (Dec 17): V19c exported to `output/deploy/v19c6199`; [Phase 4 Isaac comparison](#step30-p4) (96 runs + 12 MuJoCo L0 jobs) running in `pp_q30i`. Earlier (18:44) V19c and V19d were started on the two A40s, with 45 MuJoCo jobs queued in `pp_v19cd_eval`. [Independent 28B geometry check](#review-28b-yaw) found a bottom-edge confound and an absolute-yaw shortcut. [Phase 3 decision and queue](#step30-p3). V19c tests the topple term at 35% cylinders. V19d is matched extra training without that term. v17b stays frozen. Step 30 Phase 2 screen done ([results](#step30-p2-results)): V19b (topple penalty) standing cylinders +7.4 pp, dropped off table −5.7, but blocks −3.5 and pusher success −2.9/−4.4; V19a weaker. Both STOP under the pre-registered gate (no export, no Isaac). 28B geometry: from the start pose only the right edge can hide a reachable object ([28B prep](#step28b-geometry)). [Reviewer review of 28A2 and V19 handoff](#review-28a2-v19). [28A2](#step28a2-results) complete. V1 +9.4 pp, B1 +18.9 pp. Use `look_raise_abs` as the working reference under the adoption rule. The 186 lone/lone rejections stayed below threshold on both views. [Step 30](#step30-p2) tests grasp acquisition after the [wrapper screen](#step30-p1-dev). Step 28A finished ([results](#step28a-results); 216 runs, protocol PASS): arm clearance `raise` ADOPTED for conditional look (pre-handoff disturbance >1 cm 5.0% → 0.8%, both kept +0.3 [−4.0, +4.4]); not for always-look (both kept −4.0). See the 28A2 review for the revised interpretation of the turning benefit. Always-look no longer beats look on fresh seeds (−0.3) and costs 6× the time.  Step 27 finished ([results](#step27)): on fresh seeds with the sensor-consistent controller, look − always-act both-kept +13.8 pp [+9.2, +18.4] (H1 confirmed); look beats wait (+9.1) and abstain (+13.2); look vs always-look −5.5 [−11.2, +0.1] (no claim; always-look slower, more disturbance).  Step 26b finished ([results](#step26b)): the timing-corrected controller removes stale releases (97% → 2%) but does not improve outcomes; by the pre-registered rule always-act keeps legacy timing, look-fixed passes narrowly. Looking again beats always-act by +7 to +9 pp kept (CIs exclude 0) with 3 repeats.  Step 26 audit ([results](#step26)): head RGB from Isaac RTX is never bit-repeatable, even on the same GPU. The policy replay matched on both GPUs at batch 64. Identical runs disagreed on about 19.5% of outcomes with equal aggregate GPU totals. The cause of 19 early physics differences remains open. Step 25 finished. Both registered tests failed. Looking again recovered 19 of 34 triggered requests, all strict, in an exploratory analysis. No promotion or new jobs. See [Step 25 independent review and Step 26 plan](#step25-review) in §2i for the corrected counts, timing audit and research roadmap. v7 two-step A remains the VLA reference. No robot motion. Candidate v17b `model_5400` packaged in `output/deploy/v17b5400/`. Reference v15 (frozen).** Final policy now v15 `model_4799` (`2026-12-11_14-03-05_v15_bodysafe/export`, same inputs as v13).** v14 timing experiment: no difference. v16 pusher clearance: negative result, stopped. **Previous final (fallback): v13 `model_4400`** (moving cube; export `2026-12-05_18-37-18_v13/export`, 63 inputs incl. camera-based cube velocity, deploy speed 0.75). MuJoCo (384 envs, `check_pusher.py`): cube moved elsewhere during the reach (stage 4, 16–17 cm p50 before the grasp) 76.8–82.6% vs v12 71.1%; static 78.1–82.0% vs v12 76.3%. Isaac zero-shot (2×64, v11b colours, strict 4 cm rule), v13 / v12: clean static 83.6 / 81.3, clean moving 83.6 / 86.7, noise static 70.3 / 63.3, noise moving 64.8 / 63.3; mean 75.6 / 73.6; falls 2.7 / 2.0%. Videos: `output/video/v13_it4400_mujoco_push4.mp4`, `output/video/v13_it4400_isaac_push4.mp4`. Fallback: v12 `model_3800` (`v12/export`, 60 inputs).
 
 **Open issues after v13:** (a) in Isaac the moving-cube gain is small (v12 already handled moved cubes there: 86.7% vs v13 83.6% clean, v13 better with noise); (b) Isaac falls slightly higher for v13 (2.7% vs 2.0%, mostly one seed's layouts); (c) pale cubes are not detected in Isaac at all (25% of episodes with the v12/v13 colour range): use clearly saturated cubes on the robot; (d) the camera velocity estimate is rough (error ~0.17 m/s at 0.27 m/s: latency + occlusion), real-camera check needed. v12 issues below still apply.
 
@@ -2795,6 +2795,994 @@ grasp-correction hypothesis stops on this sample.** No 31B.3 action test follows
    predictor. It is the cheaper next lever if the reviewer agrees, tested against unchanged v17b on fresh layouts.
 3. **Research direction:** the "when to intervene" question has no usable signal for grasp acquisition here. Its
    support remains the perception side: look again (+13.8 and +18.9 pp) and the done hold.
+
+**Correction v2 (Dec 18, after the independent review of 31B.1; output overwritten in `output/vla/q31b1/`).** The review
+found three faults in v1. The first two were addressed in v2. The remaining mask timing problem is addressed in [v3](#step31b3-results).
+- **Wrong decision instant.** v1 took the first grip command above −0.9 as "closure". The hand often closes during the
+  approach and reopens: here 251/436 requests reopened before the first disturbance, 81/120 of the failures. v2 uses a
+  robot-known grasp instant: a valid estimate, the grip command rising above −0.9, and the FK grasp site within 10 cm
+  of the estimate. A second instant, `near20`, is the site within 20 cm.
+- **Tip count included tilts after lift.** v2 counts only tilts strictly before the first 3 cm rise: 134/316 lifted
+  (v1 174), 104/120 not lifted.
+- **Mask pixels ignored delivery delay.** v2 attempted to use now minus estimate age. This recovers acceptance time, which is later than capture. Treat v2 as a historical comparison only.
+
+Corrected results:
+- **Timeline** (relative to the v2 grasp instant, medians). First disturbance +0.12 s (failures) vs +0.10 s (lifted).
+  Grasp site < 4 cm +0.16 / +0.18 s. Tip +0.64 / +0.37 s. 9/120 failures were disturbed before the instant.
+- **AUC:** near20 0.63 [0.53, 0.72], grasp instant 0.67 [0.57, 0.76], +0.2 s 0.65 [0.56, 0.72]. The best single cue
+  is still the camera-estimated height (0.65–0.67).
+- **Upper bound with a perfect predictor** at the grasp instant (42 hold-arm reached-not-lifted, partner kept, in the
+  cohort): warning ≥ 100 ms 33/42, ≥ 200 ms **4/42**, ≥ 300 ms 1/42. This is the same as the review.
+- **Catchable with the real predictor:** grasp instant 5–11/43 at 100 ms and 1–2/43 at 200–300 ms (5–20% of lifts
+  flagged). near20: 3–12/43.
+
+**Conclusion (unchanged, stronger reason).** A reactive correction would have to act within about 0.1 s of a
+robot-known grasp instant, or start earlier in the approach where the signal is weaker. The early-warning predictor
+stops. Next is Step 31B.2, the matched MuJoCo/Isaac contact diagnostic with frozen policies. There is no new PPO or
+GR00T training. The lower-pinch evidence conflicts: Step 19 gave +5.8 pp on 44 × 80 mm cylinders, and Step 30 gave
+44 → 39/64 at −10 mm. So no fixed-height test comes before 31B.2.
+
+<a id="step31b2"></a>
+
+#### Step 31B.2 · Matched MuJoCo / Isaac grasp-contact diagnostic: protocol (Claude, Dec 18; registered before the full runs)
+
+**Question.** What happens physically at the first hand–object contact when a frozen policy grasps a tall cylinder, is
+it the same in both engines, and does it differ for shorter cylinders and blocks? Offline measurement only: no PPO or
+GR00T training, no new actor input, no change to the frozen policies or to the default code paths.
+
+**Design.**
+- Policies: v17b `model_5400` (primary; Isaac `output/deploy/v17b5400`) and V19c `model_6199` (diagnostic; Isaac
+  `output/deploy/v19c6199`).
+- Scene: one static upright object, one plate, nominal physics, no pushes, no startup/interval randomisation, nominal
+  colours (red object, blue plate, brown table) in both engines, observation noise off, camera latency fixed at 2 steps,
+  frame period 2, no motor delay, arm speed scale 0.75, nominal grasp rate.
+- Objects (diameter or side × height, mm): cylinders 46×70 (tall), 54×58 (short), crossed 46×58 and 54×70;
+  upright blocks 46×46×70 and 54×54×58.
+- Start states: MuJoCo `scripts/vla/q24/mj_grasp_q31b.py` (seed 1, 128 envs per object) saves them, and Isaac starts
+  from the same file (`run_policy.py --init_from`). Every case is run twice in MuJoCo (replicate). For v17b it is also
+  run twice in Isaac. Neither engine is bitwise repeatable (MuJoCo Warp: dev replicate flipped 9/32 lift outcomes
+  with identical trajectories up to 0.5 s before contact; Isaac: Step 26). So the same-engine replicate is the noise
+  floor for every per-env cross-engine comparison.
+- Recording (offline, simulator state, never read by the controller): object pose, hand joints and targets, link
+  positions (thumb_2, index_1, middle_1, wrist_yaw), the robot's observation, and contacts with the object. Contacts
+  in MuJoCo come from the task's contact flags (thumb 1/2, index/middle 0/1, palm geom). In Isaac they come from one
+  filtered contact sensor per link (the same links, palm = wrist_yaw link, 1 N threshold).
+- Analysis `scripts/vla/q24/analyze_q31b2.py`. Per env: first contact time and group; pinch / thumb / finger height
+  as a fraction of object height; wrist approach speed and downward speed over the last 0.1 s; lateral pinch offset;
+  commanded vs physical closure and tracking error 0.1 / 0.3 s after contact; slide and tilt from contact to the 3 cm
+  rise; time from contact to 10° tilt and its direction relative to the approach; tip > 30° before the rise; lift,
+  success, kept. Cross-engine (same env): wrist, camera-estimate, object and joint gaps 0.5 s before and at contact,
+  against the same-engine replicate.
+
+**Engine differences known before the runs.** Isaac uses the cylinder's own inertia, while MuJoCo keeps the 5 cm
+cube's inertia (the shape event resizes geoms only; mass 0.1 kg in both, about 30% inertia difference). Friction is
+1.0 in both, plus MuJoCo torsional friction 0.005 (condim 4). With training-range colours, Isaac never detected the
+object in 7/32 dev envs (pale cylinders under RTX lighting; MuJoCo 1/32, late). That is a separate perception finding,
+so the matched runs use nominal colours (`--nominal_colors`, opt-in).
+
+**Dev check (v17b, 46×70, 32 envs).**
+- Lifted 23 (replicate 24) MuJoCo vs 20 Isaac; kept 4 / 8.
+- Per-env lift agreement: 23/32 within MuJoCo vs 17/32 across engines.
+- Wrist gap 0.5 s before contact: 0.00 cm within MuJoCo, 2.3 cm across engines.
+- In both engines all contacted cylinders tilted > 10° before the lift, a median 0.04 s after first contact. First
+  contact is mostly the index/middle fingers, at 0.79–0.86 of the height, with the wrist moving at about 43 cm/s.
+
+**Decision rule (set before the full runs).**
+- If the tall cylinders tip on first contact in both engines, much more than the short cylinders and blocks: the
+  candidate mechanism is approach impact (speed and contact height). It is worth a robot-observable,
+  training-free test next (31B.3 proposal only; no run without review).
+- If the engines disagree beyond the replicate floor before contact: the gap is upstream (arm dynamics or
+  perception), not grasp physics.
+- If neither holds: stop the grasp-mechanism line and write it up as a negative result.
+
+**Files.**
+- Scripts: `scripts/vla/q24/mj_grasp_q31b.py`, `scripts/vla/q24/analyze_q31b2.py`.
+- Isaac runner `scripts/isaac/run_policy.py`, with opt-in `--object`, `--trace` and `--nominal_colors`; the default
+  path is re-checked with the section 2h Isaac reproduction (v15, seeds 0–1).
+- Outputs: `output/vla/q31b2/{dev,runs}/`; queue `output/vla/q31b2/queue.sh`; tmux `pp_q31b2`.
+
+<a id="step31b2-addendum"></a>
+
+#### Step 31B.2 addendum · arm speed does not change tipping; replicate flip rates (Claude, Dec 18 ~21:10)
+
+This addendum only adds what [31B.3](#step31b3-results) does not cover. It uses the same traces and the same offline,
+simulator-state-for-scoring-only rule.
+
+- **Arm speed check (causal, MuJoCo only, v17b, exploratory, not registered).**
+  - Setup: deploy speed scale 0.5 / 0.75 / 1.0, all inside the trained range 0.5–1.0, same starts, 2 × 128 envs per
+    cell. Wrist speed at first contact was 28 / 41 / 59 cm/s.
+  - Narrow cylinder 46×70: tip > 30° before the rise 189 / 210 / 208 of 256; native kept 38 / 45 / 57.
+  - 46×58: tip 207 / 209 / 219, kept 38 / 32 / 29. 54×58: tip 121 / 115 / 112, kept 105 / 142 / 125.
+  - Block 46×46×70: tip 93 / 130 / 138, kept 196 / 191 / 192.
+  - Within each 31B.2 case, wrist speed at contact has no association with native kept (AUC 0.50–0.51 in both engines).
+  - So a slower approach does not prevent narrow-cylinder tipping. This supports 31B.3's "do not alter speed".
+  - Files: `output/vla/q31b2/speed/`, `output/vla/q31b2/report/speed.json`.
+- **Same-start replicate floor.** The same engine and start state flip the lift outcome in 5–40/128 envs (4–31%) in
+  MuJoCo (both policies) and 5–44/128 (4–34%) in Isaac (v17b only). Narrow cylinders flip most (v17b 46×58: MuJoCo
+  40, Isaac 44; 46×70: 34 / 40) and the wide block least (10 / 5). Wrist paths of replicates stay identical (0.00 mm) until first contact. Per-episode attribution
+  inherits this ceiling.
+- **Correction of my own number.** The protocol's dev figure "wrist gap 2.3 cm 0.5 s before contact" and the first
+  report substituted step 0 when contact came earlier than 0.5 s, as 31B.3 found. `analyze_q31b2.py` now leaves those
+  cases out. The corrected cross-engine gap is 2.0–2.7 cm on 68–86/128 starts per case (v17b 46×70: 25.1 mm,
+  n = 71, matching 31B.3). The MuJoCo post-reset final sample is also dropped in `load()`.
+- **Retracted wording.** A draft of mine said lost cylinders "roll off". Following 31B.3 §3 (entry is not release),
+  that is not established for all losses.
+
+<a id="step32a"></a>
+
+#### Step 32A · can a grasp that is about to topple be seen in time, and can anything be done? (Claude, Dec 18 ~23:30)
+
+Offline feasibility study for the reviewer's question: "can the humanoid recognise a physically unstable grasp from
+vision and proprioception alone and intervene before the failure?" Frozen policies only (v17b 5400, V19c 6199). No
+training. Simulator state is used only to label and score offline. Every probe input and every tested intervention
+uses only robot signals: encoders, own commands, the colour mask and depth of the head camera, and the camera estimate.
+All results are exploratory (not registered).
+
+**Inputs built for this step**
+- `scripts/vla/q24/q32_shape.py`: 13 shape features of the object from the robot's colour mask and depth plus the waist
+  encoders, in the pelvis frame. They include pixel count, centroid, height percentiles, principal extents and the
+  angle of the main axis from vertical (`elev`).
+- Recorded in both engines: `mj_grasp_q31b.py --shape`, and `run_policy.py --trace` (opt-in; default path unchanged).
+  The camera capture timing and 2-step delivery latency of each engine are respected (`delivered_index()`).
+- Runs: `output/vla/q32a/runs/` holds 32 traces. They cover v17b with 6 objects × seeds 1 and 2 in both engines, lying
+  starts for two cylinders, and V19c on two narrow cylinders.
+
+**1. When does the tipping happen?**
+- The robot-known closing instant `t_close` is defined as: commanded closure above 0.10 and rising, with the FK grasp
+  site within 10 cm of the camera estimate. It comes about 0.1 s before the first finger contact.
+- Tilt at `t_close` is 0 in 90–98% of cases, and the command closure at first contact is about 0.34.
+- The reviewer's timing figure checks out (mj 46×70: 53/54 sideways at rise were sideways at least 0.2 s before rise,
+  median 1.15 s). However, the tip itself starts at the first finger contact during closing. Before that moment there
+  is nothing to see.
+- What determines tipping, from per-layout rates and offline sim geometry (Spearman):
+  - lateral offset +0.18…+0.49 and grasp-site distance at contact +0.21…+0.47;
+  - fingers touching before the thumb +0.24…+0.35, and oblique approach +0.14…+0.24;
+  - approach speed −0.07…−0.20, and contact height about 0.
+- Mechanism: the hand arrives misaligned, and the fingers push the narrow object before the thumb opposes them.
+  Contact height is fixed at about 5 cm, so narrow objects pass their tipping angle first.
+- The camera estimate error 0.2 s before contact is mean (−0.7, +1.2, +1.25) cm, std (0.8, 1.3, 0.9) cm. Its
+  correlation with the topple rate is weak (Spearman ≤ 0.21), so it is not the cause of the misalignment.
+
+**2. Can it be seen? (probes trained on seed-1 layouts, tested on fresh seed-2 layouts)**
+- Features: P = proprioception + command + estimate; S = shape-feature changes relative to a robot-known baseline
+  taken 0.6–0.1 s before `t_close`. Logistic probes; the threshold is set at 10% false alarms on kept grasps of the
+  training set.
+- Observability of the current tilt above 45° from `elev` alone: AUC 0.88 (mj) / 0.80 (is) at +0.1 s. It falls to
+  0.48–0.71 later because the hand hides the object.
+
+| split (decision at t_close + 0.4 s) | PS AUC | notes |
+|---|---|---|
+| MuJoCo within (s1 → s2) | 0.83 | P 0.80; caught 131/280 topples, 36/239 false alarms on kept |
+| Isaac within | 0.89 | P 0.87; S 0.76 |
+| MuJoCo → Isaac | 0.74 | P 0.77; false alarms about 30% (threshold miscalibrates) |
+| Isaac → MuJoCo | 0.60 | S 0.69 |
+| V19c (mj / is) | 0.76 / 0.87 | |
+
+- At +0.1–0.2 s the AUC is only 0.59–0.74. The lead time to the rise at +0.4 s is 0.7–1.5 s.
+- With label = not kept (the final outcome) instead of topple, AUC is 0.63–0.72 within an engine and 0.55–0.65 across.
+- The earlier probes of offline part 1 used only existing signals (centroid estimate + proprioception) and reached AUC
+  0.44–0.68 ([report](output/vla/q32a/offline/report.md)).
+
+**3. What is the best any predictor could do? (same-start replicates)**
+- Setup: 10 same-start MuJoCo runs per layout, 128 layouts × 4 objects. The ceiling is leave-one-run-out: each run is
+  scored by the outcome rate of the other 9 ([report](output/vla/q32a/ceiling/report.md)).
+
+| object | kept: base rate / ceiling AUC | lifted | toppled |
+|---|---|---|---|
+| cyl46x70 | 0.18 / 0.76 | 0.79 | 0.95 |
+| cyl46x58 | 0.12 / 0.66 | 0.69 | 0.90 |
+| cyl54x58 | 0.57 / 0.85 | 0.86 | 0.94 |
+| box46x46x70 | 0.79 / 0.83 | 0.92 | 0.97 |
+
+- Runs first diverge −0.08 to +0.08 s around the first detected contact.
+- Interpretation:
+  - In simulation the topple is almost decided by the state before contact (ceiling 0.90–0.97). Our probes at
+    `t_close` (about 0.55) are far below that, so the information exists but the robot does not see it before contact.
+  - The final kept outcome is much less determined (0.66–0.85). Our kept probes (0.63–0.72) are already close to this
+    ceiling.
+  - The camera estimate at the start predicts topple only weakly (held-out AUC 0.67 / 0.64 / 0.56).
+
+**4. Is there anything to do once it is seen? (training-free levers, MuJoCo, v17b, seed 1, 2 × 128 per cell)**
+
+| lever (all robot-side) | 46×70 tip before rise / 256 | 46×70 kept | other objects |
+|---|---|---|---|
+| arm speed 0.5 / 0.75 / 1.0 (from 31B.2 addendum) | 189 / 210 / 208 | 38 / 45 / 57 | no consistent gain |
+| grasp closing rate 0.7 / 1.0 / 1.3 (trained range) | 220 / 210 / 207 | 56 / 45 / 32 | 46×58 tip 222/209/217; 54×58 tip 123/115/117; box tip 180/130/116 |
+| closure gate off / 3 cm / 2 cm (grip held open until FK site is near the estimate) | 210 / 233 / 238 | lifted 176 / 118 / 57 | box tip 130 / 181 / 217 |
+
+- Closing rate does not change tipping. The closure gate makes tipping worse and is rejected.
+- **Regrasp after a topple with the current policy fails almost always.**
+  - Lying starts kept: MuJoCo 12/128 (46×70) and 14/127 (54×58); Isaac 21/127 and 36/127.
+  - Kept after a topple from an upright start: MuJoCo 12/79 and 9/69; Isaac 6/81 and 8/85.
+
+**Verdict.** A topple is detectable within an engine about 0.4 s after closing starts (AUC 0.83 / 0.89). Detection
+transfers poorly across engines, and its thresholds miscalibrate. It cannot be acted on now: no training-free lever
+helps, and v17b cannot regrasp a toppled object. Under the advance-only-on-improvement rule, **32B as proposed (a
+selective intervention) is not justified now.** Reference unchanged: v17b 5400 + `look_raise_abs` + `--done_hold`.
+
+**Ideas checked against the literature (Dec 18). Runtime failure prediction and pre-lift stability gates are crowded.**
+- **A · predictability ceiling (recommended).** Measure how predictable a grasp failure is, and from when, using
+  same-start replicates. No paper was found that reports an explicit per-start ceiling for contact-rich manipulation.
+  The closest works report success over perturbations (IPC-GraspSim, Grasp'D) or name aleatoric vs epistemic
+  separation as future work (FIPER).
+- **B · cross-engine transfer of robot-side monitors.** Within-engine AUC is 0.83–0.89; across engines it drops to
+  0.60–0.74 and the thresholds drift. No matched-start cross-engine study of failure monitors was found. Best combined
+  with A.
+- **C · alignment before contact.** This addresses the cause, but needs a finer robot-side alignment signal than the
+  128×72 estimate (std about 1.3 cm), or training. Novelty is low to moderate.
+- **D · recovery skill for lying objects.** Needs training and is not new; postponed.
+
+**Files**
+- `scripts/vla/q24/{q32_shape,feas_q32a,feas_q32a_shape,ceiling_q32a}.py`; additions in `mj_grasp_q31b.py`
+  (`--shape --lying --grasp_rate --close_gate`) and `run_policy.py` (`--object_lying`, shape under `--trace`).
+- Reports: `output/vla/q32a/{offline,report,ceiling}/`.
+- Traces kept: `runs/` and `reps/`. The `rate/` and `gate/` folders keep summaries only; their trace arrays were
+  deleted after analysis.
+
+<a id="step35a"></a>
+
+#### Step 35A · Grip closing rate vs opening rate · protocol written before the runs · Dec 19, 2026 (night)
+
+Why: the reviewer's Step 34 review (Dec 19) found that `--grasp_rate` scales the symmetric rate limit of the grip command, so the replicated 34E/34E2 effect is a grip-rate effect (closing and opening). Verified in code and in the recorded 34E2 hand targets: largest per-step move 0.05 of the joint range at base, 0.035 at ×0.7 and 0.065 at ×1.3, the same for closing and opening, in both engines. The user approved the next step (Dec 19: "go for whatever you believ is a corect next step"); design as proposed by the reviewer, staying inside the trained range 0.7–1.3 (training randomizes the grip rate scale in 0.7–1.3).
+
+**Code (opt-in, defaults unchanged):** `scripts/vla/q24/mj_grasp_q31b.py --close_rate/--open_rate` (replaces `GraspSynergyAction.process_actions` in this process only: `g += min(max(g_cmd − g, −max_step·open), max_step·close)`; `--grasp_rate` must stay 1.0); `scripts/isaac/run_policy.py --grasp_close_rate/--grasp_open_rate` (same formula on `gc`; excludes `--grasp_rate`; logged in the result JSON). With both scales 1.0 the formula equals the old `clamp(−m, m)` bit for bit (checked on 5×4096 random states for both forms). Backups `/tmp/run_policy.py.pre35`, `/tmp/mj_grasp_q31b.py.pre35`. v15 default-path recheck (`output/vla/q35/repro_v15.sh`, idle GPUs, 21:00–21:04, new flags absent from the result JSON): seed 0 57/64, seed 1 53/64 = **110/128**, falls 3 + 0. PASS. Correction to earlier wording: previous default-path repeats without any code change between them gave 53+57 = 110 (original), 54+55 = 109 (31B.3), 52+57 = 109 (34A), 51+54 = 105 (under load), 54+55 = 109 (34E2); only the totals matched, never the per-seed counts (range 51–57), so "identical" in 34A/34E meant the total. Pass = total within the observed 105–110 range with the new flags off.
+
+Launched 21:05 Berlin, lanes `pp_q35a_00/01/10/11` (2 per A40). Early rate check (21:13, cyl 46×70 run 1; largest per-step closing / opening move, fraction of joint range): MuJoCo base 0.050/0.050, c07 0.035/0.050, c13 0.065/0.050, o07 0.050/0.035, o13 0.050/0.065; Isaac c13 0.065/0.050 (moved to the queue front for this check). The flags act as intended. **Design:** frozen v17b 5400, arm speed 0.75, new layouts **seed 4**, objects cyl 46×70, 46×58, 54×58, box 46×46×70, 3 runs per condition and engine, MuJoCo with the 34B matched flags, Isaac from the MuJoCo base run-1 start file. Conditions (closing, opening): base (1, 1; no rate flags), c07 (0.7, 1), c13 (1.3, 1), o07 (1, 0.7), o13 (1, 1.3), b07 (0.7, 0.7), b13 (1.3, 1.3). 168 runs: `output/vla/q35/a_queue.sh`, traces `output/vla/q35/a/`, analysis `scripts/vla/q24/analyze_q35a.py` → `output/vla/q35/report_a/`. Simulator state only for offline labels.
+
+**Outcomes:** stable finish (31B.3 common stable finish, 4 cm; primary); sustained lift = object ≥ 3 cm above its start for ≥ 100 ms (5 control steps) while alive (registered mechanism measure); lift ≥ 3 cm ever, kept, topple (secondary). Contrasts per engine, pooled over the four objects with equal weight: close = c13 − c07, open = o13 − o07, both = b13 − b07; cross-engine C_x = MuJoCo − Isaac; 95% paired layout bootstrap (2000).
+
+**Registered hypotheses:**
+- **H1 (main, stable finish).** The closing rate carries the cross-engine difference more than the opening rate: C_close ≤ −5 pp with upper bound < 0, **and** C_open − C_close > 0 with lower bound > 0.
+- **H2 (replication, stable finish).** C_both ≤ −5 pp with upper bound < 0 (seeds 2+3 gave −12.7 [−16.5, −9.1]).
+- **H3 (mechanism measure).** H1 on sustained lift.
+- **Rate check (validity):** largest per-step closing/opening move relative to base must match the set scales (±0.02) in both engines; otherwise the run is invalid.
+- Reported without a pass rule: per-engine effects vs base, additivity C_close + C_open − C_both, selection regret over the 7 conditions (rule re-applied: pooled ≥ 5 pp with lower bound > 0), per-trial excess on base.
+- Outcome rules: H1 pass → 35B studies closing-phase contact (no policy); H1 fails with C_open ≤ −5 → the opening/release phase is studied instead; neither → the grip-rate effect is not attributable to one phase and 35B uses the full grip cycle.
+
+<a id="step35c-results"></a>
+
+#### Step 35C results · hand-over test · Dec 20, 2026 (05:05–08:34)
+
+192/192 traces, no failures. Report: [report_c](output/vla/q35/report_c/report.md) (`scripts/vla/q24/analyze_q35c.py --boot 2000`).
+
+**Validity.** Commanded hand targets identical in both engines before the switch in every cell (largest difference 0.0 rad). After the switch the applied action departs from the replay within 0.5 s in 96–100% of envs (median 100%): the policy is acting.
+
+**F1 (main) CONFIRMED.** Shared approach, policy in control from the first grasp: C_close(on) = **−19.1 [−23.4, −15.0]** (MuJoCo c13 − c07 −6.3 [−9.6, −3.0], Isaac +12.8 [+9.1, +16.6]). Same sign and similar size for both sources (M −18.9, I −19.2) and all four objects (−14.6 to −24.6, all CIs below 0).
+**F2 CONFIRMED.** Sharing the first grasp as well: C_close(end) = −7.5 [−11.9, −3.1]; C_close(end) − C_close(on) = **+11.6 [+6.2, +17.2]**.
+
+| policy in control | MuJoCo c13 − c07 | Isaac c13 − c07 | C_close (sustained lift) |
+|---|---|---|---|
+| whole episode (35A closed loop) | −6.5 [−10.7, −2.0] | +10.9 [+6.9, +15.2] | −17.4 [−23.2, −11.7] |
+| from the first grasp (35C on) | −6.3 [−9.6, −3.0] | +12.8 [+9.1, +16.6] | −19.1 [−23.4, −15.0] |
+| after the first grasp (35C end) | +6.2 [+2.7, +9.9] | +13.6 [+9.8, +17.3] | −7.5 [−11.9, −3.1] |
+| never (35B open loop) | +27.3 [+22.8, +31.9] | +26.9 [+22.8, +31.2] | +0.4 [−4.0, +4.7] |
+
+**Secondary (pooled, MuJoCo minus Isaac; on / end).** Lift ≥ 3 cm −16.0 [−19.7, −12.2] / −8.9 [−13.7, −4.3]; stable finish −8.3 [−12.1, −4.4] / −4.2 [−8.3, −0.3]; kept −12.6 [−16.6, −8.7] / −8.1 [−12.0, −4.1]; tipping before lift +2.3 [−2.4, +7.5] / −1.3 [−5.9, +3.6]. The disagreement carries through to the finish measures but **not to tipping**: both engines tip less with faster closing by similar amounts, whatever the hand-over point. So the disagreement is in acquiring and holding the lift, not in knocking the object over.
+Per object at "end": cyl 46×58 −15.6, cyl 54×58 −10.2, cyl 46×70 −3.1, box −1.0. The retry-stage part is concentrated on the two short cylinders.
+
+**Exploratory attempt breakdown** (same definition as the 35B follow-up: attempt = closing run ≥ 10 steps; sustained lift % by attempt 1 / 2 / final, pooled over sources, objects and runs):
+
+| | MJ c07 | MJ base | MJ c13 | IS c07 | IS base | IS c13 |
+|---|---|---|---|---|---|---|
+| on | 43.5 / 61.6 / 74.4 | 46.9 / 61.0 / 72.3 | 45.2 / 58.6 / 68.1 | 40.3 / 47.5 / 58.3 | 48.6 / 56.4 / 67.0 | 52.1 / 60.3 / 71.1 |
+| end | 23.3 / 43.6 / 62.8 | 45.8 / 60.3 / 70.9 | 49.0 / 59.8 / 68.9 | 22.6 / 33.8 / 52.4 | 46.0 / 54.2 / 66.2 | 47.8 / 56.1 / 66.1 |
+
+- Switch on: by the end of the first attempt c13 − c07 is MuJoCo +1.7, Isaac +11.8 (difference −10.1, about half of the final −19.1). With feedback during the first grasp, Isaac turns faster closing into more first-attempt lifts; MuJoCo does not.
+- Switch end: the shared first attempt gives the same result in both engines (c07 23.3 vs 22.6, c13 49.0 vs 47.8). Afterwards MuJoCo's retries recover slow-closing failures better (c07 +39.5 pp from attempt 1 to final vs Isaac +29.8; c13 +19.9 vs +18.3). That is the residual −7.5.
+- So the retry stage does contribute. The first-pass "retry" hypothesis was not entirely wrong, but it came from the wrong attempt definition and it missed the first-grasp part.
+
+**Interpretation.**
+1. The closing-rate disagreement is created by the closed-loop interaction between the frozen policy and each engine. With identical commands it vanishes (35B). It appears in full when the policy acts from the first grasp, even with an identical approach (35C on). Part of it remains when only the retries are closed loop (35C end).
+2. Two stages contribute, both closed loop: feedback within the first grasp (about 60% by the F2 contrast) and retries after a failed first grasp (about 40%).
+3. Most of the change across hand-over points is on the MuJoCo side (c13 − c07: +27 → +6 → −6 as the policy takes over earlier), while Isaac stays at +11 to +14 for any amount of feedback. In MuJoCo the policy's feedback cancels the open-loop benefit of faster closing; in Isaac it keeps part of it. Which engine is closer to reality is not known (no real-robot claim).
+4. Method lesson: open-loop replay or system-identification-style tests of an intervention would conclude that the simulators agree. The disagreement that misleads decisions exists only in closed loop, so detection must use closed-loop tests.
+5. The registered outcome rule (F1 and F2 pass) points next to which observation carries the first-grasp feedback (offline sensitivity of the policy on recorded observations, then an online test if warranted). Paused for review (user, Dec 20: write everything up and prepare the reviewer message).
+
+Disk: `output/vla/q35` = 15 GB (a 4.0, a2 3.4, b 2.2, c 4.6), `output/vla` 31 GB. Job lists and locks removed. No runs pending.
+
+<a id="step35c"></a>
+
+#### Step 35C · Hand-over test: when in the closed loop is the closing-rate disagreement created? · protocol written before the runs · Dec 20, 2026 (05:10)
+
+Why: 35B (registered rule "B1 fail → study the feedback") showed that identical open-loop commands give the same closing-rate effect in both engines (C_close +0.4 [−4.0, +4.7]), while the closed loop disagrees (35A: −17.4 [−23.2, −11.7]). The exploratory attempt analysis (35B results) suggests that most of the difference already exists by the end of the first grasp attempt. 35C moves the hand-over point between shared commands and the policy.
+
+**Code (opt-in, defaults unchanged):** `--replay_switch` in `mj_grasp_q31b.py` and `run_policy.py` (with `--replay`): the replay file's per-env `until` step; recorded actions for t < until, the policy's own action afterwards. The policy is evaluated at every step in both modes, so its observations (including its last action = the applied action) stay consistent at the switch. Backups `/tmp/*.pre35c`. `scripts/vla/q24/make_replay_q35c.py` adds `until` to the 35B replay files. Attempt = run of closing grip commands (raw > 0) lasting ≥ 10 steps; shorter runs are start-up blips. **on**: until = start of the source's first attempt (median 0.64–0.66 s, p10 0.24–0.29, p90 1.06–1.14). **end**: until = end of the first attempt (first non-closing command after it; median 1.12–1.28 s, p10 0.67–0.85, p90 1.74–1.85). 99–100% of envs switch. Only the policy's own recorded outputs define the switch; no simulator state enters any command.
+
+**Design:** sources M and I (the 35B replay files: 35A base run 1, seed 4); switch on / end; closing rate 0.7 / 1.0 / 1.3 (opening 1.0); both engines; 4 objects; 2 runs: 2 × 2 × 3 × 4 × 2 × 2 = 192 runs. Settings as 35B. v15 default-path recheck after the change (`output/vla/q35/repro_v15c.sh`, idle GPUs, 05:00–05:04): 55 + 55 = **110/128**, PASS. Queue launched 05:05 (`pp_q35c_00/01/10/11`); the first traces serve as the pilot (validity checked before the rest is trusted). Pilot (cyl 46×70, source M, switch on, ×0.7, run 1, 05:12): hand targets identical in both engines before the switch (0.0); applied actions equal the replay before the switch (0.0); after the switch the action departs from the replay in 100% of envs. Sustained lift MuJoCo 65.6 / Isaac 46.9%, close to 35A closed loop (63.3 / 50.0) and far from 35B open loop (22.7 / 13.3). `output/vla/q35/c_queue.sh`, traces `output/vla/q35/c/`, analysis `scripts/vla/q24/analyze_q35c.py` → `output/vla/q35/report_c/`.
+
+**Registered hypotheses (sustained lift; pooled over both sources and four objects with equal weight; paired layout bootstrap):**
+- **F1 (main).** With a shared approach and the policy in control from the first grasp (switch on), the disagreement returns: C_close(on) ≤ −5 pp with upper bound < 0.
+- **F2.** Sharing the first grasp as well (switch end) removes a substantial part of it: C_close(end) − C_close(on) ≥ +5 pp with lower bound > 0.
+- Descriptive: C_close along the hand-over point next to 35A (policy in control throughout) and 35B (never), per source and object; secondary outcomes lift ≥ 3 cm, tipping before lift, stable finish, kept.
+- Validity: commanded hand targets identical in both engines before the switch; the applied action departs from the replay after the switch in most envs (the policy is acting).
+- Outcome rules: F1 and F2 pass → the disagreement is created by the policy's feedback during the first grasp; next, find which observation carries it (finger encoders vs camera estimate vs arm state), by an offline sensitivity analysis of the policy on the recorded observations, followed by an online test if warranted. F1 passes, F2 fails → the disagreement is created after the first grasp (retries or transport); next, study that stage. F1 fails → the engine-specific approach is needed (with a shared approach the disagreement does not appear); next, study the approach (pinch offset at contact; mech table).
+
+<a id="step35b-results"></a>
+
+#### Step 35B results · open-loop replay · Dec 20, 2026 (03:07–04:48)
+
+96/96 traces, no failures. Report: [report_b](output/vla/q35/report_b/report.md) (`scripts/vla/q24/analyze_q35b.py --boot 2000`).
+
+**Validity.** Commanded hand targets are identical in both engines for every source × rate over the first 1 s (largest difference 0.0 rad). Rate check on the replays (cyl 46×70, both sources, both engines): largest closing step 0.035 / 0.050 / 0.065 of the joint range for ×0.7 / 1.0 / 1.3, opening 0.050 everywhere. Note: MuJoCo logs the post-reset hand target on an env's last alive step (a full-range jump); this also occurs in the 35A traces. The check therefore drops that step. The `rate_steps` function in `analyze_q35a.py` as it stood would have reported a MuJoCo opening step of 1.0 in every 35A condition. The 35A table had been produced by an earlier version of the function. `rate_steps` now drops that step; the regenerated 35A report is identical (same rate table, ×0.70/×1.30 in both engines; all other numbers unchanged). Labels use object height, and on that step the object is back at its start height, so lift labels cannot be inflated by it.
+
+**B1 (main) NOT confirmed.** Sustained lift, c13 − c07, pooled over both sources and four objects: MuJoCo +27.3 [+22.8, +31.9], Isaac +26.9 [+22.8, +31.2], C_close = **+0.4 [−4.0, +4.7]**. The interval excludes the registered −5 pp, so this is a clear negative, not a lack of power. Per object −2.0, −2.0, −0.8, +6.4 (all CIs include 0).
+**B2 NOT confirmed.** Source M: +6.0 [−0.3, +12.5]; source I: −5.1 [−11.3, +1.1]. Opposite signs (see "home" effect below).
+**B3 (measurement).** Wrist gap between engines under identical commands, median: 3.2–3.6 cm at 0.1 s, 1.7–2.0 at 0.5 s, 2.2–2.7 at 1 s, 1.9–2.6 at 2 s, nearly the same for every rate, source and object (34C hold test: 2.0–2.7 cm at 0.2 s). The arm-response gap is a constant offset that does not depend on the closing rate.
+**Secondary (pooled over sources, MuJoCo minus Isaac).** Lift ≥ 3 cm −1.8 [−6.8, +3.2]; tipping before lift −2.3 [−7.3, +2.4]; stable finish −1.5 [−4.5, +1.5]; kept −3.6 [−6.6, −0.8].
+
+Rates (%, MuJoCo / Isaac), sustained lift:
+
+| source | c07 | base | c13 |
+|---|---|---|---|
+| M (MuJoCo commands) | 29.9 / 23.0 | 60.9 / 41.6 | 55.2 / 42.4 |
+| I (Isaac commands) | 23.3 / 25.0 | 49.3 / 69.9 | 52.6 / 59.4 |
+
+**Interpretation.**
+1. Without feedback the closing rate matters much more than in closed loop (open loop c13 − c07 ≈ +27 pp in both engines; closed loop 35A: MuJoCo −6.5, Isaac +10.9). Open loop, slow closing is catastrophic in both engines (sustained lift falls by about 31 to 45 pp vs base). In closed loop the policy recovers all of that in MuJoCo (73.7 vs 73.2) but only part of it in Isaac (61.0 vs 70.4).
+2. By the registered outcome rule (B1 fail), the closed-loop disagreement is created by the policy's response, not by the open-loop plant response to the rate. The commanded rate itself acts the same in both engines.
+3. "Home" effect (not registered): commands work best in the engine they were recorded in (base sustained lift: M 60.9 in MuJoCo vs 41.6 in Isaac; I 69.9 in Isaac vs 49.3 in MuJoCo). On stable finish and kept, the rate effect is larger in the home engine: M +9.5 [+5.8, +13.2], I −12.5 [−17.0, −8.1] (MuJoCo minus Isaac). Pooled over sources this cancels. Lesson: an open-loop comparison with commands from only one engine would have produced a spurious disagreement of either sign.
+
+**Exploratory follow-up: where does the feedback make the difference?** (`scripts/vla/q24/analyze_q35c_fb.py` → [feedback](output/vla/q35/report_c0/feedback.md); 35A closed loop vs 35B home replays, seed 4, 1,024 episodes per cell.) The policy closes, tests, opens and retries. Closing-command runs are bimodal: blips of 2–5 steps (mostly right after the start, before contact) and attempts of ≥ 10 steps; the first attempt starts at about 0.65 s, the object first moves at about 0.8 s. Attempt = closing run ≥ 10 steps. (A first pass counted runs ≥ 3 steps, so the start-up blip was counted as attempt 1. That pass suggested a retry-stage effect, which was wrong and is not used.)
+
+| sustained lift % | MJ c07 | MJ base | MJ c13 | IS c07 | IS base | IS c13 |
+|---|---|---|---|---|---|---|
+| closed loop, by attempt 1 / 2 / 3 / final | 43.7 / 60.5 / 67.7 / 73.6 | 47.1 / 63.3 / 68.4 / 73.2 | 41.7 / 57.5 / 63.0 / 67.3 | 39.5 / 47.8 / 52.6 / 60.3 | 50.7 / 57.3 / 62.1 / 69.8 | 52.1 / 60.4 / 65.5 / 71.9 |
+| open loop (home replay), by attempt 1 / final | 23.5 / 29.9 | 46.2 / 60.9 | 46.6 / 55.2 | 23.0 / 25.0 | 51.8 / 69.9 | 51.6 / 59.4 |
+
+- Closed loop, c13 − c07 by the end of the first attempt: MuJoCo −2.0, Isaac +12.6 (difference −14.6). This is most of the final closed-loop difference (−17.4), so the disagreement is mostly built during the first grasp, not by later retries.
+- Slow closing, first attempt: open loop costs both engines a lot (−22.7 MuJoCo, −28.8 Isaac vs base). Closed-loop feedback recovers about the same amount in both (19 and 18 pp), and Isaac ends with the larger deficit (−3.4 vs −11.2).
+- Fast closing, first attempt: no effect open loop (+0.4, −0.2); in closed loop MuJoCo loses 5.4 while Isaac gains 1.4. Here the disagreement arises only with feedback.
+- These open-loop rows use home replays, so they carry the home effect; the pooled-source comparison is the registered 35B result.
+- Hypothesis for 35C: the disagreement is created by feedback during the first grasp. Test it with two hand-over points (shared commands up to the start or up to the end of the first attempt, then the policy).
+
+<a id="step35b"></a>
+
+#### Step 35B · Open-loop replay: does the closing-rate disagreement exist without policy feedback? · protocol written before the runs · Dec 20, 2026 (night)
+
+Why: 35A localised the lifting disagreement to the closing rate; the reviewer asked to remove the learned policy (identical motor commands in both engines). The 35A2 outcome rule sends 35B to the closing phase.
+
+**Exploratory input (35A traces, not registered; `scripts/vla/q24/analyze_q35a_mech.py` → [mech](output/vla/q35/report_a/mech.md)):** fingers follow faster closing in both engines (finger closure 0.1 s after contact rises with the rate in both); MuJoCo fingers lag the command about twice as much (0.33 vs 0.15 rad at base). Tilt from contact to lift: MuJoCo 48° / 38° / 43° and tipping before lift 72 / 62 / 65 % for c07 / base / c13; Isaac 49° / 32° / 28° and 71 / 56 / 51 %: faster closing tips the object more than base in MuJoCo and less in Isaac. At first contact the pinch point is about 2 cm further from the object axis in MuJoCo (4.4–5.3 vs 2.4–3.0 cm) and lower.
+
+**Code (opt-in, defaults unchanged):** `--replay <npz>` in `mj_grasp_q31b.py` and `run_policy.py` replaces the policy output by recorded raw actions (T, N, 10). `scripts/vla/q24/make_replay_q35b.py` builds them from a trace: act[t] = obs[t+1, 40:50] (the policy's own last action, no noise), held after the last observed step. Backups `/tmp/*.pre35b`. Pilot (cyl 46×70, MuJoCo-sourced base run 1 of 35A): MuJoCo self-replay keeps the wrist within 0.24 cm of the source at 2 s (closed-loop repeat: 4.9 cm), object 2.6 cm (repeat 5.3), kept 16 vs source runs 19/23/32: valid. Isaac with the same file: commanded hand targets identical to MuJoCo (difference 0.0), wrist 1.9–3.6 cm from the MuJoCo wrist over 0.1–4 s (closed-loop Isaac 2.6–24 cm). v15 default-path recheck after the change (`output/vla/q35/repro_v15b.sh`, idle GPUs, 02:53): 51 + 50 = **101/128**, below the 105–110 range, so the queue was held. The diff shows that with the flags off only unreachable branches were added. Control on idle GPUs, run back to back (02:58–03:06): current file 52 + 54 = **106**, untouched pre-Step-34 copy of `run_policy.py` 56 + 51 = **107**. PASS; the 101 was Isaac run-to-run variation (all default-path totals so far: 110, 109, 109, 105, 109, 110, 101, 106, and 107 for the old file). The control copy was deleted after the check. Queue launched 03:07 (`pp_q35b_00/01/10/11`).
+
+**Design:** sources = the 35A base run-1 actions of each object, once from MuJoCo (M) and once from Isaac (I) (seed 4 layouts, 128 per object); closing rate 0.7 / 1.0 / 1.3 (opening 1.0) via the 35A flags; both engines; 4 objects; 2 runs. 2 × 3 × 4 × 2 × 2 = 96 runs. MuJoCo as in 35A (b5 flags, seed 4), Isaac from the 35A MuJoCo base run-1 start file. `output/vla/q35/b_queue.sh`, traces `output/vla/q35/b/`, analysis `scripts/vla/q24/analyze_q35b.py` → `output/vla/q35/report_b/`. No simulator state enters any command; state only for offline labels.
+
+**Registered hypotheses (pooled over four objects with equal weight; paired layout bootstrap):**
+- **B1 (main).** With identical open-loop commands, the closing-rate effect on sustained lift still differs: C_close = (c13 − c07)_MuJoCo − (c13 − c07)_Isaac ≤ −5 pp with upper bound < 0, pooled over both sources.
+- **B2.** The same direction holds for each source separately (upper bound < 0 for M and for I).
+- **B3 (measurement, no pass rule).** Wrist gap between engines under identical commands (median at 0.5, 1, 2 s; per source and rate), next to the 34C hold-test gap.
+- Validity: identical commanded hand targets in both engines for the same source and rate; rate check as in 35A.
+- Secondary: tipping before lift, tilt from contact to lift, lift ≥ 3 cm.
+- Outcome rules: B1 pass → the difference exists in the simulated plant without feedback; next, separate arm tracking from hand–object contact (35C). B1 fail → the closed-loop policy response creates it; next, study the feedback.
+
+<a id="step35a2"></a>
+
+#### Step 35A2 · Held-out decision test: does following MuJoCo's choice cost performance in Isaac? · protocol written before the runs · Dec 20, 2026 (launched 00:07 Berlin, lanes `pp_q35a2_00/01/10/11`)
+
+Why: in 35A the two engines chose different grip settings (MuJoCo: slow opening o07; Isaac: fast closing c13), but the cost of following the wrong engine could not be established without independent evaluation layouts (same-layout regret biased; disjoint halves 5.9 [−0.7, 11.7]). The reviewer asked to separate controller selection from evaluation on untouched layouts. The choices are now fixed from 35A; this step only evaluates them.
+
+**Design:** frozen v17b 5400, arm speed 0.75, conditions base (no rate flags), **o07** (closing 1.0, opening 0.7; MuJoCo's 35A pick) and **c13** (closing 1.3, opening 1.0; Isaac's 35A pick); fresh layout **seeds 5 and 6** (256 layouts per object), same 4 objects, 3 runs per condition and engine, MuJoCo with the 34B matched flags, Isaac from the MuJoCo base run-1 start file of the same seed and object. 144 runs: `output/vla/q35/a2_queue.sh`, traces `output/vla/q35/a2/`, analysis `scripts/vla/q24/analyze_q35a2.py` → `output/vla/q35/report_a2/`. Offline labels only.
+
+**Outcome and statistics:** stable finish (primary), kept and sustained lift (secondary), pooled over the four objects with equal weight and over both seeds (256 layouts per object), 95% paired bootstrap over layouts stratified by seed (2000).
+
+**Registered hypotheses:**
+- **D1 (main).** Following MuJoCo's choice costs performance in Isaac: Isaac c13 − o07 > 0 with lower bound > 0.
+- **D2.** MuJoCo prefers its own choice: MuJoCo o07 − c13 > 0 with lower bound > 0.
+- **D3 (decision reversal).** D1 and D2 both hold: the engines rank the two candidates in opposite order on untouched layouts.
+- **D4 (practically misleading, the 34E rule).** Isaac c13 − o07 ≥ 5 pp with lower bound > 0.
+- Reported without a rule: per object, per seed, effects vs base, the same contrasts on kept and sustained lift.
+
+<a id="step35a2-results"></a>
+
+#### Step 35A2 results · Dec 20, 2026 (02:41 Berlin)
+
+Runs: 144/144 traces, 0 failed, start files identical (0.0), 00:07–02:41. Report: [report_a2](output/vla/q35/report_a2/report.md) (`analyze_q35a2.py`).
+
+**Registered hypotheses (stable finish, pooled over four objects and seeds 5+6, 256 layouts per object):**
+
+| | test | result | verdict |
+|---|---|---|---|
+| D1 (main) | Isaac c13 − o07 > 0, lower bound > 0 | **+5.6 [+3.2, +7.8]** (seed 5 +4.0 [+0.5, +7.2], seed 6 +7.2 [+3.8, +10.4]) | **CONFIRMED** |
+| D2 | MuJoCo o07 − c13 > 0, lower bound > 0 | +2.1 [−0.3, +4.6] (seed 5 +3.7, seed 6 +0.5) | not confirmed |
+| D3 | D1 and D2 | | not confirmed on stable finish |
+| D4 | Isaac c13 − o07 ≥ 5, lower bound > 0 | +5.6 [+3.2, +7.8] | **CONFIRMED** (just: point estimate above 5, lower bound 3.2) |
+
+Secondary (reported without a rule): kept, MuJoCo o07 − c13 **+4.5 [+2.1, +6.9]** and Isaac c13 − o07 **+5.7 [+3.2, +8.0]**: on kept the engines rank the two candidates in opposite order on untouched layouts. Sustained lift: MuJoCo +4.3 [+1.7, +6.8] for o07, Isaac +4.6 [+2.2, +7.0] for c13: also opposite. Against the unchanged controller: MuJoCo's choice o07 is −3.0 [−5.0, −1.0] in Isaac (worse than doing nothing) while +1.5 [−0.4, +3.3] in MuJoCo; Isaac's choice c13 is +2.5 [+0.2, +4.9] in Isaac and −0.7 [−2.8, +1.5] in MuJoCo.
+
+**Reading.**
+1. First registered, held-out evidence that a controller decision made in one simulator is practically misleading in the other: the change MuJoCo selects costs 5.6 pp of stable finish in Isaac relative to the change Isaac selects, and 3.0 pp relative to not changing anything. Selection was fixed on seed 4 and evaluated on fresh seeds 5 and 6.
+2. The reverse cost (following Isaac, scored in MuJoCo) is smaller and not established on stable finish (2.1), but established on kept (4.5) and sustained lift (4.3). The asymmetry is consistent with 34E–35A: Isaac responds strongly to grip settings, MuJoCo weakly.
+3. Sizes are modest (3–8 pp). Which engine is closer to the physical system is outside the scope of these simulations.
+
+<a id="step35a-results"></a>
+
+#### Step 35A results · Dec 20, 2026 (00:02 Berlin)
+
+Runs: 168/168 traces, 0 failed, start files identical (max difference 0.0), 21:05–00:02. Rate check exact in both engines (relative closing/opening step 0.70/1.00, 1.30/1.00, 1.00/0.70, 1.00/1.30, 0.70/0.70, 1.30/1.30). Report: [report_a](output/vla/q35/report_a/report.md) (`analyze_q35a.py`), post hoc disjoint-split selection loss: [xfit](output/vla/q35/report_a/xfit.md) (`analyze_q35a_xfit.py`).
+
+**Registered hypotheses (pooled over four objects, seed 4):**
+
+| | test | result | verdict |
+|---|---|---|---|
+| H1 | stable: C_close ≤ −5, upper < 0, and C_open − C_close > 0 | C_close −8.7 [−13.6, −3.7]; C_open −7.4 [−11.5, −3.2]; C_open − C_close +1.4 [−5.3, +7.9] | **not confirmed** (both phases matter for stable finish) |
+| H2 | stable: C_both ≤ −5, upper < 0 | −14.9 [−19.9, −10.2] (MJ −0.6, IS +14.3) | **CONFIRMED** (third layout seed) |
+| H3 | sustained lift: H1 | C_close −17.4 [−23.2, −11.7] (MJ −6.5, IS +10.9); C_open −1.1 [−5.4, +3.0]; C_open − C_close +16.3 [+8.5, +24.3] | **CONFIRMED** |
+| regret | pooled ≥ 5, lower bound > 0 (same-layout, as registered) | stable: MuJoCo picks o07, Isaac's best c13: 6.9 [2.9, 10.8]; reverse 3.5 [0.6, 9.0]; kept 7.2 [3.5, 14.9] / 4.7 [1.4, 9.2] | rule **met** as registered, but see below |
+
+Per object, sustained lift C_close: −16.9, −22.1, −18.2, −12.5 (all CIs exclude 0); stable C_both −14.1, −16.4, −18.0, −11.2 (all exclude 0). Lift ≥ 3 cm ever gives the same picture as sustained lift (C_close −15.4, C_open −0.9). Additivity C_close + C_open − C_both ≈ 0 on every outcome (stable −1.2 [−7.9, +5.3]).
+
+**Reading.**
+1. **Grasp acquisition: the closing rate alone carries the cross-engine difference.** Faster closing lowers lifting in MuJoCo (−6.5 pp sustained lift) and raises it in Isaac (+10.9). The opening rate has no effect on lifting in either engine. This localises the 34E effect to the closing phase for acquisition, as the reviewer suspected.
+2. **The opening rate matters after the lift.** On stable finish and kept, the opening contrast also differs between engines (stable −7.4: slow opening helps in MuJoCo, o07 +3.4 vs base, and hurts in Isaac, −3.2). Since lifting is unaffected, this must act in placement/release; not yet measured stage by stage.
+3. The grip-rate difference replicated a third time (seeds 2, 3, 4) and the two phase effects add up.
+4. **Selection.** MuJoCo's best condition is slow opening (o07); Isaac's is fast closing (c13/b13). The registered regret rule is met (6.9 [2.9, 10.8]), but this regret picks and scores on the same layouts, so the target engine's best is an upward-biased maximum over 7 noisy conditions; the bootstrap lower bound > 0 is not a valid test against "no cost". Post hoc, with selection and evaluation on disjoint random halves of the layouts: following MuJoCo costs 5.9 [−0.7, 11.7] pp of stable finish in Isaac (kept 6.8 [0.0, 16.4]); MuJoCo picks o07 in 88% of splits, Isaac c13 55% / b13 37%. **Cost plausible (~6 pp) but not established.** I will not claim the regret rule as met.
+5. Per-trial excess on base > 0 for all four objects again (stable +8.3 to +29.6).
+
+**Next (follows the registered outcome rules, user approval Dec 19 "go for whatever you believ is a corect next step"):** 35A2, a confirmatory held-out decision test on fresh layouts (MuJoCo's pick o07 vs Isaac's pick c13, plus base; seeds 5 and 6), protocol below; then 35B on the closing phase without the policy.
+
+<a id="step34e2"></a>
+
+#### Step 34E2 · Confirmation of 34E on new layouts · protocol written before the runs · Dec 19, 2026 (evening)
+
+The user asked (Dec 19): "ok start the second seed repeat of 34E". Same design as [34E](#step34ce): frozen v17b 5400 and V19c 6199, conditions base / v19c / slow / gr07 / gr13, objects cyl 46×70, 46×58, 54×58, box 46×46×70, 3 runs per condition and engine, MuJoCo with the 34B matched flags, Isaac as in Step 33, Isaac starts from the MuJoCo base run-1 start file. Only the layout seed changes: **seed 3** (`output/vla/q34/e3_queue.sh`, traces `output/vla/q34/e3/`, analysis `scripts/vla/q24/analyze_q34e.py --edir output/vla/q34/e3 --seed 3 --out output/vla/q34/report_e3`). No code change to the runners since the passing v15 recheck. Simulator state only for offline labels.
+
+**Confirmatory hypotheses (from the 34E results, outcome = common stable finish, pooled over the four objects, 95% paired layout bootstrap):**
+- **H1 (main).** A faster grip closing (×1.3) has a different effect in the two engines: MuJoCo minus Isaac effect ≤ −5 pp with the upper bound of the interval < 0. Confirmed if both hold; direction reversed or interval including 0 = not confirmed.
+- **H2.** The slower arm (0.5) helps more in Isaac than in MuJoCo: MuJoCo minus Isaac ≤ −5 pp with the upper bound < 0.
+- **H3 (agreement).** V19c and grip ×0.7 give the same verdict in both engines: |difference| < 5 pp or interval including 0.
+- **H4 (replication of 34B).** Per-trial excess disagreement on base is > 0 (lower bound > 0) for at least 3 of the 4 objects on stable finish.
+- Selection regret is reported per object and pooled as in 34E, without a pass threshold; the 34E rule (pooled regret ≥ 5 pp with lower bound > 0) is re-applied.
+- Seeds 2 and 3 are also reported pooled (8 objects × layouts, equal weight per seed) as a descriptive summary, not as a test.
+
+<a id="step34e2-results"></a>
+
+#### Step 34E2 results · Dec 19, 2026 (19:02 Berlin)
+
+Runs: 120/120 traces, 0 failed, start files identical across conditions (max difference 0.0), lanes 16:56–19:02 on both A40s. Analysis: `scripts/vla/q24/analyze_q34e.py --edir output/vla/q34/e3 --seed 3` → [report_e3](output/vla/q34/report_e3/report.md). Descriptive seed 2+3 view: new `scripts/vla/q24/analyze_q34e_pool.py` → [report_e23](output/vla/q34/report_e23/report.md) (256 layouts per object, bootstrap within seed).
+
+**Registered hypotheses (stable finish, pooled, seed 3):**
+
+| | test | seed 2 (34E) | seed 3 (34E2) | verdict |
+|---|---|---|---|---|
+| H1 | gr13 MuJoCo − Isaac ≤ −5, upper < 0 | MJ −3.3, IS +5.5, diff −8.7 [−13.5, −4.1] | MJ −3.2 [−6.8, +0.4], IS +3.5 [−0.2, +7.2], diff **−6.6 [−11.5, −1.8]** | **CONFIRMED** (opposite signs again) |
+| H2 | slow MuJoCo − Isaac ≤ −5, upper < 0 | MJ +2.1, IS +7.6, diff −5.5 [−10.5, −0.1] | MJ +1.9, IS +4.6 [+0.8, +8.4], diff −2.7 [−8.2, +3.0] | **not confirmed** (same direction, smaller) |
+| H3 | V19c and gr07 agree | V19c +0.9 / +3.7; gr07 −4.6 / −6.8 | V19c +3.8 / −0.1, diff +3.8 [−1.4, +9.2] agree; gr07 +0.4 / −7.3, diff **+7.7 [+3.2, +12.1]** | **half**: V19c agrees, gr07 disagrees |
+| H4 | per-trial excess > 0 on ≥ 3 of 4 objects | 4/4 | +11.5, +10.4, +16.8, +13.6 (all lower bounds ≥ +5.6) | **CONFIRMED** (4/4) |
+| regret | pooled ≥ 5 with lower bound > 0 | 0 (both pick slow) | MuJoCo picks V19c, Isaac's best is slow: 4.6 [0.0, 10.7]; reverse 1.9 | **not met** |
+
+Per object (stable, seed 3): gr13 difference −6.5, −5.2, −5.7, −9.1 (only box flagged alone); gr07 +6.5, +8.6, +12.5, +3.1 (cyl46x58, cyl54x58 flagged). Kept shows the same: gr13 −7.7 [−13.0, −2.5], gr07 +9.1 [+4.3, +13.8]. Topple per-trial excess +16.5 to +27.6, all objects. Per-object regret on stable up to 13.8 (cyl46x58, MuJoCo picks gr07, Isaac prefers slow), but every lower bound is 0.0.
+
+**Seeds 2+3 pooled (descriptive, not a test), stable finish, pp:**
+
+| change | MuJoCo | Isaac | MuJoCo − Isaac |
+|---|---|---|---|
+| V19c | +2.3 [−0.2, +4.8] | +1.8 [−1.1, +4.9] | +0.5 [−3.2, +4.3] |
+| slow arm | +2.0 [−0.8, +4.6] | +6.1 [+3.2, +8.7] | −4.1 [−8.0, −0.0] |
+| grip ×0.7 | −2.1 [−4.6, +0.5] | −7.1 [−9.5, −4.4] | +5.0 [+1.5, +8.3] |
+| grip ×1.3 | −3.2 [−5.5, −0.8] | +4.5 [+1.8, +7.0] | −7.7 [−11.0, −4.4] |
+| grip ×1.3 − grip ×0.7 (post hoc) | −1.1 [−4.1, +1.8] | +11.5 [+8.3, +14.6] | **−12.7 [−16.5, −9.1]** |
+
+The grip-rate contrast has the same sign on all four objects (stable −14.3, −11.5, −17.4, −7.4; kept −16.5, −13.3, −18.1, −13.0; every CI excludes 0) and in each seed separately (seed 2 MJ +1.3 / IS +12.3; seed 3 MJ −3.6 / IS +10.8). Pooled regret (seeds 2+3): stable 4.2 [0.0, 7.0], topple 5.6 [0.0, 8.5], kept 1.5 / 7.4 with lower bound 0.0.
+
+**Correction (Dec 19, after the reviewer's Step 34 review).** `--grasp_rate` scales the symmetric rate limit of the grip command in both engines (MuJoCo `GraspSynergyAction.process_actions`: `(g - self._g).clamp(-max_step, max_step)`; Isaac `run_policy.py`: `(g - gc).clamp(-g_step, g_step)`), so gr07/gr13 change closing AND opening speed. The help text of `mj_grasp_q31b.py --grasp_rate` and the protocols above call it the closing rate; that wording is wrong. Read every "grip closing" in 34E/34E2 as "grip rate (closing and opening)". The protocol text is left as registered. Further corrections from the review: a CI including 0 is not agreement ("no clear disagreement detected"; V19c seeds 2+3 +0.5 [−3.2, +4.3] lies inside a ±5 pp margin, which would be equivalence only if registered); regret 4.6 [0.0, 10.7] is unresolved, not small; the 34C hold test does not show what happens in an active grasp.
+
+**Reading.**
+1. The registered main effect replicated on new layouts: the engines disagree on the sign of the effect of faster grip closing. Read with gr07, the robust finding is a **grip-rate sensitivity difference**: in Isaac, stable finish rises steeply with the closing rate (×0.7 → ×1.3: +11.5 pp); in MuJoCo it is flat (−1.1). This contrast was chosen after seeing seed 3, so it is a hypothesis for a new test, not a confirmed result.
+2. The slow-arm difference did not replicate at the registered size. It stays a weaker, same-direction effect (seeds 2+3: −4.1, upper bound at 0).
+3. V19c (the retrained policy) is judged the same by both engines in both seeds. The disagreement concerns a contact-timing parameter, not the policy change.
+4. Per-trial excess disagreement replicated on a third set of layouts (34B, seed 2, seed 3).
+5. Selection regret is below the "practically misleading" rule in both seeds and pooled. The engines rank the grip rate differently, but in this set no condition looks best in one engine and clearly bad in the other on average. Per-object regrets of 6–14 pp all have lower bound 0.
+6. Limits: one policy family, five conditions, two engines, offline labels; no mechanism yet for why the closing rate matters only in Isaac.
+
+**Possible next step (not started, needs approval):** a registered grip-rate dose-response test on a new seed (rates ×0.5, 0.7, 1.0, 1.3, 1.6; prediction: Isaac slope > MuJoCo slope by ≥ 10 pp per unit rate), plus a hold-and-close diagnostic without the policy (finger contact onset time and object tilt at closure in both engines) to look for the mechanism. Disk: `output/vla/q34` is now 7.4 GB and `output/vla/q33` 6.1 GB; slimming is advisable before new runs.
+
+<a id="step34ce"></a>
+
+#### Step 34C/E · Protocol, written before the runs · Dec 19, 2026 (afternoon)
+
+The user approved (Dec 19): "first add everything ... in the note and then yes start the next steps", using both GPUs. Frozen policies only, no training, simulator state only for offline labels. Reference unchanged.
+
+**New opt-in code (defaults unchanged).** `scripts/isaac/run_policy.py`: `--grasp_rate` (scales the spec's grip closing rate, as MuJoCo `--grasp_rate`), `--solver_iters P,V` (default 8,4), `--body_damping LIN,ANG` (default: the USD's values), `--dump_props <json>` (PhysX masses, COMs, inertias and per-body damping as simulated). `scripts/vla/q24/mj_grasp_q31b.py`: `--mj_integrator euler|implicitfast`, `--mj_iterations`, `--dump_props`. Backups on denver: `/tmp/run_policy.py.pre34`, `/tmp/mj_grasp_q31b.py.pre34c`. The v15 default-path check is repeated as the last two jobs of the 34E queue (`output/isaac/q34e_repro_v15_s{0,1}.json`); it must give a pooled result within the earlier 109–110/128 range by Isaac run-to-run variation (±4 per seed) before the Isaac changes are committed.
+
+**34C · Where does the arm and body response differ? (diagnostic, no decision rule).** Hold the start pose for 1 s, no policy, cyl 46×70 seed-1 layouts (`output/vla/q34/c_hold.sh`). MuJoCo (b5 flags): props dump, Euler integrator, 50 solver iterations. Isaac (encoder start): props dump, solver 32/16, body damping 0/0, both. Compare wrist and joint paths with the existing pair (MuJoCo b5 vs Isaac encoder start) and compare body inertia tensors (eigenvalues, COM) between engines. A variant "explains" the gap if it brings the median wrist gap at ticks 2–10 below half of the current 20–27 mm.
+
+**34E · Do the engines agree on which change helps? (main test).** Fresh layouts (seed 2, 128 per object; MuJoCo base run 1 writes the start files, every other run starts from them). Objects: cyl 46×70, 46×58, 54×58, box 46×46×70. Conditions: base (v17b, arm speed 0.75, grip rate 1.0), v19c (V19c 6199), slow (arm speed 0.5), gr07 and gr13 (grip closing rate ×0.7 / ×1.3; trained range 0.7–1.3). 3 runs per condition and engine (120 runs; `output/vla/q34/e_queue.sh`, traces `output/vla/q34/e/`). MuJoCo with the 34B matched flags; Isaac as in Step 33 (`--no_delay --latency 2 --frame_period 2 --nominal_colors`).
+- Primary outcome: the common stable finish (31B.3 scorer, 4 cm). Secondary: topple before rise, native kept.
+- Effect of a condition = its rate minus base, same layouts, per engine; pooled over the four objects with equal weight. 95% intervals by a paired bootstrap over layouts (all conditions, runs and engines of a layout resampled together).
+- **Disagreement on an effect**: |effect in MuJoCo − effect in Isaac| ≥ 5 pp with the 95% interval of the difference excluding 0.
+- **Selection regret**: pick the condition with the highest pooled stable finish in one engine; regret = best rate in the other engine minus the rate of the picked condition there. Reported both ways, per object and pooled, with bootstrap intervals. Practically misleading if pooled regret ≥ 5 pp with the lower bound > 0.
+- Also reported: per-trial excess disagreement on base (3 runs), as a fresh-layout replication of 34B.
+- Stop rule: if no effect disagrees and pooled regret is < 5 pp, the claim "simulators recommend different changes" fails for these options and is reported as such.
+
+##### Step 34C results · No-contact hold diagnostics (Dec 19, 14:10–14:35)
+
+All runs: v17b start files of cyl 46×70 (seed 1), hold the start pose 1 s (arm command = start encoders, hand open), no policy. MuJoCo with the 34B matched flags. Wrist gap = median over 128 envs of the MuJoCo–Isaac wrist distance, mm, at ticks 0 / 1 / 2 / 5 / 10 / 25 / 49 (tick k ends at (k+1)·20 ms). Scripts `output/vla/q34/{c_hold.sh,c_settle.sh}`, traces and logs in `output/vla/q34/hold/`.
+
+| Comparison | t0 | t1 | t2 | t5 | t10 | t25 | t49 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| MuJoCo vs Isaac (encoder start) | 10.7 | 19.1 | 26.0 | 24.1 | 25.7 | 13.1 | 7.8 |
+| … Isaac solver iterations 32/16 | 10.7 | 19.1 | 26.0 | 24.0 | 25.0 | 16.0 | 11.5 |
+| … Isaac body damping 0/0 | 10.7 | 19.1 | 26.0 | 24.1 | 25.7 | 13.1 | 7.7 |
+| … Isaac self-collision on | 10.7 | 19.1 | 26.0 | 24.1 | 25.7 | 13.1 | 8.1 |
+| … MuJoCo 50 solver iterations | 10.7 | 19.1 | 26.0 | 24.1 | 25.7 | 13.1 | 7.9 |
+| … MuJoCo Euler integrator | 10.7 | 19.3 | 26.8 | 24.5 | 33.7 | 70.3 | 202 (unstable, robot falls) |
+| … both settled 0.5 s first, same arm target | 18.7 | 21.9 | 24.4 | 22.9 | 17.9 | 11.0 | 8.2 |
+
+- Repeats are exact in both engines for this test (0.00 mm between two identical runs), so every gap above is systematic.
+- **Body properties identical.** New `--dump_props` in both runners: all 44 robot bodies have the same mass, COM (< 1 mm) and inertia eigenvalues (< 5%, in fact equal to the printed precision) in MuJoCo and PhysX. Gains, armature, joint damping and friction were already shown equal. The USD carries no PhysxRigidBodyAPI damping on the robot links at the queried paths; setting damping 0 changed nothing.
+- **Landing at spawn.** The 31B.2 start state is the reset state, about 4–5 mm above the robot's resting height. MuJoCo's soft contacts let the robot drop over 20–40 ms (root −4.0 mm by tick 1, pelvis pitch rate −0.33 rad/s at tick 2), swinging the arm by about 0.03 rad. Isaac absorbs the drop during its 2 ms settle step (root −0.35 mm afterwards; first observation already has joint velocities up to 2 rad/s). New opt-in `--presettle S` in both runners (physics only, legs at default, arm at its start pose, hand open; MuJoCo then resets action and observation buffers and writes the start file after the settle together with the arm target it held; Isaac settles again from that file with the same arm target). Settling changes the gap only slightly (mean over ticks 1–9: 22.4 → 21.8 mm). The two engines rest at slightly different states (root 3.7 mm apart, arm 0.019 rad), and the controller's first command (encoder reading under load, as on the robot) makes both arms sag again at different speeds.
+- **Thumb on the hip in arm-down starts.** A new MuJoCo `--dump_contacts` lists contact pairs at the last step. In all 54 of 128 layouts whose arm starts hanging down, MuJoCo's right thumb tip rests on the right hip roll link; Isaac shows no such contact even with self-collision on. The 1 s wrist gap is 26 mm in those layouts and 6 mm in ready-pose starts (joints within 0.001 rad), correlation of the gap with the start shoulder roll 0.82. Also seen in MuJoCo at start: hip yaw link touching the table (9–11 layouts), fingers touching the table, cube or plate (up to 10 ready-pose layouts).
+- **Does the start-pose contact drive the outcome disagreement? No.** Splitting 34B (b5 vs Isaac) by start pose: topple excess arm-down / ready = +25.0 / +23.0 (46×70), +15.3 / +18.8 (46×58), +20.9 / +32.4 (54×58), +23.0 / +24.3 (box); stable finish +5.9 / +12.5, +7.5 / +11.6, +23.1 / +22.8, +14.8 / +14.1. Ready-pose starts, where the hold converges to 6 mm, disagree as much or more.
+- **Isaac exit codes.** `scripts/isaac/run.sh` returned 0 for a run that crashed on a missing file. Queues and analyses therefore check that each trace exists instead of trusting exit codes.
+
+**34C interim conclusion.** The early arm and body response differs between the engines for identical commands and identical body, joint and actuator parameters. It is not removed by more solver iterations, link damping, MuJoCo iterations, self-collision or a settled start. Two concrete start-up effects exist (landing drop, thumb–hip contact in arm-down starts), but neither explains the outcome disagreement. Running now: a direct outcome test with settled starts in both engines (`output/vla/q34/c_settle_grasp.sh`, cyl 46×70 and 54×58, 3 + 3 runs, analysis `scripts/vla/q24/analyze_q34c.py`). Locating the remaining dynamics difference would need single-joint tests outside the task environment (fixed base, one joint stepped), proposed as 34D.
+
+**34C outcome test · settled start (finished 15:45).** `output/vla/q34/c_settle_grasp.sh 0`, traces `output/vla/q34/settle/`, [report](output/vla/q34/report_c/report.md) (`scripts/vla/q24/analyze_q34c.py`). v17b, seed-1 layouts, MuJoCo b5 + `--presettle 0.5` (3 runs) vs Isaac `--presettle 0.5 --start_arm_from_encoder` from the settled MuJoCo start file (3 runs), compared with the unsettled 34B pair (10 + 10). During MuJoCo's settle the object in layout 98 of cyl 46×70 was disturbed by 1.7 cm (kept in the analysis); none in cyl 54×58.
+
+| Object | Outcome | Rate MJ / IS, usual start | Rate MJ / IS, settled | Excess, usual | Excess, settled | Change |
+|---|---|---|---|---|---|---|
+| cyl 46×70 | topple | 57.6 / 62.4 | 59.6 / 69.3 | +23.8 | +16.8 | −7.0 [−15.2, +1.2] |
+| cyl 46×70 | kept | 19.9 / 31.2 | 14.6 / 28.1 | +10.3 | +11.3 | +1.0 [−3.9, +6.1] |
+| cyl 46×70 | stable | 21.2 / 26.1 | 17.7 / 26.8 | +9.7 | +12.8 | +3.1 [−2.2, +8.7] |
+| cyl 54×58 | topple | 24.7 / 36.6 | 30.5 / 38.8 | +27.6 | +24.9 | −2.7 [−11.5, +6.2] |
+| cyl 54×58 | kept | 52.2 / 60.3 | 42.7 / 64.1 | +20.2 | +27.4 | +7.3 [−0.9, +15.9] |
+| cyl 54×58 | stable | 53.6 / 53.4 | 47.4 / 53.9 | +22.9 | +23.8 | +0.9 [−7.2, +8.0] |
+
+A settled start does not reduce per-trial disagreement (all intervals include 0). It lowers MuJoCo's own kept and stable rates, so the aggregate gap grows. The landing transient is not the cause. Settle stays an opt-in diagnostic; the standard protocol is unchanged.
+
+##### Step 34E results · Do MuJoCo and Isaac agree on which change helps? (finished 16:32)
+
+120/120 traces (`output/vla/q34/e/`, queue `output/vla/q34/e_queue.sh`, four lanes 14:10–16:32), start files identical across all conditions (max difference 0.0), none missing. [Report](output/vla/q34/report_e/report.md), `scripts/vla/q24/analyze_q34e.py --boot 2000` (bootstrap seed 3402). Fresh layouts (seed 2), 128 per object, 3 runs per condition and engine. Effects = condition minus base, pp, pooled = equal-weight mean of 4 objects, 95% paired layout bootstrap.
+
+**Primary outcome, common stable finish.** Rates MuJoCo / Isaac, pooled: base 39.8 / 42.7, V19c 40.7 / 46.4, slow 41.9 / 50.3, grip ×0.7 35.2 / 35.9, grip ×1.3 36.5 / 48.2.
+
+| Change vs base | MuJoCo effect | Isaac effect | MuJoCo − Isaac | Registered rule |
+|---|---:|---:|---:|---|
+| V19c | +0.9 [−2.6, +4.6] | +3.7 [−0.8, +7.9] | −2.8 [−7.9, +2.5] | agree |
+| arm speed 0.5 | +2.1 [−1.6, +6.0] | +7.6 [+3.3, +11.5] | −5.5 [−10.5, −0.1] | **disagree** (same sign, size differs) |
+| grip rate ×0.7 | −4.6 [−8.1, −0.9] | −6.8 [−10.6, −3.3] | +2.3 [−2.5, +7.4] | agree (both harmful) |
+| grip rate ×1.3 | −3.3 [−6.3, −0.2] | +5.5 [+1.8, +9.1] | −8.7 [−13.5, −4.1] | **disagree, opposite signs** |
+
+Per object, disagreements: grip ×1.3 on cyl 46×70 (MuJoCo −6.8, Isaac +9.4, difference −16.1 [−24.2, −8.3]) and cyl 54×58 (−2.3 vs +8.3, −10.7 [−20.8, −1.3]); slow on cyl 46×70 (−3.9 vs +6.0, −9.9 [−19.8, −0.3]). The same pattern holds on native kept (grip ×1.3 pooled −5.1 vs +4.6, difference −9.7 [−14.4, −5.2]; slow −3.3 vs +2.3, −5.6 [−11.4, −0.1]) and on topple (grip ×1.3 +1.2 vs −8.2, difference +9.4 [+4.1, +15.4]; per object also slow on cyl 46×58 +5.2 vs −13.8 and grip ×0.7 on cyl 46×58 / 54×58 in opposite directions).
+
+**Selection regret (stable finish).** Pooled, both engines pick "slow": regret 0.0 [0.0, 8.7] (MuJoCo's pick judged in Isaac) and 0.0 [0.0, 6.4] (reverse). Per object: cyl 46×70 MuJoCo picks V19c while Isaac's best is grip ×1.3, regret in Isaac 6.0 [0.5, 13.8] and in MuJoCo 9.1 [0.8, 14.8]; cyl 54×58 1.6 / 7.6; box 0.0 / 2.3; cyl 46×58 both pick slow. On kept, pooled picks differ (MuJoCo V19c, Isaac grip ×1.3): regret 2.0 [0, 9.0] in Isaac, 6.0 [0, 9.2] in MuJoCo; cyl 46×70 7.3 [1.6, 15.1] and 9.4 [4.2, 16.1].
+
+**Fresh-layout replication of 34B (base, 3 runs).** Per-trial excess, stable finish: +8.7, +4.8, +19.1, +16.8 (cyl 46×70, 46×58, 54×58, box; all lower bounds > 0); topple +23.8, +16.8, +18.9, +18.9; kept +10.3, +4.9, +16.3, +21.6.
+
+**v15 default-path recheck after all Step 34 Isaac flags.** Last two queue jobs (run while 34E Isaac jobs shared the GPUs): seed 0 51/64, seed 1 54/64 = 105/128, below 109–110. Repeated at 16:40 on idle GPUs (`pp_q34v0/1`, `output/isaac/q34e2_repro_v15_s{0,1}.json`): 54 + 55 = **109/128**, falls 1 + 0, identical to the 34A, 31B.3 and original results. PASS; the 105 reflects Isaac run-to-run variation under load. `scripts/isaac/run_policy.py` can be committed.
+
+**Verdict against the registered rules.** The engines disagree on the effect of two of four changes on the task outcome: a faster grip closing (×1.3) is harmful in MuJoCo and helpful in Isaac (opposite signs, pooled and on two objects), and the benefit of a slower arm is about 3.6 times larger in Isaac. V19c and a slower grip closing get the same verdict in both. The pooled best choice is the same (slow arm) so pooled regret is 0 and the "practically misleading" rule (pooled regret ≥ 5 pp with lower bound > 0) is not met; per object, the tall narrow cylinder gives a 6–9 pp regret with lower bounds above 0 in both directions. The stop rule is not triggered (effects disagree). Per-trial disagreement replicates on fresh layouts. Caveats: one policy family (v17b and its fine-tune V19c), five options, four objects, one layout seed, 3 runs per cell; MuJoCo with the 34B matched flags; several comparisons (no correction for multiplicity, the grip ×1.3 pooled result is the clearest at about 3.7 standard errors).
+
+<a id="step34"></a>
+
+#### Step 34A/B · Do MuJoCo-only evaluation differences explain the engine disagreement? · Dec 19, 2026
+
+**Why.** The [Step 33 review](#step33-review) and the reviewer's follow-up found three MuJoCo-only differences in the Step 33 evaluation: the training finger offset (±0.05 rad per joint per episode, identical across repeats of a layout because the seed is fixed), the emulated balance feedback on the legs (random ankle/hip gains and 0–5 step delay), and the 5 cm cube inertia on every object. Isaac has none of these. Question: how much of the cross-engine disagreement do they cause? Frozen v17b 5400 only, no training, simulator state only for offline labels. The user approved using both GPUs (Dec 19).
+
+**34A · v15 default-path check (PASS).** `scripts/isaac/run_policy.py` with all opt-in options off (`output/vla/q34/repro_v15.sh`): seed 0 52/64, seed 1 57/64, **109/128**, identical to the 31B.3 check (109) and the original reproduction (110). Results `output/isaac/q34_repro_v15_g{0,1}.json`. The shared Isaac script can be committed.
+
+**Code (opt-in, default path unchanged).** `scripts/vla/q24/mj_grasp_q31b.py`: `--no_finger_offset`, `--plain_hold` (balance gains and delay set to 0; the RNG draws stay, so layouts are identical), `--obj_inertia` (solid inertia of the actual object, same 0.101 kg mass, written in place to the shared `body_inertia` row, read back from Warp), `--foff_seed` (finger offsets from an own generator, new per repeat), and diagnostics `--hold` (arm command = start encoders, hand open, as Isaac `--hold`) and `--seconds`. Checks: default run = Step 33 (start files identical, thumb offset median 0.0256 / max 0.050 rad as the reviewer measured, kept 26 within the 17–33 range of 9 earlier repeats); all 6 new start files identical to 31B.2; foff offsets uncorrelated across runs (r = 0.007). Backup of the previous script on denver `/tmp/mj_grasp_q31b.py.pre34`.
+
+**34B · Result: removing the three differences does not reduce the disagreement.** 10 same-start runs per group, 128 layouts (`output/vla/q34/b`, 60 runs; [report](output/vla/q34/report/report.md), `scripts/vla/q24/analyze_q34.py`). The b0 numbers reproduce the reviewer's Step 33 excess exactly. Excess = cross-engine run-pair disagreement minus mean within-engine disagreement, pp, 95% layout bootstrap.
+
+| Outcome | Object | Excess vs Isaac, Step 33 MuJoCo (b0) | Excess, all three fixed (b5) | Change b5 − b0 |
+|---|---|---:|---:|---:|
+| topple | cyl 46×70 | +21.5 [16.2, 27.1] | +23.8 [18.1, 29.9] | +2.3 [−3.5, +8.3] |
+| topple | cyl 46×58 | +12.3 [8.4, 16.2] | +17.3 [12.4, 22.5] | +5.0 [+0.1, +10.1] |
+| topple | cyl 54×58 | +28.3 [21.8, 34.6] | +27.6 [21.8, 33.7] | −0.7 [−6.1, +4.3] |
+| topple | box 46×46×70 | +29.7 [22.6, 36.7] | +23.7 [17.7, 30.4] | −5.9 [−13.4, +1.5] |
+| stable finish | cyl 46×70 / 46×58 / 54×58 / box | +9.7 / +8.7 / +19.2 / +12.4 | +9.7 / +9.9 / +22.9 / +14.4 | 0.0 / +1.1 / +3.7 / +2.0 (all CIs include 0) |
+
+- The fixes do change MuJoCo's own per-layout outcomes (b5 vs b0 excess +10 to +14 pp on topple, +2.5 to +10 on stable finish), but not towards Isaac. Aggregate rates move by a few points only.
+- **Calibration sensitivity (reviewer's coupling concern, confirmed).** Redrawing the ±0.05 rad finger offsets per run raises within-MuJoCo topple disagreement from 20–21% to 32–34% and lowers the repeat AUC from 0.92 to 0.78 (46×70) and 0.87 to 0.71 (46×58); stable finish 0.83 → 0.65 and 0.65 → 0.57. A fixed per-layout calibration draw inflated the Step 33 repeat AUCs. Sub-degree finger calibration alone changes many individual outcomes. Cross-engine disagreement in % is unchanged (39.8 vs 41.5); the lower excess with foff only reflects the larger within-MuJoCo spread.
+- **Before contact, without any policy.** The early wrist gap to Isaac is about 30 mm at tick 10 for b0, b5 and foff alike. Holding the start pose for 1 s with no policy (`output/vla/q34/hold.sh`; Isaac `--hold`, MuJoCo `--hold`, same starts) gives a wrist gap of 20–27 mm between 0.02 and 0.2 s, falling to about 8 mm at 1 s. Arm joints differ by up to 0.04 rad at 0.1 s; Isaac's shoulder roll overshoots within 0.1 s while MuJoCo's arm sags slowly; root height differs by 2–5 mm. Isaac `--start_arm_from_encoder` changes this by only about 2 mm (the start interpolation from the default pose makes the elbow dip about 0.045 rad in the first 20 ms, a small part). The compiled MuJoCo model and Isaac's props agree on all checked parameters (kp, kd, armature, joint damping and friction 0, effort limits, total mass 34.394 kg; integrator implicitfast, 2 ms). Candidates not yet checked: link inertia tensors after USD conversion, PhysX body damping defaults and solver iterations (8/4), solver and integrator differences.
+
+**Interpretation.** The engine disagreement on individual grasps is robust to the three known evaluation differences. Its earliest visible source is a different arm and body response to identical commands with identical nominal parameters, present before contact and without a policy. Separately, individual outcomes are sensitive to calibration at the 0.05 rad level, which limits per-trial agreement between any two slightly different models. This shifts weight to the intervention level (do the engines agree on which change helps?) as the meaningful question, while per-trial disagreement remains a measured property.
+
+**Next (proposed).** 34C: controlled no-contact response tests (hold and slow arm moves from identical starts, 500 Hz targets) with opt-in PhysX settings (solver iterations, body damping) and an inertia-tensor comparison, to locate the dynamics difference. 34E: intervention comparison on fresh layouts in both engines with existing options (v17b vs V19c, arm speed, grip closing rate), reporting effect agreement and selection regret. No PPO or GR00T training.
+
+##### Step 34A/B · Full details (what was run, in order, and every check)
+
+**Timeline (Dec 19, Berlin).** 13:15 v15 check started on both GPUs (`pp_q34r0`, `pp_q34r1`), finished 13:19 / 13:20. 13:16–13:24 MuJoCo flags added and tested. 13:24 34B queue started, four lanes (`pp_q34b_00/01/10/11`, two per GPU), 60 jobs, finished 13:40. 13:26 hold diagnostics (`pp_q34h_mj`, `pp_q34h_is`). All sessions closed; GPUs idle afterwards.
+
+**Commands.**
+- v15 check: `bash output/vla/q34/repro_v15.sh <gpu>` runs `scripts/isaac/run.sh scripts/isaac/run_policy.py --export logs/rsl_rl/g1_pick_place/2026-12-11_14-03-05_v15_bodysafe/export --num_envs 64 --push_level 4 --self_collision --seed <gpu> --appearance_from logs/rsl_rl/g1_pick_place/2026-12-05_08-58-09_v11b/export/deploy_spec.json --name q34_repro_v15_g<gpu>`. It refuses to overwrite an existing result.
+- 34B: `bash output/vla/q34/b_queue.sh make`, then `bash output/vla/q34/b_queue.sh <gpu> <lane>`. Each job: `uv run python scripts/vla/q24/mj_grasp_q31b.py --run logs/rsl_rl/g1_pick_place/2026-12-11_21-42-35_v17b_real --checkpoint model_5400.pt --object <obj> --num_envs 128 --seed 1 <flags> --out output/vla/q34/b/mj_<cond>_v17b_<obj>_s1_r<r>`, with b5 = `--no_finger_offset --plain_hold --obj_inertia` and foff = `--plain_hold --obj_inertia --foff_seed <r>`. Run 1 keeps its start file for the layout check; later start files are deleted.
+- Hold: `bash output/vla/q34/hold.sh mj` (MuJoCo `--hold --seconds 1`, default and b5) and `bash output/vla/q34/hold.sh is` (Isaac `--hold --seconds 1 --init_from output/vla/q31b2/runs/mj_v17b_cyl46x70_s1_init.npz --object cyl:0.046x0.070 --no_delay --latency 2 --frame_period 2 --nominal_colors`, with and without `--start_arm_from_encoder`). Traces in `output/vla/q34/hold/`, Isaac JSONs `output/isaac/q34_hold_{def,enc}.json`.
+- Analysis: `.venv/bin/python -B scripts/vla/q24/analyze_q34.py --boot 2000` writes `output/vla/q34/report/{report.md,summary.json}`. It uses `analyze_q31b2.load` (drops the MuJoCo terminal sample), the Step 33 topple label (tilt > 45° before the first 3 cm rise, live horizon), native kept, and `analyze_q31b3.score` stable finish at 4 cm with the initial plate centre. Groups: mj_b0 = 31B.2 main + rep + 32A r1–8; is = 31B.2 main + rep + Step 33 r1–8; mj_b5 / mj_foff = r1–10. Bootstrap seed 3401, layouts resampled with all runs kept together.
+
+**v15 check, all runs on file (success of 64, falls).**
+
+| Run | seed 0 | seed 1 | Pooled |
+|---|---:|---:|---:|
+| Original (Dec 11) | 57, 1 | 52, 2 | 109 |
+| Reproduction (Dec 11) | 53, 2 | 57, 0 | 110 |
+| 31B.2 check | 54, 0 | 55, 2 | 109 |
+| 31B.3 check | 54, 1 | 55, 0 | 109 |
+| **Step 34A** | **52, 2** | **57, 2** | **109** |
+
+**How the flags work (all opt-in; the default path is unchanged).**
+- `--no_finger_offset` sets `finger_offset = 0` in the grasp action. `torch.rand` is still drawn and multiplied by 0, so the RNG stream and the layouts stay the same.
+- `--plain_hold` sets the five balance-gain ranges and `delay_steps` to (0, 0). The draws still happen; the feedback term is exactly 0, so leg targets = default − encoder bias (bias 0 here). This is the Isaac behaviour (held joints at default targets). Setting `balance=False` instead would skip the RNG draws and change the layouts, so it was not used.
+- `--obj_inertia`: the object body (id 47, mass 0.101 kg in MuJoCo; Isaac uses the spec mass 0.1 kg) gets the solid inertia of its shape. Cylinder 46×70: old (cube) [4.17, 4.17, 4.17]e−5, new [5.46, 5.46, 2.67]e−5 kg m². The field `body_inertia` is not expanded per env: it is one row broadcast with stride 0. The first attempt (`bi[..., b, :] = ...`) failed with "more than one element of the written-to tensor refers to a single memory location". The fix writes row 0 (`bi[0, b] = ...`), synchronises, calls `recompute_constants(set_const_0)` and reads the value back from both the bridge and `wp_model.body_inertia` (identical). The body COM offset is asserted to be 0.
+- `--foff_seed r` wraps `GraspSynergyAction.reset`: the original reset runs (its RNG draws are kept), then the offsets are replaced from an own CUDA generator seeded 200003 + r, uniform ±0.05 rad, and saved in the trace (`foff`). Check: thumb_0 target at step 1 equals the stored offset (difference 0); runs 1 and 2 correlation 0.007, mean |difference| 0.033 rad.
+- `--hold` replaces the action by `(q_arm_start − default) / scale` for the 9 arm joints and −1 for the grip, as Isaac `--hold`. `--seconds` shortens the episode.
+
+**Verification of the MuJoCo changes.** The default run (cyl 46×70, seed 1) had start files identical to 31B.2 (max difference 0.0), observations equal to the 32A repeat 1 at the first sample (3e−5), thumb_0 offset median 0.0256 and max 0.0500 rad (same as repeat 1 and as the reviewer measured), and kept 26 vs 17–33 in 9 earlier repeats. The all-fixes run had identical start files and thumb_0 target 0 everywhere. All six run-1 start files of the queue (b5 four objects, foff two) are identical to 31B.2.
+
+**34B, all numbers (v17b, 128 layouts, 10 runs per group; rate %, within-group run-pair disagreement %, repeat leave-one-run-out AUC, excess vs Isaac in pp).**
+
+| Outcome | Object | mj_b0 rate / within / AUC | mj_b5 | mj_foff | Isaac | Excess b0 → b5 → foff |
+|---|---|---|---|---|---|---|
+| topple | cyl 46×70 | 64.2 / 21.2 / 0.897 | 57.6 / 20.3 / 0.919 | 59.2 / 34.0 / 0.782 | 62.4 / 14.9 / 0.949 | +21.5 → +23.8 → +15.4 |
+| topple | cyl 46×58 | 72.4 / 20.5 / 0.880 | 73.8 / 21.5 / 0.865 | 73.7 / 32.1 / 0.705 | 72.0 / 19.7 / 0.905 | +12.3 → +17.3 → +8.9 |
+| topple | cyl 54×58 | 25.5 / 15.0 / 0.925 | 24.7 / 14.1 / 0.942 | – | 36.6 / 15.7 / 0.940 | +28.3 → +27.6 |
+| topple | box 46×46×70 | 34.8 / 8.1 / 0.978 | 30.3 / 8.7 / 0.969 | – | 24.8 / 7.8 / 0.962 | +29.7 → +23.7 |
+| kept | cyl 46×70 | 18.0 / 21.0 / 0.764 | 19.9 / 24.8 / 0.749 | 21.0 / 29.9 / 0.657 | 31.2 / 27.0 / 0.812 | +11.3 → +10.3 → +8.3 |
+| kept | cyl 46×58 | 11.7 / 18.2 / 0.659 | 11.6 / 19.2 / 0.626 | 11.3 / 20.0 / 0.515 | 31.6 / 33.5 / 0.713 | +9.6 → +8.9 → +8.6 |
+| kept | cyl 54×58 | 56.8 / 27.3 / 0.855 | 52.2 / 25.6 / 0.871 | – | 60.3 / 28.9 / 0.839 | +18.6 → +20.2 |
+| kept | box | 78.5 / 21.4 / 0.831 | 75.3 / 22.3 / 0.829 | – | 69.2 / 26.6 / 0.823 | +11.1 → +16.1 |
+| stable | cyl 46×70 | 20.1 / 22.3 / 0.792 | 21.3 / 22.4 / 0.825 | 22.6 / 31.4 / 0.645 | 26.1 / 22.7 / 0.853 | +9.7 → +9.7 → +6.7 |
+| stable | cyl 46×58 | 10.7 / 15.8 / 0.707 | 9.4 / 15.1 / 0.649 | 9.5 / 16.6 / 0.568 | 25.5 / 26.0 / 0.786 | +8.7 → +9.9 → +8.1 |
+| stable | cyl 54×58 | 56.3 / 26.0 / 0.869 | 53.6 / 23.2 / 0.895 | – | 53.4 / 27.5 / 0.858 | +19.2 → +22.9 |
+| stable | box | 75.2 / 22.7 / 0.840 | 72.7 / 23.9 / 0.823 | – | 77.8 / 19.7 / 0.852 | +12.4 → +14.4 |
+
+Paired change in excess, b5 − b0 [95%]. Topple: +2.3 [−3.5, 8.3], +5.0 [0.1, 10.1], −0.7 [−6.1, 4.3], −5.9 [−13.4, 1.5]. Kept: −1.1 [−4.2, 2.2], −0.8 [−3.1, 1.9], +1.6 [−3.3, 6.4], +5.0 [1.0, 9.1]. Stable: 0.0 [−3.5, 3.5], +1.1 [−1.2, 4.0], +3.7 [−1.5, 8.5], +2.0 [−1.8, 6.0] (order cyl 46×70, 46×58, 54×58, box). Within MuJoCo, b5 vs b0 excess is +13.6, +10.9, +9.6, +17.7 pp on topple. The fixes change many individual MuJoCo outcomes without moving them towards Isaac.
+
+**Investigation of the pre-contact gap (in the order done).**
+1. Early wrist distance to Isaac (median mm at ticks 1 / 5 / 10 / 25) is about 10.7 / 28.5 / 30–32 / 26–29 for b0, b5 and foff on all objects. The fixes do not touch it.
+2. At the first sample (tick 0) MuJoCo and Isaac observations are identical (median difference 0) and the first actions are identical (last-action at tick 1 equal). After one 20 ms control period the joints differ already (median max 0.028 rad; env 0 elbow 1.211 vs 1.088 rad, joint velocities up to 4 rad/s apart).
+3. Per arm joint, the movement in that first period vs the commanded change: MuJoCo moves 5–10% of the command (PD lag, as expected); Isaac moves 2–4 times more and in directions unrelated to the command (elbow mean −0.040 rad).
+4. Isaac's first observation already has joint velocities (90th percentile up to 0.5 rad/s, max 2.0) after the single 2 ms settle step that `run_policy.py` runs before the loop; MuJoCo starts at exactly 0. Root height: Isaac −5.3 mm at tick 0, MuJoCo −2.2 mm (both about −5.4 mm from tick 5 on).
+5. Isaac's arm interpolation in the first control period starts from the default pose (elbow 0) unless `--start_arm_from_encoder`. The 31B.3 traces (`output/vla/q31b3/start/q31b3_{default,encoder}_g{0,1}.npz`, reused without new runs) give a first-period joint gap of 0.028 vs 0.026 rad: a small part.
+6. Hold test without a policy, MuJoCo b5 vs Isaac (median mm): wrist 11.0 / 19.7 / 26.8 / 25.0 / 25.0 / 13.0 / 8.3 at ticks 0 / 1 / 2 / 5 / 10 / 25 / 49; wrist relative to the root similar (9.0 → 28.1 → 7.8); root 1.3–5.1. Isaac encoder start vs Isaac default: 2.1 / 2.0 / 2.2 / 1.7 / 1.4 / 1.4 / 0.5 mm. MuJoCo default vs b5: 0.0 → 4.3 mm. Mean joint angles relative to default: Isaac elbow dips 0.540 → 0.496 → 0.546 in the first two ticks; Isaac shoulder roll 0.111 → 0.165 at tick 5 → 0.150, MuJoCo 0.112 → 0.123 → 0.128. Arm drift from start after 1 s is similar in both (e.g. shoulder roll 0.045 vs 0.042, wrist pitch 0.041 vs 0.024 rad).
+7. Compiled MuJoCo model (mjlab env, startup DR removed) vs `output/isaac/props_isaac.json`. Waist, right arm, thumb, knee and ankle joints: kp, kd, armature and effort limit identical; MuJoCo joint damping and frictionloss 0, Isaac joint friction 0; Warp copies equal to the C model; total mass 34.394 kg in both, no body mass mismatch. MuJoCo `implicitfast`, 2 ms, 10 iterations, pyramidal cone. Isaac: PhysX, solver position/velocity iterations 8/4, `max_depenetration_velocity` 1.0, other rigid body properties from the USD.
+
+**Mistakes and fixes during the work.** (a) Shared `body_inertia` write error, fixed as above. (b) My first check looked for the MuJoCo v17b repeats in `output/vla/q33/reps`; they are in `output/vla/q32a/reps` (q33 holds Isaac v17b and both V19c). (c) A `tail -2` over several files failed; harmless. No data were lost or overwritten; the earlier Isaac JSONs and 31B.3 traces were only read.
+
+**Files.** New: `scripts/vla/q24/analyze_q34.py`, `output/vla/q34/{repro_v15.sh,b_queue.sh,hold.sh}`, logs `output/vla/q34/{b_lane*.log,hold_*.out,repro_*.out,q34_repro_v15_g*.log}`, report `output/vla/q34/report/`, traces `output/vla/q34/b/` (60 × 25 MB, 1.5 GB) and `output/vla/q34/hold/`. Changed: `scripts/vla/q24/mj_grasp_q31b.py` (flags above). `scripts/isaac/run_policy.py` unchanged in 34A/B.
+
+<a id="step33"></a>
+
+#### Step 33 · How predictable is a grasp outcome, and do the two engines agree on which grasps fail? (Claude, Dec 19 ~05:40)
+
+**Read the [independent review](#step33-review) before using the claims below.** The original report is preserved for traceability. The review supersedes the interpretation of a ceiling, the four-object probe description and the claim that transfer calibration is solved.
+
+Follows from [Step 32A](#step32a), at the user's request (Dec 18, evening): test the two candidate ideas overnight,
+(A) a predictability ceiling and (B) monitor transfer across engines. Offline only: frozen v17b 5400 and V19c 6199, no
+training. Simulator state is used only for labels, the ceiling and an offline reference predictor. Robot-side
+predictors use only the Step 32A robot features (own camera mask and depth shape features, encoders, own commands,
+estimate). All results are exploratory (not registered).
+
+**Runs (226 + 32, all finished, none failed)**
+- Isaac same-start replicates: 8 more per object for v17b on 4 objects, and 9 for V19c on 2 narrow cylinders. They use
+  the 31B.2 MuJoCo init files, giving 10 runs per layout × 128 layouts in each engine.
+- MuJoCo V19c replicates: r1–8.
+- Start-shift sweep (MuJoCo, v17b): object start moved by δ = 1, 2, 5, 10, 20, 40 mm in a random direction, 8 shifts
+  per δ, 4 objects. This uses the new opt-in flag `mj_grasp_q31b.py --obj_jitter_mm --jitter_seed`. It intercepts the
+  pose written by `reset_layout`, so the rest of the layout is identical. Checked: a 10 mm shift gave exactly 10 mm,
+  with robot, table and joints unchanged.
+- A first version of the sweep had a shell-quoting bug: the three cylinders shared file names. It was deleted and fully
+  rerun.
+
+**1. The replicate ceiling holds in both engines and for both policies.** Leave-one-run-out AUC, 95% CI over layouts.
+
+| | topple | lifted | kept |
+|---|---|---|---|
+| MuJoCo v17b | 0.88–0.98 | 0.69–0.92 | 0.66–0.85 |
+| Isaac v17b | 0.90–0.96 | 0.71–0.93 | 0.71–0.84 |
+| V19c (both engines, narrow cylinders) | 0.89–0.94 | 0.72–0.82 | 0.69–0.80 |
+
+- CIs are about ±0.02–0.06. With 5 runs instead of 10 the estimates are 0.02–0.07 lower, so R = 10 is close to
+  converged.
+- **Correction to 31B.2.** Replicates are not identical until contact. Float-level differences (10⁻⁵ in the
+  observation at 0.1 s) grow through the closed loop and reach 1 mm of wrist difference a median of 0.04–0.10 s before
+  the first contact. In 34–50% of layouts this happens more than 0.1 s before contact, but at sub-mm level.
+
+**2. How the ceiling drops when the start is known less precisely (MuJoCo, v17b).**
+- Setup: each shifted run is scored by the outcome rate of the unshifted replicates of its layout. This is an ideal
+  predictor that knows the nominal start but not the shift. The policy re-aims, so the pinch point relative to the
+  object moves by only 5 / 11–12 / 18–19 mm for δ = 5 / 20 / 40 mm.
+
+| object | topple δ = 0 / 5 / 20 / 40 mm | kept δ = 0 / 5 / 20 / 40 mm |
+|---|---|---|
+| cyl46x70 | 0.90 / 0.82 / 0.77 / 0.71 | 0.76 / 0.72 / 0.67 / 0.63 |
+| cyl46x58 | 0.88 / 0.80 / 0.76 / 0.74 | 0.66 / 0.61 / 0.62 / 0.62 |
+| cyl54x58 | 0.93 / 0.80 / 0.74 / 0.64 | 0.85 / 0.75 / 0.72 / 0.66 |
+| box46x46x70 | 0.98 / 0.90 / 0.81 / 0.71 | 0.83 / 0.75 / 0.69 / 0.61 |
+
+- The decline is gradual, not a cliff.
+- The robot's camera error before contact is about 1–2 cm (Step 32A). At that precision the attainable topple AUC
+  before contact is about 0.74–0.81.
+- The robot-side probe at `t_close` reaches 0.63 (MuJoCo) / 0.74 (Isaac). So it is within about 0.0–0.15 of the bound
+  set by its own perception precision.
+
+**3. Where the information appears (fresh layouts; train on seed 1, test on seed 2).**
+
+| decision time | robot topple AUC (mj / is) | full sim state, offline (mj / is) | pooled replicate ceiling (mj / is) |
+|---|---|---|---|
+| t_close | 0.63 / 0.74 | 0.63–0.69 / 0.69–0.71 | 0.94 / 0.95 |
+| t_close + 0.2 s | 0.63 / 0.74 | 0.83 / 0.88 | |
+| t_close + 0.4 s | 0.83 / 0.89 | 0.94 / 0.96 | |
+
+- "Full sim state" is a logistic or small MLP model on simulator state; it is an offline reference only.
+- Even full-state simple models do not reach the pre-contact ceiling: the deciding detail is finer than hand–object
+  pose features.
+- After contact, the full state reaches the ceiling by +0.4 s. The robot is then 0.07–0.11 below it.
+- For "not kept" all predictors stay at 0.55–0.80.
+
+**4. MuJoCo vs Isaac on matched starts: same rates, different grasps fail.**
+- Aggregate rates agree. The global shift explains at most 0.04 of the squared difference, except kept on narrow
+  cylinders: 0.12 vs 0.32 (46×58) and 0.18 vs 0.31 (46×70).
+- Per layout they barely agree:
+  - noise-corrected correlation of the per-layout rates: −0.07 to 0.52 (topple −0.01 to 0.39);
+  - predicting Isaac outcomes from the MuJoCo rate of the same layout: AUC 0.47–0.67, against an Isaac ceiling of
+    0.71–0.96;
+  - run-pair disagreement for topple: MuJoCo–Isaac 0.32–0.44 vs within-engine 0.08–0.21.
+- The hand arrives 17–24 mm differently between engines (pinch point relative to the object at contact), against
+  0.2–0.8 mm between replicates.
+- A comparable arrival shift inside MuJoCo (δ = 40 mm, 18–19 mm) still allows topple AUC 0.64–0.74 from the exact
+  start, against cross-engine 0.47–0.65. So the engine gap is at least as large as a 2 cm arrival change, probably
+  larger.
+- Caveat: the engine offset is systematic (mean about −8, −5, −3 mm), while the sweep shift is random in direction.
+
+**5. Robot-side monitor transfer between engines, with label-free re-standardisation.**
+- Method: re-standardise each feature with the mean and std of unlabeled target-engine robot data. No target outcome
+  is used.
+- Topple at +0.4 s, false alarms on kept grasps (target 10%), across four engine/seed splits:
+  - plain transfer: 30% / 32% / 24% / 9%;
+  - with re-standardisation: 10% / 10% / 8% / 10%.
+- AUC rises 0.74 → 0.79 and 0.60 → 0.75 on the s1 → s2 split, but is flat on s2 → s1 (0.82 → 0.83, 0.73 → 0.74).
+  Within-engine AUC: 0.78–0.89.
+- For "not kept", false alarms go from 25–35% to 18–24% with no AUC gain.
+- So it reliably fixes calibration, not ranking.
+
+**Verdict.** Both ideas are feasible, and the literature checks (Dec 18 and 19) found no paper that measures them:
+- (A) a per-start predictability ceiling for contact-rich grasping with a learned policy, and how it falls with
+  start-state uncertainty;
+- (B) per-instance disagreement between physics engines on matched starts despite equal aggregate rates, and its
+  effect on failure-monitor transfer.
+
+Closest works:
+- chaos in RL returns (arXiv 2605.30160) and divergence of RL control in NeurIPS 2024 robustness work;
+- grasp success under pose perturbation for analytic or open-loop grasps (IPC-GraspSim 2111.01391, 2403.10874);
+- conformal and label-free monitors (FIPER 2510.09459, FAIL-Detect 2503.08558, Sentinel CoRL 2024);
+- detector transfer across simulators for sim-to-real adaptation triggers (Neural Fidelity Calibration 2504.08604);
+- PAC-Bayes bounds on predictor error (RSS 2022, 2202.05894).
+
+These are new analyses, not a new controller. Reference unchanged: v17b 5400 + `look_raise_abs` + `--done_hold`.
+
+**Files**
+- `scripts/vla/q24/predictability_q33.py` (all parts).
+- `mj_grasp_q31b.py` (opt-in `--obj_jitter_mm --jitter_seed`; default path unchanged).
+- `output/vla/q33/{queue.sh,jit_queue.sh}`, report `output/vla/q33/report/{report.md,summary.json}`.
+- Traces: `output/vla/q33/reps` (1.6 GB) and `output/vla/q33/jit` (4.5 GB; only labels and arrival are used, so it can
+  be slimmed). Isaac JSONs: `output/isaac/q33_*`.
+
+<a id="step33-review"></a>
+
+#### Dec 19 · Independent Step 33 review · Which failures transfer, and is the warning early enough?
+
+**Decision.** I would pursue the matched-start simulator comparison (idea B), using repeated starts (idea A) to measure the variation we must account for. Keep v17b 5400 + `look_raise_abs` + `--done_hold` unchanged. The overnight work advances the evaluation. It has not improved task completion or established an upper bound on what a robot can predict. No new simulation, policy optimization, export, deletion, commit or push in this review. The previous default-path v15 check predates the new Isaac changes. Re-run it before committing those changes, keep the old results and write the new check to a separate destination.
+
+**Proposed question.** When two simulators agree on average, can we trust them to identify the same risky grasps and to choose the same intervention? Can signals available on the robot tell us *before* failure when a warning will transfer? This connects the research problem directly to the reason V19c looked promising in MuJoCo but failed its Isaac promotion test. A tightly controlled answer to the first question would be useful even if no intervention works.
+
+##### 1. What I verified against the files
+
+I used CPU-only checks on Denver. I independently decoded the 120 same-start traces (12 engine × checkpoint × geometry groups of 10 runs, counting each combination once) and 192 shifted traces (4 geometries × 6 distances × 8 runs). This includes earlier [31B.2](#step31b2-addendum) and [32A](#step32a) recordings. The overnight 258 new jobs comprise 66 repeat files plus 192 shifts. The repeated starts reuse **128 nominal layouts**. They are not 1,280 independent layouts per group. I reproduced the three outcome base rates and leave-one-run-out AUCs, cross-engine disagreement, excess disagreement and transfer AUCs, and all 72 unshifted-to-shifted AUCs in the [summary](output/vla/q33/report/summary.json). The monitor checks below use the 24 upright v17b Step 32A traces, including six geometries per engine and seed. All findings here are retrospective. I did not validate every logged physical quantity or retrain the MLPs.
+
+**Most convincing evidence.** The event is tilt above 45° at any time before the first 3 cm rise, through the live horizon for no-rise cases. Step 31B.2 also used a 30° definition elsewhere. Never combine those rates. Within-engine disagreement compares two distinct runs on the same nominal layout. Cross-engine disagreement averages all MuJoCo–Isaac pairings of repeats for that layout. The excess subtracts the mean of the two within-engine disagreement rates. Brackets below are my descriptive paired 95% layout bootstrap intervals, 10,000 resamples, RNG seed 3319, keeping all 10 repeats together.
+
+| Checkpoint and object in mm | Topple rate MJ / Isaac | Disagree within MJ / Isaac | Disagree across | Excess in pp [95%] |
+|---|---:|---:|---:|---:|
+| v17b cylinder 46 × 58 | 72.4 / 72.0% | 20.5 / 19.7% | 32.4% | **+12.3 [8.5, 16.6]** |
+| v17b cylinder 46 × 70 | 64.2 / 62.4% | 21.2 / 14.9% | 39.6% | **+21.5 [16.1, 27.2]** |
+| v17b cylinder 54 × 58 | 25.5 / 36.6% | 15.0 / 15.7% | 43.7% | +28.3 [22.3, 34.9] |
+| v17b block 46 × 46 × 70 | 34.8 / 24.8% | 8.1 / 7.8% | 37.6% | +29.7 [22.9, 36.6] |
+| V19c cylinder 46 × 58 | 66.9 / 74.3% | 21.1 / 17.7% | 35.6% | +16.2 [11.4, 21.3] |
+| V19c cylinder 46 × 70 | 53.8 / 63.8% | 21.0 / 15.6% | 40.3% | +21.9 [16.0, 28.1] |
+
+The first two rows are strong examples of close totals. The other rows show that **average rates can also differ**, particularly native kept on narrow cylinders. Avoid claiming general equivalence of the engines. For the 46 × 58 v17b cylinder, 71/128 MuJoCo layouts and 63/128 Isaac layouts have both toppling and non-toppling repeats. High repeat-based AUC and mixed outcomes are perfectly compatible.
+
+**A check beyond tipping.** I applied the common [31B.3 stable finish](#step31b3-results) proxy across *all ten repeats* using the original plate centre, 4 cm radius, alive masks, a rise >3 cm with grasp distance <6 cm, withdrawal, low height, and 200 ms settling. The original plate centre is a limitation if the plate moves. For v17b on the 54 × 58 cylinder, stable finish was 56.3% vs 53.4%, yet cross-engine disagreement was 45.9%, with **+19.2 pp [14.4, 24.3]** excess. For the block it was 75.2% vs 77.8%, with **+12.4 [8.7, 16.5]** excess. The effect survives a common task criterion, reducing the concern that different native success functions alone explain it.
+
+**More important for choosing a controller.** On the same nominal layouts I subtracted v17b's rate from V19c's for each engine, then compared those changes across engines. Negative is desirable for toppling. This holds the geometry fixed. The two checkpoints differ in training, so this is not a causal estimate of the reward term.
+
+| Cylinder | Change in topple MJ | Change in topple Isaac | Difference between changes, MJ minus Isaac | Corresponding difference for stable finish |
+|---|---:|---:|---:|---:|
+| 46 × 58 | −5.5 pp | +2.3 pp | **−7.9 [−14.8, −0.8]** | +4.6 [−0.9, +10.2] |
+| 46 × 70 | −10.5 pp | +1.4 pp | **−11.9 [−19.7, −4.2]** | +2.9 [−3.5, +9.5] |
+
+The apparent anti-toppling benefit changed substantially with simulator. Neither stable-finish contrast establishes a change in the winner. Both are related checkpoints, with one layout seed and several exploratory comparisons. This is a reason for prospective replication. It does not show that Isaac is closer to hardware or that simulator choice alone caused the difference. Contact sensing definitions, initial dynamics, camera pipeline and actuation all need controls. The reported “arrival” uses the first of thumb, fingers **or palm**, and link origins. It is not a measurement of opposing fingertip pads. Similar median offsets under different perturbations do not isolate a cause.
+
+##### 2. What the repeat and shift studies can establish
+
+- The [Step 33 analysis](scripts/vla/q24/predictability_q33.py) ranks each trial by how often the other nine trials **on the same known layout** produced the event. This is useful repeatability evidence. AUC is ranking performance, not the percentage of outcomes predetermined. The score uses finite repeated outcomes unavailable on a new start. Ten observed identical outcomes do not prove determinism. A different predictor could use additional observations or generalize across similar layouts. I would retire “deterministic”, “ceiling” and “a better model cannot help” as scientific conclusions.
+- Physically translating the object at a fixed radius with random direction changes the task, observed pixels, actions and contact trajectory. The controller can see and react to the displacement. Corrupting the camera estimate while leaving the physical object fixed is a different experiment. The shift sweep measures how a score learned at a nominal layout survives physical displacement. A 20 mm physical shift is not equivalent to a camera with about 1–2 cm estimation error. There is no demonstrated sensor bound of 0.75–0.80.
+- The [report](output/vla/q33/report/report.md) describes four upright geometries for the time probes. The probe loader actually includes **six**, adding the 54 × 70 cylinder and 54 × 54 × 58 block. Only four enter the pooled repeat score. Also the repeat estimate uses seed 1 while the probe test uses seed 2 and a changing pre-rise subset. On the four shared geometries alone I refitted the same logistic probe on seed 1 and evaluated seed 2. At closure the AUCs change from 0.627/0.739 to **0.586/0.673** (MJ/Isaac), and at +0.4 s from 0.834/0.886 to **0.812/0.863**. Even this does not equalize the repeated and test populations.
+- The offline simulator feature vector is a selected reference, not full physical state. It even includes the maximum tilt through the decision index. Once a topple has occurred this directly describes part of the outcome. It cannot establish an early-warning limit. No simulator-only input was found in the deployed actor in this review. The conditioning of the offline monitor comparison requires a separate correction below.
+
+##### 3. Warning, detection and deployment
+
+I reproduced the logistic monitor results using [the Step 32A features](scripts/vla/q24/feas_q32a_shape.py), split 1 → 2. The historical label asks whether a topple occurred at **any** time before rise, including before the decision. For each trace I located the first >45° crossing strictly before the first >3 cm rise, stopping at the last live sample. For an alarm at index k, a crossing at an index < k is already past. The conservative lead screen below requires first crossing at index ≥ k + 5 (five logged intervals at 50 Hz). This is an offline timing convention, not a measured robot reaction time. The actor observation and post-step simulator pose at one index have different timestamps. The threshold is deliberately illustrative.
+
+| At closure + 0.4 s, seed 2, original pre-rise subset | MuJoCo | Isaac |
+|---|---:|---:|
+| Eligible decisions | 579 | 525 |
+| Positive topples | 280 | 293 |
+| First crossing already before decision | 159 (56.8%) | 170 (58.0%) |
+| First crossing ≥5 ticks later | 66 | 87 |
+| Reported logistic AUC | 0.834 | 0.886 |
+| Same scores on future ≥5-tick positives vs never-toppled negatives | 0.763 | 0.832 |
+
+These final AUCs are retrospective conditional diagnostics. Removing late cases by outcome is not a deployable alarm rule. There is still a signal worth testing. AUC alone does not tell us how many failures we could prevent. Early timing relative to lift can still be late relative to toppling.
+
+**Sensor-boundary finding.** `sel()` requires `pre@tau`, which uses the simulator's true rise time. This is legitimate for an offline subset description. It also selects the target rows for recalculating the feature mean and standard deviation. Thus the original “label-free” test had access to a simulator-defined eligibility condition. It avoided target outcome labels in normalization but did not demonstrate a fully robot-only pipeline. The actor remained frozen. The term “false alarm” here means an alarm on a kept trial. Some kept trials genuinely toppled, so call this the **alarm rate on successful trials**, not the conventional false-positive rate for topple.
+
+**Sensitivity check without the true-rise condition.** I refitted each source logistic model, set its threshold at the 90th percentile among source kept examples, and recomputed target normalization and test scores after removing `pre@tau` in all three sets. Retained the original extractor's valid logged closure, trace-length and available-feature requirements. The target statistics use the source training seed in the other simulator. No target outcome is used to calculate them. This is still a retrospective check with matched calibration layouts, no unmatched-domain guarantee. Scores below refer to +0.4 s on six upright v17b geometries.
+
+| Train → test | Target rows | Alarm on kept, raw → rescaled | Topple AUC, raw → rescaled | Alarms ≥5 ticks before a topple on a lost trial, raw → rescaled / eligible lost |
+|---|---:|---:|---:|---:|
+| MJ 1 → Isaac 2 | 758 | 24.3 → 11.1% | 0.802 → 0.827 | 36 → 19 / 70 |
+| Isaac 1 → MJ 2 | 758 | 29.1 → 13.4% | 0.677 → 0.802 | 29 → 17 / 61 |
+| MJ 2 → Isaac 1 | 757 | 14.7 → 7.8% | 0.865 → 0.860 | 23 → 16 / 46 |
+| Isaac 2 → MJ 1 | 759 | 21.6 → 11.6% | 0.727 → 0.754 | 32 → 21 / 70 |
+
+Across those four test sets the number of alarms on successful trials falls from **358 to 175 of 1,612**, but timely alarms on lost trials with a future topple also fall from **120 to 73 of 247**. These are counts of warnings, never counts of prevented losses. Re-standardization is promising for controlling workload. It does not guarantee 10%, probability calibration, or more useful warnings at a fixed cost. Compare against merely adjusting the score threshold or matching a target alarm quantile before attributing any gain to feature normalization. The original model training and threshold calibration also share source rows. Separate them in confirmation.
+
+##### 4. Novelty, next experiment and stop rule
+
+A close precedent appeared on December 16. [TwinTrial](https://arxiv.org/abs/2612.26425) compares paired real trials and world-model evaluations against real repeat agreement, showing that strong aggregate rankings can hide weak trial agreement. [SCAPE](https://arxiv.org/abs/2608.19425) estimates scenario-specific policy performance with paired simulation and real data. [FIPER](https://arxiv.org/abs/2510.09459) studies runtime failure prediction, and [Neural Fidelity Calibration](https://arxiv.org/abs/2504.08604) studies online calibration of simulator fidelity. These papers weaken a broad priority claim. They do not settle whether a repeated-start analysis across **two physics engines** can identify which intervention effects and actionable warning rates transfer for a frozen humanoid. This is a promising question for CoRL, still far from an established contribution. A possible working title is *Do Simulators Agree on Which Grasps Fail and Which Interventions Help?*
+
+**Recommended order, proposed only.**
+
+1. Reproduce v15 with all new options off using section 2g before committing the modified runner. Preserve the 31B.3 run as a separate comparator. Keep the 4.5 GB shift traces until a compact archive can regenerate the results, including the first-crossing times and perturbation checks. Do not delete the only copy.
+2. Freeze a common scorer and protocol before fresh runs. Primary test on new matched layouts with v17b and V19c, two narrow heights and a block control. Use independent layout seeds and balanced execution order. Save actual initial post-settle differences, camera exposure and delivery times, commanded and measured hand positions, common link frames, plate pose and first movement, and effective control delays. A shared file initializer alone cannot guarantee identical physical starts. Keep both full task success and a common stable-finish comparison. Report pooled estimates and each object, checkpoint and seed separately. Use the same robot-side features in both engines.
+3. **Primary scientific endpoint** should be excess cross-engine disagreement on the common stable finish, with paired bootstrap over layout families and a seed-level sensitivity. A proposed meaningful threshold is ≥5 pp with a positive lower 95% bound on fresh layouts. Also report differences in policy effects with intervals. Label differences in the proxy outcome alone as mechanism evidence. If an engine consistently favors the same interventions, report that honestly even when trial agreement is poor. Add an independent policy or controller family before generalizing beyond these closely related checkpoints.
+4. **For a practical contribution**, separate physical shifts from observation errors with a small crossed test. Hold the scene fixed for a delivered-camera-only perturbation, and hold the observation model fixed for physical shifts. For online decisions use only RGB-D, encoder/IMU history, commands, calibration and timestamps. Separate training, source threshold fitting, unlabeled target statistics and final test layouts. Compare raw scores, a score-quantile baseline and feature re-standardization at matched alarm budgets. Count all requests, including missing triggers and no valid estimates. Measure the first alert relative to the first topple, with realistic end-to-end delay. Preselect a lead requirement from measured intervention time. Never use simulator rise, tilt, contacts, true positions, layout identity or episode outcomes to decide which frames to process or when to act.
+5. If normalization cannot improve timely warnings at a matched cost, stop the method claim. If no tested corrective action improves task completion, keep the monitor diagnostic. Do not restart PPO, GR00T or selective regrasp training on the strength of these AUCs. Any promotion still requires an end-to-end comparison with the frozen reference on both instructions, strict success, falls and time.
+
+**Reproduction detail.** These were in-memory CPU audits. No generated reports or earlier scripts were overwritten. For each object, engine and checkpoint use `rep_files()` in [predictability_q33.py](scripts/vla/q24/predictability_q33.py), mask the MuJoCo reset sample, and compute a per-layout rate p over R = 10. Distinct-repeat disagreement is 2p(1−p)R/(R−1). Cross-engine disagreement is p + q − 2pq. Average the paired differences over layouts. The finite-sample excess equals the mean squared observed rate difference less both estimated rate variances. It estimates the underlying mean squared difference under independent repeats. For stable finish use `check_starts()` and `finish()` from [analyze_q31b3.py](scripts/vla/q24/analyze_q31b3.py) on the first 599 samples with radius 0.04. For the timing table call `one_file()` on each upright v17b trace, keep `P@0.4`, define k = t_close + 20, and find the first >45° index in the live pre-rise prefix. Score the `SP` features with `fitw()` and `score()`. For the last table remove only the `pre@0.4` condition from the three selections in part 4. The timely lost count is flagged AND not kept AND a finite crossing at least five indices later. Same layouts across objects and reciprocal transfers introduce dependence. The pooled warning counts are descriptive.
+
+<a id="step31b3"></a>
+
+#### Step 31B.3 · Where does the narrow-cylinder performance gap arise? · Dec 18, 2026
+
+**Protocol before running the new analysis.** The user authorized proceeding while preserving what works. This is a retrospective diagnostic using known 31B.2 results. It does not reopen the early-warning action test or qualify a new policy for deployment. No change to v17b, V19c, the selector, the hold, the simulator runners or any saved run. No external publication. All simulator fields, including object size, contact, and true positions, are for offline evaluation only. No robot decision receives them.
+
+**What finished.** [31B.2 protocol](#step31b2) and [full report](output/vla/q31b2/report/report.md). Both main lanes finished by 15:16 Berlin. There are 42 main traces, each with 128 environments. Another 16 MuJoCo traces test arm speed, with the 0.75 baseline reused from the main runs. The speed sweep was exploratory. Slowing from 0.75 to 0.5 on 46 × 70 mm v17b reduced early tips from 210 to 189 of 256 but also reduced lifts from 176 to 143 and native kept from 45 to 38. Leave speed unchanged. The crossed cylinders implicated diameter more strongly than height. The raw kept definitions differ across engines. Both of these facts motivate the analysis below.
+
+**Camera correction.** The v2 note above incorrectly equates estimate age with time since capture. The tracker resets age when a frame is accepted after delivery. Looking up capture pixels at now minus age can therefore read a future delivery. Drop mask area from the offline predictor altogether. Reproduce v2 with the ten remaining signals, the same grouped folds, timing and candidate definition. Preserve the existing v2 files and write v3 separately. The +3 pp screen still needs at least 31 repairable pairs per 1,024 assuming no regressions. The score thresholds are descriptive, calibrated on pooled out-of-fold lift scores. No online predictor is being trained for deployment.
+
+**Question and primary comparison.** Freeze v17b at speed 0.75. Contrast 54 mm with 46 mm diameter at each of 58 and 70 mm height in each engine, weight both heights equally and average the two repeats. Pair by initial layout after checking that the starts actually match. Resample whole layout IDs, keeping heights, widths, engines and repeats together, for descriptive 95% intervals. V19c and the blocks are separate checks. One seed, single objects and clean cameras limit generalization. These runs lack the paired language scenes and done hold. Do not mix these scores with both-kept.
+
+**Common offline measures.** Keep every assigned trial in the denominator. Cut each trajectory at termination and remove the MuJoCo reset pose. Use a common endpoint and an explicit shared proxy because the traces contain only the initial plate pose. Count a rise >3 cm above the initial centre with grasp site within 6 cm, entry within 4 cm horizontally of the initial plate centre after such a lift, and stable finish near that centre with hand withdrawn >8 cm, object near table height and little motion in the last 0.2 s. Early terminations cannot pass. Vary radius to 3 and 5 cm. Distinguish no lift, lift without entry, entry followed by loss, and stable finish. This cannot certify contact with the actual moving plate. Report native kept alongside it.
+
+**Mechanism checks.** Compare finger spacing and hand joint error at first detected contact and shortly after lift. Measure rotation and loss of hand proximity before arrival, including failed attempts. Do not infer slip or actual pad contact from link centres alone. Compare wrist, root-relative wrist, encoders, previous action and camera estimates before first contact against within-engine repeats. Exclude missing history instead of substituting step zero. Check timestamps and initial state alignment. No new actor inputs.
+
+**Decision.** For a useful common diameter effect, require ≥10 pp advantage in stable finish for the wider cylinder in both engines, with the same direction at both heights and at 3 and 5 cm. Decompose the absolute gap using unconditional failure counts. If losses after lift explain over half the gap in both engines, prioritize carry and release over a new closure predictor. If acquisition dominates in both, prioritize approach and geometry. If the engines disagree or scoring drives the result, stop controller changes and isolate the discrepancy first. A diagnostic result alone does not authorize promotion. Preserve the [balanced view test](#review-28b-yaw) as the separate research direction.
+
+##### Step 31B.3 · Additional startup control before launching Isaac
+
+I found a concrete difference in the two runners during code review. MuJoCo seeds the arm command and its previous value from encoders. Isaac seeds the command from encoders but interpolates the first 10 physics steps from the default pose. This can cause an artificial initial motion whenever the actual arm is elsewhere. Test this before attributing the early wrist gap to the physics engines. The only intervention is opt-in `--start_arm_from_encoder` in the standalone Isaac runner. It uses the same measured arm vector already available to the controller, including waist, and leaves the rest of the command unchanged. The selector, training code and reference deployment are untouched.
+
+**Short test.** v17b, 128 matched starts from the original 46 × 70 mm file, 1 s only, clean 31B.2 settings. Two Isaac runs per arm, reversal of order across GPUs. The primary metric is the median across layouts of the repeat-averaged Euclidean distance between recorded wrist positions in Isaac and MuJoCo after the first policy tick. Require at least 50% reduction and the same direction on both GPUs to call this an important startup confound. Check an early pre-contact tick, held-out later instants within the same rollouts and camera availability. Short runs have no interpretable success score. There is no promotion or automatic training. Reproduce v15 in Isaac on seeds 0 and 1 with the new flag off. Separate all outputs from the previous runs.
+
+<a id="step31b3-results"></a>
+
+#### Step 31B.3 results · Dec 18, 2026 · Independent review and decision
+
+**Decision.** Keep v17b 5400 + `look_raise_abs` + `--done_hold` unchanged. The diameter effect reproduced on a common measure. The two simulators split the losses differently, so the registered rule stops any immediate controller change. The startup experiment also missed its threshold. Leave the encoder-start switch **off**. No PPO, GR00T, V19c promotion or policy export. [Protocol](#step31b3) · [Results and detailed tables](output/vla/q31b3/report.md) · [Per-trial data](output/vla/q31b3/trials.csv) · [Paired intervals and initial differences](output/vla/q31b3/summary.json).
+
+##### 1. Camera timing and the earlier warning hypothesis
+
+The [v3 check](output/vla/q31b1_v3/report.md) uses the original 64 repeat-0 traces. In `src/g1pp/perception.py`, `EstimateTracker.update` sets age to zero upon acceptance. The v2 lookup therefore could select a capture newer than the one the robot had received. I removed the mask-area feature entirely in `scripts/vla/q24/feas_q31b.py`, excluded post-termination observations and corrected the reopening window for episodes already disturbed at the first closing command. Missing trace files now fail explicitly. The v2 output directory remains untouched. The archived v2 note has a correction. The diagnosis never fed back into a deployed controller.
+
+- 436 eligible requests, 316 lifted and 120 failed to lift. There were 134 vs 104 early tips respectively. A decrease in the grip command before disturbance occurred in 224/436. This is a different criterion from fully returning below −0.9.
+- Grouped AUC from delivered observations only was 0.637 [0.536, 0.732] at 20 cm and 0.671 [0.568, 0.764] at the 10 cm closing event. The latter requires a valid delivered estimate and increasing grip command. Labels and handover checks are offline only.
+- With a nominal 10% false-alarm target the closing-event predictor flagged 7/43 in time at 100 ms and 2/43 at 200 ms. Even the most permissive tested condition reached just 13/43. The earlier floor for +3 pp was 31/1,024 assuming no regressions. A flag is only a potential intervention. This rejects the tested approach on these samples, without a general claim that all predictors are impossible.
+
+##### 2. A shared comparison across physics engines
+
+The original v17b MuJoCo evaluator required opposing contacts for a carried object, calculated support height using orientation and checked release with no contact and grasp distance >5 cm. Isaac used proximity, nominal half height and >8 cm withdrawal. For this comparison both use a rise >30 mm above the initial centre with grasp-site distance <60 mm, followed by horizontal entry into a circle around the initial plate centre. The stable-finish proxy requires survival, final centre inside 40 mm, centre 10–65 mm above the table, grasp site >80 mm away and centre staying within 5 mm of its endpoint over the last 200 ms. The shared horizon is 599 ticks at 50 Hz to avoid the final MuJoCo auto-reset sample. Each earlier reset pose is censored too. The original plate centre is the only one available in both traces. Plate motion, rotation and actual contact on the plate remain unresolved. Entry alone includes flying over the goal.
+
+All 5,376 trial rows were scored, including 3,072 primary v17b trials and 2,304 diagnostic V19c trials. Each v17b cylinder row below pools two heights × two repeats × 128 starts. Initial XY, joints, root, table, plate and orientations match across geometry files to 1e−5. Results use 128 layout IDs for resampling, never 512 independent layouts. The four outcome columns after N are mutually exclusive. Native kept is a separate check.
+
+| v17b | Diameter | N | No common lift | Lift but no goal entry | Entered but no stable finish | Stable finish | Native kept |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| MuJoCo | 46 mm | 512 | 144 | 32 | 261 | 75 (14.6%) | 77 |
+| MuJoCo | 54 mm | 512 | 61 | 17 | 141 | 293 (57.2%) | 284 |
+| Isaac | 46 mm | 512 | 160 | 35 | 185 | 132 (25.8%) | 161 |
+| Isaac | 54 mm | 512 | 81 | 16 | 140 | 275 (53.7%) | 310 |
+
+**Wider minus narrower, percentage points.** Descriptive 95% paired bootstrap intervals over layouts (20,000 draws, RNG seed 31203). Known data, one layout seed, same fixed expert. These results do not estimate the expected gain of a policy change or hardware performance.
+
+| Difference | MuJoCo | Isaac |
+|---|---:|---:|
+| Stable finish | +42.58 [36.72, 48.44] | +27.93 [20.70, 35.16] |
+| Lift | +16.21 [11.72, 20.70] | +15.43 [10.16, 20.70] |
+| Remaining gap after lift | +26.37 [20.12, 32.62] | +12.50 [6.05, 18.75] |
+| Later gap minus acquisition gap | +10.16 [0.98, 19.34] | −2.93 [−12.11, 6.25] |
+| Native kept | +40.43 [34.38, 46.29] | +29.10 [22.07, 36.13] |
+
+Both heights individually favor wider cylinders at each radius. At 3 and 5 cm, the pooled gaps are +35.94 and +43.55 in MuJoCo, +24.61 and +27.73 in Isaac. V19c shows the same direction at 4 cm (+40.82 and +28.91). After-lift losses account for 135/218 of the v17b difference in MuJoCo and 64/143 in Isaac. This is an accounting identity across all assigned trials. Neither the 62% nor the 45% establishes what would happen after fixing a particular failure. The engines straddle the 50% decision boundary. Isaac allows either stage to dominate within uncertainty.
+
+##### 3. What seems most informative about the hand
+
+On first detected contact, the spacing between thumb and finger link origins was about 110–112 mm at both diameters. At the common lift the median gap was 92.7 vs 89.8 mm in MuJoCo and 95.5 vs 93.5 in Isaac (46 vs 54). The lateral offset between object centre and link midpoint was 12.2 vs 9.5 mm and 15.1 vs 10.0 mm. Joint tracking error at lift was 0.339 vs 0.268 rad and 0.409 vs 0.337 rad (seven-joint Euclidean norm). The links are not the finger pads. These measurements do not identify a slipping contact or prove a limitation of the synergy.
+
+**The strongest shared observation is orientation at lift.** Median tilt at first lift was 49.6° vs 19.5° in MuJoCo and 49.5° vs 20.3° in Isaac. After 100 ms the narrow medians were approximately 56° in both engines. In exploratory subgroups, the 46 mm cylinder finished stably in only 5/155 MuJoCo and 26/148 Isaac lifts when its axis was within 30° of horizontal at lift, compared with 70/213 and 106/204 on other lifts. Both sets condition on a successful lift. Geometry, approach and difficulty may drive both orientation and failure. Never use true tilt as a runtime intervention trigger.
+
+**Entry is not release.** Among 261 narrow-cylinder entry losses in MuJoCo, 94 never had a sample low at goal with the hand withdrawn, and 167 did. In Isaac these counts were 66 and 119. Only 37 and 35 respectively in the latter groups survived and ended outside the 4 cm circle. Do not describe every loss as rolling away or claim the objects tipped on the plate. See the report for the separate withdrawal and terminal criteria.
+
+##### 4. Startup hypothesis and limits on attribution
+
+I added the opt-in flag `--start_arm_from_encoder` to `scripts/isaac/run_policy.py`. Only the initial arm interpolation origin changes, using the existing encoder command in actuator coordinates. No new sensor, model, observation column or simulator input. The original 31B.2 recordings show a median cross-engine wrist gap of 25.13 mm 500 ms before the earlier contact among the **71/128** starts with sufficient history. The old 13.3 mm calculation substituted step zero when that much history was unavailable.
+
+The two GPUs ran opposite orders from 18:44 to 18:46 Berlin. The primary first-tick median across all 128 starts went from 10.712 to 10.331 mm (3.6% smaller). Both GPUs agreed on the direction, but the required 50% reduction was missed. For live pre-contact samples the 200 ms gap on GPU 0 was 31.50 vs 32.14 mm. There is no basis to switch the reference or claim task improvement. A substantial wrist difference is visible before a valid RGB-D detection, even though first-tick encoder observations agree and the first actions nearly coincide. Verify link conventions, initial dynamics and actuation before assigning the entire difference to rendering or contacts. The startup test cannot isolate those causes. The four one-second Isaac result JSONs are diagnostics only.
+
+##### 5. Reproduction and follow-up
+
+**Default-path check.** All six Isaac jobs completed, both lanes exited 0 by 18:49:30 Berlin. With the new flag off, v15 clean L4 with self-collision and v11b colours reached success in 54/64 and 55/64, or **109/128 = 85.2%**. This matches the earlier 31B.2 rerun on each seed. The new at-end count was 106/128 vs 108/128 previously and falls were 1/128 vs 2/128. These are aggregate checks on noisy episodes. The opt-in branch was not applied to v15. All startup outcomes and the full frozen reference are separate from the 5,376-trial breakdown.
+
+- New files are `scripts/vla/q24/analyze_q31b3.py`, `scripts/vla/q24/test_q31b3.py`, `scripts/vla/q24/run_q31b3_start.sh`, `output/vla/q31b1_v3/`, `output/vla/q31b3/` and `output/isaac/q31b3_*.json`. Updated only the offline feasibility script, the opt-in Isaac runner branch and this note. Kept the prior local Step 31B.2 files and all checkpoints in place. The existing working tree already contained uncommitted changes. No commit, push or external upload.
+- On Denver from the project root, use `CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python -B scripts/vla/q24/feas_q31b.py --out <new-directory>` to repeat the offline timing check. For the retention analysis use `.venv/bin/python -B scripts/vla/q24/analyze_q31b3.py --startup`. This regenerates the analysis in `output/vla/q31b3/`. Omitting `--startup` skips the new Isaac comparison. To verify the current source, 42 full traces, 24 initializations and four probe traces before regeneration use `sha256sum -c output/vla/q31b3/inputs.sha256`. Raw NPZ files stay on Denver under the existing Git ignore rule. The aggregate JSON, report and per-trial CSV can be read without them.
+- To reproduce the GPU work on a fresh output tree with both GPUs available, run `bash scripts/vla/q24/run_q31b3_start.sh 0` and `bash scripts/vla/q24/run_q31b3_start.sh 1` from the root. The script refuses existing named logs or results. The original sessions were `pp_start31_0` and `pp_start31_1`. See `output/vla/q31b3/start/lane{0,1}.log`. The two last jobs are full 12 s v15 checks with the flag off, separate from the short probes.
+- Validation on Denver passed 16 tests via `.venv/bin/python -B -m unittest scripts.vla.q24.test_q31b3 tests/test_camera_timing.py tests/test_safety.py` and four more via `.venv/bin/python -B scripts/vla/q24/test_done_trigger.py`. Synthetic checks cover chronology, terminal resets, paired resampling, radius, withdrawal and stability. Verified all 5,376 trial keys are unique and outcome partitions exhaustive, the 512 v3 rows exclude raw mask area, and the frozen export manifests still match. Checked the 71-entry analysis manifest after regeneration.
+
+**Recommendation for the next review.** Keep the main research question about deciding when another observation or action improves task completion. For grasping, the strongest repeatable clue is object orientation at lift, while the largest loss stage differs by engine. Before a new policy run, separate measurement and physics. Log current plate poses, link-frame conventions, hand command history and synchronized object motion throughout release using opt-in evaluation instrumentation. Compare the same physical scoring rule in both engines, with a direct rerun on fresh layouts. Only consider a corrective action if delivered RGB-D or finger tracking can distinguish deteriorating holds early enough while preserving successful carries. True orientation may label evaluation outcomes only. Do not prescribe a lower pinch, alter speed or use a simulator-based trigger from these correlations. If the goal is a publishable general result, I would prioritize [28B's matched stationary and fixed-turn controls](#review-28b-yaw) over a new training sweep. No further experiment is queued.
+
+<a id="view-value-review"></a>
+
+#### Dec 18 · Research review after 31B.3 · Which instruction is worth a second look?
+
+**Decision.** Continue with a small simulation feasibility test of the existing research direction. Keep **v17b 5400 + learned selector + look_raise_abs + done_hold** unchanged. No promotion, simulator run, GPU training, checkpoint deletion or new runtime signal in this review. [Full review, prior work, evidence and proposed design](docs/ACTIVE_PERCEPTION_REVIEW.md) · [analysis](scripts/vla/q24/view_value_review.py) · [counts and intervals](output/vla/view_value_review/audit.json) · [264 input hashes](output/vla/view_value_review/inputs.sha256).
+
+**One question to carry forward.** When moving to see also changes the robot's pose and can disturb the scene, can the instruction and delivered sensors tell the robot when to act, wait for a stationary recheck, or move for a better view? A clear block beside a hidden cylinder illustrates the point. In the very same scene a turn can be useful for the cylinder request and costly for the block request. Test the decision through the end of the task. The first experiment asks whether assigning the same available motion to the right instruction actually matters.
+
+**Why narrow it.** [Value of Assistance](https://icaps24.icaps-conference.org/program/workshops/planrob/ICAPS_WS_PlanRob-24_2.pdf) already evaluates observations by downstream grasp success. [Eye, Robot](https://proceedings.mlr.press/v305/kerr25a.html) learns gaze for action. [ActiveAlign](https://arxiv.org/abs/2610.23378) already studies how moving for a view changes the downstream starting state, including matched-state camera controls. [I-Perceive](https://arxiv.org/abs/2603.00600) conditions viewpoints on language. [RoboInF](https://arxiv.org/abs/2611.30555) and [LIBERO-CF](https://arxiv.org/abs/2602.17659) vary instructions at fixed starts. None of those ingredients alone justifies a new-method claim. The potential contribution is testing the value of connecting language specifically to a physical sensing decision while controlling motion budget, measuring disturbance, and preserving the correct manipulation instruction in every arm. This is a targeted literature review, including recent preprints. Priority remains open.
+
+##### What I checked offline
+
+This was a retrospective analysis of known results. It has no prospective pass or promotion status. A uses four arms on 10800–10807, A2 seven on 10900–10907, 3 repeats, 32 paired layouts per seed, 16,896 episode records. There are 256 layouts per archive. Every instruction gets its own reset. The code checks matching instructions, objects, plate, target and position across arms and repeats, matched pair geometry and opposite targets. It reproduces the logged look triggers and checks published pair totals. The groups below use the first delivered scores of an independent reference arm (`look_raise` in A, `none` in A2), chosen before looking at either arm's final success for that request. The score is p(cylinder) for a cylinder request and 1 − p(cylinder) for block, maximized over candidates. Confidence threshold 0.5. Whole layouts, including all requests and repeats, are resampled together 10,000 times for descriptive 95% intervals.
+
+The comparison is an actual turn (`always`) versus a stationary recheck (`hold`), time matched in distribution, with the same absolute rule on the second view. **Neither arm clears the arm or has the later done hold.** Strict means kept at end without the logged other-object movement. The incomplete pre-handoff displacement field is unused. These are exploratory request-level strict differences in percentage points.
+
+| First view | A | A2 |
+|---|---:|---:|
+| One candidate contradicts the noun | +51.8 [42.0, 61.8] | +43.4 [32.8, 53.6] |
+| Two candidates, neither reaches 0.5 | +25.0 [8.3, 41.4] | +21.6 [7.2, 36.5] |
+| One candidate agrees | −13.6 [−23.7, −3.5] | −13.9 [−23.8, −4.3] |
+| Two candidates, best agrees | +1.4 [−3.5, 6.5] | 0.0 [−5.5, 5.2] |
+
+A2 lone match, 287 requests, turning vs waiting. Kept 198 vs 209, strict 161 vs 201, other moved 84 vs 33. Under rank on both views the strict difference is still −12.2 pp. Lone contradiction, 279 requests, abstentions 25 vs 231 under the original recheck. More views often make it possible to act at all. The change in movement could occur at any stage. It cannot all be attributed to the waist turn. In A, clearing before unconditional turning reduced movement on lone matches from 71 to 30 while kept also declined from 186 to 157. The deployed conditional rule generally avoids this unnecessary motion already.
+
+##### New test using existing outcomes
+
+For each paired reset, keep the same total number of turns called for by `abs`. When exactly one instruction would turn, combine its measured turn outcome with its partner's measured stationary outcome. Reverse the assignment, then average the two products for the exact expected score of a fair random assignment. The manipulator always follows the requested instruction. This calculation never gives a real controller the partner's outcome.
+
+| Both strict | A | A2 | A2 rank recheck |
+|---|---:|---:|---:|
+| Exactly one turn requested, pair-repeats | 369 | 394 | 394 |
+| Assign by requested noun | 177 | 187 | 195 |
+| Reverse the assignment | 47 | 57 | 69 |
+| Random, expected | 112 | 122 | 132 |
+| Always turn for cylinder / block | 120 / 104 | 120 / 124 | 129 / 135 |
+| Difference vs random on this subset | +17.6 pp | +16.5 pp | +16.0 pp |
+| Difference on all 768 pair-repeats, zero or two turns unchanged | +7.4 [4.4, 10.4] | +8.5 [5.6, 11.4] | +9.8 [7.1, 12.5] |
+
+The 394 A2 pair-repeats come from **133 distinct layouts**. With two detected candidates on both resets, A2 still shows +9.1 pp [2.3, 16.0] in 121 eligible pair-repeats. With a single detection on each reset the difference is +19.6 in 260. The remaining 13 have different detection counts. The paired control tests assignment at equal turn count. It cannot guarantee equal physical effort, identical first images, or matched handover posture. Products of outcomes from separate runs do not establish closed-loop performance. These findings do not add 8.5 points to the current reference.
+
+**Is there evidence for replacing the rule?** Weak. A CPU ridge diagnostic fitted on A alone and scored on A2 changed 30/1,536 decisions using only candidate count, scores and noun. Both strict was 359 vs 355/768 for the reconstructed absolute rule, +0.52 pp [−0.13, +1.30]. Adding the chosen RGB centre and quadratic terms changed 99 decisions and gave 353, −0.26 [−1.95, +1.43]. The actual A2 `look_raise_abs` achieved 397 on its own pathway. As an unavailable diagnostic, using two other repeats of exactly the same layouts to allocate the same number of turns gives +4.72 and +6.44 pp in A and A2. A misleading same-trial hindsight choice gives +17.45 in A2. Persistent variation exists, but repeated-layout IDs and outcomes are forbidden online. Those numbers provide no guarantee that a sensor-only policy can recover it. The audit fitted no deployable policy.
+
+##### Next decision, proposed only
+
+1. **28B.0 feasibility.** Register before launch. Use 64 fresh layouts across clear, clipped, arm-obscured and close-distractor families, two reset instructions and two GPU/order-balanced repeats. Independently balance size, noun, side and seed. Include separate absent-target trials. Log delivered RGB-D hashes and timestamps, encoder and command histories, classifier scores, first-drive markers and disturbance through handover. Check that the instruction does not change pre-decision motion. Keep every failure. The [yaw audit](#review-28b-yaw) rules out claiming left/right balance from yaw alone. Keep fixed recentering unless the same initial yaw supports different useful directions.
+2. **28B.1 mechanism.** Use the correct noun everywhere except in a randomized control for the turn decision alone. A preassigned fair coin either exchanges the two noun labels for the decision or leaves them intact. It never uses the true object, partner state or a simulator mask. Compare actual turns and stationary rechecks under the same evidence and timing rules, plus fixed recentering and a calibrated scene-only rule. Retain the current arm clearance on turns and the final hold. Check realized turn rate, motion and latency. Pilot continuation proposal requires ≥16/64 layouts with different noun decisions on a common first view, ≥5 pp estimated both-strict gain over the randomized control, no directional both-kept loss and plausible effects in two families. Resolve any turn-rate mismatch above 2 pp before claiming an equal-budget result. This is a feasibility decision only.
+3. **Deployment comparison.** Keep both kept as the project endpoint. Include the unchanged full reference with immediate action available. A new policy would need a useful gain over that reference with strict success, falls, wrong lifts and time protected. Power from pilot variability before confirming on untouched layouts. The historical paired variance suggests roughly 1,000–2,050 layouts for a 3 pp effect in two example comparisons. Repeats alone do not provide that many distinct scenes.
+4. **Only if warranted**, hold motion and timing constant and switch identity refresh on/off among usable first tracks. Use measured RGB-D and noisy encoder reprojection in both branches. Report lost tracks and no-first-track cases separately. Test the physical value of another view with a cheap command/FK swept-arm distance to observed clutter before training any larger selector. Retire that extension if existing clearance leaves too few potentially avoidable failures. A later second domain could test the same trade-off on identifying and reading similar simulated gauges. This is speculative and carries no company or hardware claim.
+
+**Integrity and reproduction.** On Denver run `sha256sum --quiet -c output/vla/view_value_review/inputs.sha256` and `CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python -B scripts/vla/q24/view_value_review.py` from the root. All 264 hashes checked. Two generations of audit.json had identical SHA-256, `eb58253671a2def9a4c8b25607c0c39e536eb5f5df7ecd4d2a397584fc95d85c`. A separate direct counting implementation reproduced the eligible, assigned, reversed, both-turn and both-stationary strict counts for all three comparisons. No use of simulator state in a runtime decision. This supersedes the older direction-balancing proposal as a research recommendation only. No experiment queued.
 
 <a id="step28b-geometry"></a>
 

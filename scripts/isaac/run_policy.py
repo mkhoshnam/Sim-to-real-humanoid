@@ -39,6 +39,8 @@ ap.add_argument("--init_parts", default="all", choices=["all", "robot", "objects
 ap.add_argument("--hand_init", default="soft_clamp", choices=["soft_clamp", "zero"],
                 help="soft_clamp = training's reset semantics (joints clamped into 90%% of their range)")
 ap.add_argument("--no_delay", action="store_true", help="no motor command delay (for paired comparisons)")
+ap.add_argument("--start_arm_from_encoder", action="store_true",
+                help="31B.3: initialize the previous arm target from measured joints for first-tick interpolation")
 ap.add_argument("--frame_period", type=int, default=None, help="override camera frame period (paired tests)")
 ap.add_argument("--latency", type=int, default=None, help="fixed perception latency in steps (paired tests)")
 ap.add_argument("--dump", default=None, help="save per-step obs/actions to this npz")
@@ -46,14 +48,42 @@ ap.add_argument("--light", type=float, default=500.0,
                 help="dome light intensity. 500: colours not washed out (as with D435 auto-exposure); 2500 washes the plate out")
 ap.add_argument("--save_cam", default=None, help="save the first head-camera colour frames (16 envs) to this png")
 ap.add_argument("--speed", type=float, default=None, help="rate-limiter speed scale (default: the spec's deploy value)")
+# Step 34 (opt-in, defaults keep the previous behaviour exactly)
+ap.add_argument("--grasp_rate", type=float, default=None,
+                help="Step 34E: grip closing-rate scale on the spec's max rate (MuJoCo --grasp_rate); default = 1.0")
+ap.add_argument("--grasp_close_rate", type=float, default=None,
+                help="Step 35A: scale of the grip rate limit for closing only (with --grasp_open_rate); default = off")
+ap.add_argument("--grasp_open_rate", type=float, default=None,
+                help="Step 35A: scale of the grip rate limit for opening only (with --grasp_close_rate); default = off")
+ap.add_argument("--solver_iters", default=None, help="Step 34C: PhysX solver position,velocity iterations (default 8,4)")
+ap.add_argument("--body_damping", default=None,
+                help="Step 34C: robot rigid-body linear,angular damping (default: the USD's values)")
+ap.add_argument("--presettle", type=float, default=0.0,
+                help="Step 34C: after the start state is written, let the standing robot settle for this many seconds "
+                     "(legs at default, arm at its measured pose, hand open; physics only) before the controller starts")
+ap.add_argument("--dump_props", default=None,
+                help="Step 34C: write the robot's PhysX masses, COMs and inertias (as simulated) to this json")
 ap.add_argument("--appearance_from", default=None,
                 help="deploy_spec.json whose colour ranges to use (paired comparison with an older export)")
+ap.add_argument("--object_lying", action="store_true", help="Step 32A (opt-in): the --object cylinder rests on its side "
+                "(start pose from --init_from); resting / placing heights use the radius")
+ap.add_argument("--nominal_colors", action="store_true", help="Step 31B.2 (opt-in): keep the spawn colours (cube red, "
+                "plate blue, table brown, as MuJoCo without appearance DR) instead of per-env training-range colours")
+ap.add_argument("--replay", default=None,
+                help="Step 35B: npz with 'act' (T, N, 10): apply these raw actions open loop instead of the policy's")
+ap.add_argument("--replay_switch", action="store_true",
+                help="Step 35C (with --replay): replay only for steps t < until[env] (npz key 'until', (N,)); "
+                     "the policy acts afterwards")
 ap.add_argument("--hold", action="store_true", help="diagnostic: ignore the policy, hold the start pose (standing test)")
 ap.add_argument("--push_level", type=int, default=0,
                 help="v13 moving cube: k > 0 = every episode uses push stage k of g1pp/pusher_core.py (0 = static)")
 ap.add_argument("--zero_cube_vel", action="store_true", help="ablation: feed 0 for the cube velocity input")
 ap.add_argument("--start", default="mix", choices=["mix", "ready", "down"],
                 help="start pose of the waist/arm (as in training): mix, ready pose, or arm hanging at the side")
+ap.add_argument("--object", default=None, help="Step 31B.2 (opt-in): cyl:<diam>x<height> or box:<x>x<y>x<height> [m] "
+                "replaces the cube (same colour, mass, friction); default = the spec's cube")
+ap.add_argument("--trace", default=None, help="Step 31B.2 (opt-in): write a per-step diagnostic npz (object pose, grasp "
+                "site distance, right-hand contact forces with the object, hand joints); simulator state, offline only")
 ap.add_argument("--self_collision", action="store_true",
                 help="PhysX self-collisions on (MuJoCo training has right arm vs body; default off as before)")
 AppLauncher.add_app_launcher_args(ap)
@@ -100,6 +130,19 @@ torch.manual_seed(args.seed)
 DEV = "cuda:0"
 J = SPEC["joints"]
 SC = SPEC["scene"]
+OBJ_KIND, OBJ_DIMS = None, None
+if args.object:  # Step 31B.2: fixed object geometry (world definition; the policy still only sees camera estimates)
+  OBJ_KIND, _d = args.object.split(":")
+  OBJ_DIMS = [float(x) for x in _d.split("x")]
+  assert (OBJ_KIND == "cyl" and len(OBJ_DIMS) == 2) or (OBJ_KIND == "box" and len(OBJ_DIMS) == 3), args.object
+
+
+def _cube_spawn_cls():
+  if OBJ_KIND == "cyl":
+    return sim_utils.CylinderCfg, dict(radius=OBJ_DIMS[0] / 2, height=OBJ_DIMS[1], axis="Z")
+  if OBJ_KIND == "box":
+    return sim_utils.CuboidCfg, dict(size=tuple(OBJ_DIMS))
+  return sim_utils.CuboidCfg, dict(size=(2 * SC["cube_half"],) * 3)
 CAM = SPEC["camera"]
 ACT = SPEC["action"]
 OBS = SPEC["observation"]
@@ -223,9 +266,15 @@ class SceneCfg(InteractiveSceneCfg):
     prim_path="{ENV_REGEX_NS}/Robot",
     spawn=sim_utils.UsdFileCfg(
       usd_path=str(ROOT / "assets/g1_dex3_usd/g1_dex3.usd"),
-      rigid_props=sim_utils.RigidBodyPropertiesCfg(disable_gravity=False, max_depenetration_velocity=1.0),
+      activate_contact_sensors=bool(args.trace),
+      rigid_props=sim_utils.RigidBodyPropertiesCfg(disable_gravity=False, max_depenetration_velocity=1.0,
+                                                   **({} if args.body_damping is None else dict(
+                                                     linear_damping=float(args.body_damping.split(",")[0]),
+                                                     angular_damping=float(args.body_damping.split(",")[1])))),
       articulation_props=sim_utils.ArticulationRootPropertiesCfg(
-        enabled_self_collisions=args.self_collision, solver_position_iteration_count=8, solver_velocity_iteration_count=4),
+        enabled_self_collisions=args.self_collision,
+        solver_position_iteration_count=8 if args.solver_iters is None else int(args.solver_iters.split(",")[0]),
+        solver_velocity_iteration_count=4 if args.solver_iters is None else int(args.solver_iters.split(",")[1])),
     ),
     init_state=ArticulationCfg.InitialStateCfg(
       pos=tuple(SPEC["root_init"]["pos"]), joint_pos={n: J[n]["default_pos"] for n in names}),
@@ -250,8 +299,8 @@ class SceneCfg(InteractiveSceneCfg):
   )
   cube = RigidObjectCfg(
     prim_path="{ENV_REGEX_NS}/Cube",
-    spawn=sim_utils.CuboidCfg(
-      size=(2 * SC["cube_half"],) * 3,
+    spawn=_cube_spawn_cls()[0](
+      **_cube_spawn_cls()[1],
       rigid_props=sim_utils.RigidBodyPropertiesCfg(),
       mass_props=sim_utils.MassPropertiesCfg(mass=SC["cube_mass"]),
       collision_props=sim_utils.CollisionPropertiesCfg(),
@@ -327,6 +376,13 @@ if args.video:
     spawn=sim_utils.PinholeCameraCfg(focal_length=18.0, clipping_range=(0.05, 20.0)),
     width=480, height=360,
   )
+if args.trace:  # Step 31B.2: right-hand links (palm = right_wrist_yaw_link, as in the MJCF) vs the object only
+  from isaaclab.sensors import ContactSensorCfg  # noqa: E402
+  HC_LINKS = ("right_hand_thumb_1_link", "right_hand_thumb_2_link", "right_hand_index_0_link", "right_hand_index_1_link",
+              "right_hand_middle_0_link", "right_hand_middle_1_link", "right_wrist_yaw_link")  # MJCF sensor groups
+  for _n in HC_LINKS:  # one sensor per link: PhysX filtered contacts need one filter entry per sensor body
+    setattr(scfg, f"hc_{_n}", ContactSensorCfg(prim_path="{ENV_REGEX_NS}/Robot/pelvis/" + _n,
+                                               filter_prim_paths_expr=["{ENV_REGEX_NS}/Cube"], history_length=0))
 scene = InteractiveScene(scfg)
 
 
@@ -378,9 +434,25 @@ def hide_sites():
 
 
 hide_sites()
-randomise_appearance()
+if not args.nominal_colors:
+  randomise_appearance()
 sim.reset()
 robot: Articulation = scene["robot"]
+if args.dump_props:  # Step 34C (opt-in): physical properties as PhysX simulates them, env 0
+  from pxr import PhysxSchema  # noqa: E402
+
+  _pv = robot.root_physx_view
+  _damp = {}
+  for _bn in robot.body_names:
+    _pr = sim_utils.get_current_stage().GetPrimAtPath(f"/World/envs/env_0/Robot/{_bn}")
+    if _pr.IsValid() and _pr.HasAPI(PhysxSchema.PhysxRigidBodyAPI):
+      _api = PhysxSchema.PhysxRigidBodyAPI(_pr)
+      _damp[_bn] = [_api.GetLinearDampingAttr().Get(), _api.GetAngularDampingAttr().Get()]
+  Path(args.dump_props).write_text(json.dumps({
+    "body_names": robot.body_names, "masses": _pv.get_masses()[0].tolist(), "coms": _pv.get_coms()[0].tolist(),
+    "inertias": _pv.get_inertias()[0].tolist(), "rigid_body_damping": _damp,
+    "solver_iters": args.solver_iters, "body_damping_arg": args.body_damping}, indent=1))
+  print("dumped props to", args.dump_props, flush=True)
 table: RigidObject = scene["table"]
 cube: RigidObject = scene["cube"]
 plate: RigidObject = scene["plate"]
@@ -407,7 +479,21 @@ arm_step = torch.tensor(ACT["arm_max_vel_rad_s"], device=DEV) * dt * (args.speed
 INTERP = ACT.get("arm_target_interpolation", False)
 g_open = torch.tensor(ACT["grasp_open"], device=DEV)
 g_closed = torch.tensor(ACT["grasp_closed"], device=DEV)
-g_step = ACT["grasp_max_rate_per_s"] * dt
+g_step = ACT["grasp_max_rate_per_s"] * dt * (1.0 if args.grasp_rate is None else args.grasp_rate)
+REPLAY = None
+if args.replay:  # Step 35B, opt-in
+  REPLAY = torch.as_tensor(np.load(args.replay)["act"], dtype=torch.float32, device=DEV)
+  assert REPLAY.shape[1:] == (N, 10), f"replay shape {tuple(REPLAY.shape)} does not match {N} envs x 10"
+UNTIL = None
+if args.replay_switch:  # Step 35C, opt-in
+  assert REPLAY is not None, "--replay_switch needs --replay"
+  UNTIL = torch.as_tensor(np.load(args.replay)["until"], dtype=torch.long, device=DEV)
+  assert UNTIL.shape == (N,)
+ASYM = args.grasp_close_rate is not None or args.grasp_open_rate is not None  # Step 35A, opt-in
+if ASYM:
+  assert args.grasp_rate is None, "--grasp_rate and --grasp_close_rate/--grasp_open_rate exclude each other"
+  g_close = g_step * (1.0 if args.grasp_close_rate is None else args.grasp_close_rate)  # g rises = closing
+  g_opn = g_step * (1.0 if args.grasp_open_rate is None else args.grasp_open_rate)
 wrist_body = robot.body_names.index("right_wrist_yaw_link")
 grasp_off = torch.tensor([0.109, 0.061, 0.0], device=DEV)  # = MJCF right_grasp site (v12; was 0.135, 0.03, 0)
 delay_lo, delay_hi = J["right_elbow_joint"]["cmd_delay_physics_steps"]
@@ -480,7 +566,7 @@ px, py = U(*L["plate_x"], N * k).view(N, k), U(*L["plate_y"], N * k).view(N, k)
 ok = torch.hypot(cx - px, cy - py) >= SC["min_separation"]
 first = torch.where(ok.any(1), ok.float().argmax(1), torch.zeros(N, dtype=torch.long, device=DEV))
 cx, cy, px, py = cx[ids, first], cy[ids, first], px[ids, first], py[ids, first]
-ch = SC["cube_half"]
+ch = SC["cube_half"] if OBJ_DIMS is None else (OBJ_DIMS[0] / 2 if args.object_lying else OBJ_DIMS[-1] / 2)
 cpos = torch.stack([cx, cy, h + ch + 0.002], -1) + origins
 cube.write_root_pose_to_sim(torch.cat([cpos, quat_from_euler_xyz(z0, z0, U(-math.pi, math.pi, N))], -1))
 cube.write_root_velocity_to_sim(torch.zeros(N, 6, device=DEV))
@@ -519,11 +605,27 @@ scene.write_data_to_sim()
 sim.step(render=True)
 scene.update(TIM["physics_dt"])
 
+if args.presettle > 0:  # Step 34C (opt-in): start from a standing robot at rest
+  _tg = default.clone()
+  _tg[:, arm_ids] = robot.data.joint_pos[:, arm_ids]
+  if args.init_from and "init_arm_target" in R0.files:  # the arm target MuJoCo held during its own settle
+    _nm = [str(x) for x in R0["init_arm_target_names"]]
+    _tg[:, arm_ids] = torch.tensor(R0["init_arm_target"], dtype=torch.float32, device=DEV)[
+      :, [_nm.index(n) for n in ACT["arm_joint_names"]]]
+  _tg[:, hand_ids] = g_open
+  robot.set_joint_position_target(_tg)
+  _ns = int(round(args.presettle / TIM["physics_dt"]))
+  for _k in range(_ns):
+    scene.write_data_to_sim()
+    sim.step(render=(_k == _ns - 1))
+    scene.update(TIM["physics_dt"])
 # controller state (as on the robot)
 arm_cmd = robot.data.joint_pos[:, arm_ids] + enc_bias[:, arm_ids]  # rate limiter starts at the encoder reading
 gc = -torch.ones(N, 1, device=DEV)
 last_act = torch.zeros(N, 10, device=DEV)
 prev_target = default - enc_bias
+if args.start_arm_from_encoder:
+  prev_target[:, arm_ids] = arm_cmd - enc_bias[:, arm_ids]
 lag = torch.randint(delay_lo, delay_hi + 1, (N,), device=DEV) if not args.no_delay else torch.zeros(N, dtype=torch.long, device=DEV)
 dump = {"obs": [], "action": []}
 stream.reset(ids)
@@ -554,6 +656,16 @@ cube_seen_frames = torch.zeros(N, device=DEV)
 n_frames = 0
 vel_stats = []
 frames = {e: [] for e in range(min(args.video, N))}
+if args.trace:
+  HCS = [scene[f"hc_{_n}"] for _n in HC_LINKS]
+  TRC = {k_: [] for k_ in ("obs", "obj_pos", "obj_quat", "d_g", "hand_force", "hand_q", "hand_tgt", "tips", "root_pos",
+                           "alive")}
+  sys.path.insert(0, str(ROOT / "scripts/vla/q24"))
+  import q32_shape as QS  # noqa: E402  Step 32A: shape features from the robot's own RGB-D mask (offline study)
+  TRC["shape"], TRC["shape_cap"] = [], []
+  shp_now, shp_cap = None, False
+  tip_ids = [robot.body_names.index(n_) for n_ in ("right_hand_thumb_2_link", "right_hand_index_1_link",
+                                                    "right_hand_middle_1_link", "right_wrist_yaw_link")]
 
 with torch.inference_mode():
   for step in range(T):
@@ -575,6 +687,8 @@ with torch.inference_mode():
       cube_seen_ever |= m_cube.sum((1, 2)) >= PER["min_pixels"]
       cube_seen_frames += (m_cube.sum((1, 2)) >= PER["min_pixels"]).float()
       n_frames += 1
+      if args.trace:  # offline study only: the same depth / mask / waist encoders the estimate below uses
+        shp_now, shp_cap = QS.shape_feats(depth, m_cube, rays, wq, band=PER["cube_band"]), True
       raw = []
       for msk, band in ((m_cube, PER["cube_band"]), (m_plate, PER["plate_band"])):
         c_opt, _, valid = P.masked_centroid_optical(depth, msk, rays, PER["min_pixels"], band=band)
@@ -623,6 +737,10 @@ with torch.inference_mode():
     a = policy(obs)
     if args.hold:
       a = torch.cat([(arm_cmd - arm_off) / arm_scale, -torch.ones(N, 1, device=DEV)], -1)
+    if REPLAY is not None and UNTIL is not None:  # Step 35C (opt-in): replay before the switch step, policy after
+      a = torch.where((step < UNTIL)[:, None], REPLAY[min(step, REPLAY.shape[0] - 1)], a)
+    elif REPLAY is not None:  # Step 35B (opt-in): open-loop replay of recorded raw actions
+      a = REPLAY[min(step, REPLAY.shape[0] - 1)].clone()
     if args.dump:
       dump["obs"].append(obs.cpu().numpy().copy())
       dump["action"].append(a.cpu().numpy().copy())
@@ -630,7 +748,10 @@ with torch.inference_mode():
     desired = arm_off + arm_scale * a[:, :9]
     arm_cmd = arm_cmd + (desired - arm_cmd).clamp(-arm_step, arm_step)
     g = a[:, 9:10].clamp(-1, 1)
-    gc = gc + (g - gc).clamp(-g_step, g_step)
+    if ASYM:
+      gc = gc + torch.minimum(torch.maximum(g - gc, torch.full_like(gc, -g_opn)), torch.full_like(gc, g_close))
+    else:
+      gc = gc + (g - gc).clamp(-g_step, g_step)
     hand_t = g_open + (gc + 1) * 0.5 * (g_closed - g_open)
     target = default.clone()
     target[:, arm_ids] = arm_cmd
@@ -688,6 +809,21 @@ with torch.inference_mode():
     ever["dropped"] |= alive & dropped
     if step == T - 1:
       final_succ = alive & succ
+    if args.trace:  # simulator state, recorded after use; never read by the controller
+      TRC["obs"].append(obs.cpu().numpy().copy())
+      TRC["obj_pos"].append((cw - origins).cpu().numpy())
+      TRC["obj_quat"].append(cube.data.root_quat_w.cpu().numpy())
+      TRC["d_g"].append(d_g.cpu().numpy())
+      TRC["hand_force"].append(torch.stack([torch.norm(c_.data.force_matrix_w[:, 0, 0], dim=-1) for c_ in HCS], 1)
+                               .cpu().numpy())
+      TRC["hand_q"].append(d.joint_pos[:, hand_ids].cpu().numpy())
+      TRC["hand_tgt"].append((target[:, hand_ids] + enc_bias[:, hand_ids]).cpu().numpy())
+      TRC["tips"].append((d.body_pos_w[:, tip_ids] - origins[:, None]).cpu().numpy())
+      TRC["root_pos"].append((d.root_pos_w - origins).cpu().numpy())
+      TRC["alive"].append(alive.cpu().numpy())
+      TRC["shape"].append(shp_now.cpu().numpy() if shp_cap else np.full((N, QS.F), np.nan, np.float32))
+      TRC["shape_cap"].append(shp_cap)
+      shp_cap = False
     alive &= ~(fell | dropped)
     if args.push_level > 0:  # world: person / stick pushing the cube (Isaac has no contact sensor here: the hand
       # within 5 cm of the cube counts as touching it)
@@ -721,8 +857,15 @@ with torch.inference_mode():
 
 if args.dump:
   np.savez(args.dump, obs=np.stack(dump["obs"], 1), action=np.stack(dump["action"], 1))
+if args.trace:
+  np.savez_compressed(args.trace, **{k_: np.stack(v_) for k_, v_ in TRC.items()},
+                      contact_bodies=np.array(HC_LINKS), table_h=h.cpu().numpy(), half_h=ch, shape_state_offset=-1,
+                      success_ever=ever["success"].cpu().numpy(), kept=final_succ.cpu().numpy(),
+                      carried_ever=ever["grasp_lift"].cpu().numpy(), fell=ever["fell"].cpu().numpy())
 res = {k_: float(v.float().mean()) for k_, v in ever.items()}
 res["success_at_end"] = float(final_succ.float().mean())
+if args.start_arm_from_encoder:
+  res["start_arm_from_encoder"] = True
 ts = t_succ[~torch.isnan(t_succ)]
 res["time_to_success_s_median"] = float(ts.median()) if len(ts) else None
 e = torch.cat(est_err) if est_err else torch.zeros(1)
@@ -770,6 +913,12 @@ if args.push_level > 0:
                  "success_if_pushed": float(ever["success"][mv].float().mean()) if mv.any() else None}
 res.update(hold=args.hold, num_envs=N, noise=args.noise, simulator="Isaac Sim (PhysX)", export=str(EXP),
            seed=args.seed, camera_timing="shared_rgbd")
+if ASYM:
+  res.update(grasp_close_rate=args.grasp_close_rate, grasp_open_rate=args.grasp_open_rate)
+if REPLAY is not None:
+  res.update(replay=args.replay)
+if UNTIL is not None:
+  res.update(replay_switch=True)
 print("RESULT " + json.dumps(res))
 name = args.name or f"isaac_{'noise' if args.noise else 'clean'}"
 out = ROOT / "output/isaac"
