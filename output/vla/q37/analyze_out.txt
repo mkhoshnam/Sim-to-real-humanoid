@@ -1,0 +1,40 @@
+| c13 − base | D_rep = full − replay | | | +1.2 [-3.3, +5.5] |
+| slow − base | full | +0.1 [-3.3, +3.6] | +0.5 [-2.5, +3.5] | -0.3 [-4.8, +4.1] |
+| slow − base | replay | -17.6 [-21.4, -13.9] | -21.3 [-24.9, -17.8] | +3.7 [+0.6, +6.8] |
+| slow − base | D_rep = full − replay | | | -4.1 [-8.7, +0.6] |
+| c13 − o07 | full | -2.5 [-5.5, +0.4] | -2.9 [-5.7, -0.1] | +0.4 [-3.6, +4.3] |
+| c13 − o07 | replay | -6.1 [-8.2, -4.0] | -6.4 [-8.5, -4.2] | +0.3 [-2.3, +3.0] |
+| c13 − o07 | D_rep = full − replay | | | +0.1 [-4.3, +4.6] |
+
+## Registered hypotheses (common stable finish)
+
+- H1: not confirmed — C_dec_full_v19c -2.5 [-6.1, +1.0]
+- H2: not evaluated (H1 failed) — signed_D_rep_v19c +2.9 [-1.3, +7.1]
+- H3: PASS — C_dec_full_v17b -7.9 [-11.5, -4.2]; D_rep_v17b -6.4 [-10.6, -2.1]
+- H4_v17b: not confirmed — C_slow_full -2.6 [-6.6, +1.6]; D_rep_slow -11.0 [-14.9, -6.9]
+- H4_v19c: PASS — C_slow_full -4.8 [-8.6, -1.0]; D_rep_slow -10.2 [-13.8, -6.5]
+
+## Registered predictor comparison (Step 38, descriptive; stable finish)
+
+| policy | contrast | truth C(full) | sensitive | flip | P1 replay C | P2 MuJoCo gap | P3 Isaac gap | P4 probe C | truth w/o probe |
+|---|---|---|---|---|---|---|---|---|---|
+| v17b | o07-base | +3.8 [+0.8, +6.7] | yes | yes | +6.9 [+5.1, +8.8] * | +1.5 [-0.9, +4.0] | +4.7 [+2.2, +7.2] * | +6.2 [+0.2, +12.3] * | +3.0 [-0.6, +6.6] |
+| v17b | c13-base | -4.1 [-7.6, -0.4] | yes | yes | +5.5 [+3.3, +7.7] * | +0.7 [-2.2, +3.5] | +10.3 [+7.4, +13.1] * | -6.1 [-12.3, +0.4] | -3.6 [-7.8, +0.7] |
+| v17b | slow-base | -2.6 [-6.6, +1.6] | no | no | +8.4 [+6.3, +10.5] * | +23.0 [+20.2, +25.9] * | +34.0 [+30.8, +37.5] * | +1.2 [-5.1, +7.2] | -2.6 [-7.2, +2.1] |
+| v17b | c13-o07 | -7.9 [-11.5, -4.2] | yes | yes | -1.5 [-3.6, +0.6] | -0.8 [-4.2, +2.4] | +5.6 [+2.3, +8.8] * | -12.3 [-19.3, -5.1] * | -6.6 [-10.8, -2.4] * |
+| v19c | o07-base | -1.1 [-4.3, +2.0] | no | no | +5.4 [+3.5, +7.4] * | -0.1 [-2.7, +2.3] | +6.4 [+4.0, +8.9] * | -2.3 [-8.8, +3.9] | -1.0 [-4.7, +2.6] |
+| v19c | c13-base | -3.7 [-7.3, -0.0] | yes | yes | +5.8 [+3.5, +8.0] * | -0.1 [-3.1, +2.8] | +9.3 [+6.3, +12.3] * | -2.7 [-9.4, +4.1] | -3.7 [-8.0, +0.4] |
+| v19c | slow-base | -4.8 [-8.6, -1.0] | yes | no | +5.4 [+3.1, +7.7] * | +28.1 [+25.2, +31.0] * | +38.2 [+35.3, +41.3] * | -5.1 [-11.7, +1.6] | -4.4 [-8.9, +0.1] |
+| v19c | c13-o07 | -2.5 [-6.1, +1.0] | no | no | +0.3 [-1.8, +2.4] | +0.0 [-3.0, +3.0] | +2.9 [-0.1, +6.0] | -0.4 [-6.8, +6.1] | -2.7 [-6.9, +1.5] |
+
+(* = flagged: |score| ≥ 3 pp and 95% interval excluding 0)
+
+| predictor | flag agreement (of 8) | decision flips caught | sign agreement on sensitive items | Spearman |abs| | meets answer rule |
+|---|---|---|---|---|---|
+| P1 replay, both engines | 5 | 3 / 4 | 2 / 5 | -0.14 | no |
+| P2 MuJoCo-only feedback gap | 3 | 0 / 4 | 3 / 5 | +0.52 | no |
+| P3 Isaac-only feedback gap | 6 | 4 / 4 | 1 / 5 | +0.26 | no |
+| P4 closed-loop probe, both engines, 1/4 budget | 7 | 2 / 4 | 1 / 1 | +0.69 | no |
+
+Registered answer rule: **needs closed-loop evaluation in both engines**.
+
