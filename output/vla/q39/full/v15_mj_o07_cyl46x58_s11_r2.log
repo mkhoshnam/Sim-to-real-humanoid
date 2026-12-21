@@ -1,0 +1,256 @@
+CMD: uv run python scripts/vla/q24/mj_grasp_q31b.py --run logs/rsl_rl/g1_pick_place/2026-12-11_14-03-05_v15_bodysafe --checkpoint model_4799.pt --object cyl:0.046x0.058 --num_envs 128 --seed 11 --speed 0.75 --close_rate 1.0 --open_rate 0.7 --no_finger_offset --plain_hold --obj_inertia --out output/vla/q39/full/v15_mj_o07_cyl46x58_s11_r2
+warning: `VIRTUAL_ENV=/raid/home/than/Mohammad/.venvs/libero_vla` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+/raid/home/than/Mohammad/pick_place/.venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/raid/home/than/Mohammad/pick_place/.venv/lib/python3.12/site-packages/mujoco_warp/_src/io.py:713: UserWarning: MULTICCD is enabled, but the scene contains CCD pairs without multicontact support: [('CAPSULE', 'CYLINDER'), ('CYLINDER', 'BOX')]. At most 1 contact will be generated for these pairs.
+  warnings.warn(
+Setting seed: 11
+Warp 1.20.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA A40" (44 GiB, sm_86, mempool enabled)
+   Kernel cache:
+     /raid/home/than/.cache/warp/1.20.0
+Module mujoco_warp._src.smooth dc1b382 load on device 'cuda:0' took 1.93 ms  (cached)
+Module _nxn_broadphase__locals__kernel_74dc4ffa 74dc4ff load on device 'cuda:0' took 2.28 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_384cf63c 384cf63 load on device 'cuda:0' took 0.85 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_384cf63c ba3b86c load on device 'cuda:0' took 0.86 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_be4c4f94 be4c4f9 load on device 'cuda:0' took 0.88 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_be4c4f94 dfc2d63 load on device 'cuda:0' took 0.85 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_7b8e80f9 7b8e80f load on device 'cuda:0' took 1.05 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_7b8e80f9 e850d6c load on device 'cuda:0' took 1.21 ms  (cached)
+Module _primitive_narrowphase__locals__primitive_narrowphase_d0abb2fe d0abb2f load on device 'cuda:0' took 1.38 ms  (cached)
+Module mujoco_warp._src.constraint 2b38585 load on device 'cuda:0' took 0.79 ms  (cached)
+Module _friction_dof__locals__kernel_60f44a74 60f44a7 load on device 'cuda:0' took 2.09 ms  (cached)
+Module _limit_slide_hinge__locals__kernel_aa5dae0f aa5dae0 load on device 'cuda:0' took 2.61 ms  (cached)
+Module _efc_contact_init__locals__kernel_4a9686d8 4a9686d load on device 'cuda:0' took 0.80 ms  (cached)
+Module _efc_contact_jac_sparse__locals__kernel_1dfc47db 1dfc47d load on device 'cuda:0' took 2.52 ms  (cached)
+Module _efc_contact_update__locals__kernel_ff214906 ff21490 load on device 'cuda:0' took 2.24 ms  (cached)
+Module mujoco_warp._src.sensor 641949e load on device 'cuda:0' took 2.78 ms  (cached)
+Module mujoco_warp._src.forward 2fee11a load on device 'cuda:0' took 2.79 ms  (cached)
+Module mujoco_warp._src.passive 25eeb32 load on device 'cuda:0' took 1.75 ms  (cached)
+Module mujoco_warp._src.forward 9a3393a load on device 'cuda:0' took 1.15 ms  (cached)
+Module _qfrc_smooth__locals__kernel_40533145 4053314 load on device 'cuda:0' took 0.81 ms  (cached)
+Module mujoco_warp._src.support 8bc0e8f load on device 'cuda:0' took 0.77 ms  (cached)
+Module _small_cholesky_factorize_solve_block__locals__kernel_3b4bd0ed 0569985 load on device 'cuda:0' took 0.83 ms  (cached)
+Module _tile_cholesky_factorize_solve_block__locals__kernel_4a2b7f20 208f979 load on device 'cuda:0' took 2.78 ms  (cached)
+Module _solve_init_dof__locals__kernel_246d9ae5 246d9ae load on device 'cuda:0' took 2.69 ms  (cached)
+Module mujoco_warp._src.solver f142b2a load on device 'cuda:0' took 1.24 ms  (cached)
+Module _solve_init_jaref_kernel__locals__kernel_55aa891a 55aa891 load on device 'cuda:0' took 2.60 ms  (cached)
+Module mul_m_kernel__locals___mul_m_69bcea90 69bcea9 load on device 'cuda:0' took 0.81 ms  (cached)
+Module _update_constraint_efc__locals__kernel_cdedd167 cdedd16 load on device 'cuda:0' took 2.17 ms  (cached)
+Module _update_constraint_init_qfrc_constraint_sparse__locals__kernel_225c1aec 225c1ae load on device 'cuda:0' took 0.75 ms  (cached)
+Module _update_gradient_zero_grad_dot__locals__kernel_0f3c911a 0f3c911 load on device 'cuda:0' took 0.77 ms  (cached)
+Module _update_gradient_grad__locals__kernel_3acc6950 3acc695 load on device 'cuda:0' took 0.69 ms  (cached)
+Module _update_gradient_init_h_sparse__locals__kernel_e6d9e4e3 e6d9e4e load on device 'cuda:0' took 0.79 ms  (cached)
+Module _JTDAJ_sparse__locals__kernel_0c5295ee 0c5295e load on device 'cuda:0' took 1.79 ms  (cached)
+Module _JTDAJ_sparse__locals__kernel_0c5295ee 0f76fcf load on device 'cuda:0' took 1.71 ms  (cached)
+Module _update_gradient_cholesky_blocked__locals__kernel_aadfa100 3bf833c load on device 'cuda:0' took 2.54 ms  (cached)
+Module _linesearch_jv_fused_kernel__locals__kernel_7cdf4249 7cdf424 load on device 'cuda:0' took 2.20 ms  (cached)
+Module _linesearch_iterative_kernel__locals__kernel_7cbf49ae aa59d18 load on device 'cuda:0' took 2.48 ms  (cached)
+Module _update_constraint_efc__locals__kernel_084fc452 084fc45 load on device 'cuda:0' took 0.77 ms  (cached)
+Module _update_gradient_zero_grad_dot__locals__kernel_65198cf9 65198cf load on device 'cuda:0' took 2.01 ms  (cached)
+Module _update_gradient_grad__locals__kernel_42e0450c 42e0450 load on device 'cuda:0' took 1.38 ms  (cached)
+Module _update_gradient_h_incremental_sparse__locals__kernel_50d52351 50d5235 load on device 'cuda:0' took 1.57 ms  (cached)
+Module _update_gradient_cholesky_blocked_skip_unchanged__locals__kernel_04a4d660 0130e67 load on device 'cuda:0' took 3.14 ms  (cached)
+Module _contact_sort__locals__contact_sort_2ee1332a 8bfb904 load on device 'cuda:0' took 2.57 ms  (cached)
+Module mujoco_warp._src.derivative 5fb07bb load on device 'cuda:0' took 0.73 ms  (cached)
+Module _next_time_builder__locals___next_time_6d2a2654 6d2a265 load on device 'cuda:0' took 0.73 ms  (cached)
+Module reset_data__locals__reset_xfrc_applied_a6ffec33 a6ffec3 load on device 'cuda:0' took 0.68 ms  (cached)
+Module reset_data__locals__reset_M_976c4b5e 976c4b5 load on device 'cuda:0' took 0.57 ms  (cached)
+Module reset_data__locals__reset_mocap_cfa5b7b4 cfa5b7b load on device 'cuda:0' took 0.74 ms  (cached)
+Module reset_data__locals__reset_contact_f166f9e1 f166f9e load on device 'cuda:0' took 0.65 ms  (cached)
+Module reset_data__locals__reset_sleep_08997d5f 08997d5 load on device 'cuda:0' took 0.65 ms  (cached)
+Module reset_data__locals__reset_nworld_9aa3e2d4 9aa3e2d load on device 'cuda:0' took 0.68 ms  (cached)
+Module mujoco_warp._src.render_util 2f7b90b load on device 'cuda:0' took 0.98 ms  (cached)
+Module mujoco_warp._src.io 50d04a6 load on device 'cuda:0' took 1.82 ms  (cached)
+Module mujoco_warp._src.bvh ffa3999 load on device 'cuda:0' took 0.80 ms  (cached)
+Module render__locals___render_megakernel_a0871285 9d9f23a load on device 'cuda:0' took 1.42 ms  (cached)
+Module mjlab.sensor.sensor_context 0846a4e load on device 'cuda:0' took 1.61 ms  (cached)
+
++---------------------------------+
+|         Base Environment        |
++------------------------+--------+
+| Property               | Value  |
++------------------------+--------+
+| Number of environments | 128    |
+| Environment device     | cuda:0 |
+| Environment seed       | 11     |
+| Physics step-size      | 0.002  |
+| Environment step-size  | 0.02   |
++------------------------+--------+
+
+[INFO] <EventManager> contains 3 active terms.
++-------------------------------------+
+| Active Event Terms in Mode: 'reset' |
++--------+----------------------------+
+| Index  | Name                       |
++--------+----------------------------+
+|   0    | reset_robot_base           |
+|   1    | reset_robot_joints         |
+|   2    | reset_arm_start            |
+|   3    | reset_layout               |
+|   4    | color_cube                 |
+|   5    | color_plate                |
+|   6    | color_table                |
+|   7    | color_robot                |
+|   8    | lighting                   |
+|   9    | reset_pusher               |
+|   10   | pusher_color               |
++--------+----------------------------+
++------------------------------------+
+| Active Event Terms in Mode: 'step' |
++-----------+------------------------+
+|   Index   | Name                   |
++-----------+------------------------+
+|     0     | cube_pusher            |
++-----------+------------------------+
++---------------------------------------+
+| Active Event Terms in Mode: 'startup' |
++-----------+---------------------------+
+|   Index   | Name                      |
++-----------+---------------------------+
+|     0     | object_shapes             |
++-----------+---------------------------+
++-----------------------------+
+| Domain Randomization Fields |
++--------+--------------------+
+| Index  | Field Name         |
++--------+--------------------+
+|   0    | geom_rgba          |
+|   1    | light_dir          |
+|   2    | light_diffuse      |
+|   3    | light_specular     |
+|   4    | geom_size          |
+|   5    | geom_rbound        |
+|   6    | geom_aabb          |
++--------+--------------------+
+
+Module repeat_array_kernel_a974a23f a3e36ff load on device 'cuda:0' took 2.84 ms  (cached)
+Module repeat_array_kernel_a974a23f b04ef58 load on device 'cuda:0' took 1.38 ms  (cached)
+Module repeat_array_kernel_a974a23f be1cca7 load on device 'cuda:0' took 1.40 ms  (cached)
+Module _nxn_broadphase__locals__kernel_c7ccffd0 c7ccffd load on device 'cuda:0' took 3.70 ms  (cached)
+[INFO] <NullCommandManager> (inactive)
+[INFO] <ActionManager> contains 3 active terms.
++---------------------------------+
+| Active Action Terms (shape: 10) |
++--------+--------+---------------+
+| Index  | Name   |     Dimension |
++--------+--------+---------------+
+|   0    | arm    |             9 |
+|   1    | grasp  |             1 |
+|   2    | hold   |             0 |
++--------+--------+---------------+
+
+[INFO] <ObservationManager> contains 2 groups.
++-----------------------------------------------------------+
+| Active Observation Terms in Group: 'actor' (shape: (63,)) |
++--------------+----------------------------+---------------+
+|    Index     | Name                       |     Shape     |
++--------------+----------------------------+---------------+
+|      0       | joint_pos                  |     (17,)     |
+|      1       | joint_vel                  |     (17,)     |
+|      2       | imu                        |      (6,)     |
+|      3       | last_action                |     (10,)     |
+|      4       | objects                    |     (13,)     |
++--------------+----------------------------+---------------+
++------------------------------------------------------------+
+| Active Observation Terms in Group: 'critic' (shape: (71,)) |
++--------------+-----------------------------+---------------+
+|    Index     | Name                        |     Shape     |
++--------------+-----------------------------+---------------+
+|      0       | joint_pos                   |     (17,)     |
+|      1       | joint_vel                   |     (17,)     |
+|      2       | imu_gyro                    |      (3,)     |
+|      3       | imu_gravity                 |      (3,)     |
+|      4       | priv                        |     (26,)     |
+|      5       | push                        |      (5,)     |
++--------------+-----------------------------+---------------+
+
+[INFO] <TerminationManager> contains 4 active terms.
++---------------------------------+
+|     Active Termination Terms    |
++-------+--------------+----------+
+| Index | Name         | Time Out |
++-------+--------------+----------+
+|   0   | time_out     |   True   |
+|   1   | robot_fell   |  False   |
+|   2   | cube_dropped |  False   |
+|   3   | nan          |  False   |
++-------+--------------+----------+
+
+[INFO] <RewardManager> contains 19 active terms.
++-------------------------------------+
+|         Active Reward Terms         |
++-------+--------------------+--------+
+| Index | Name               | Weight |
++-------+--------------------+--------+
+|   0   | reach              |    1.0 |
+|   1   | reach_fine         |    1.0 |
+|   2   | grasp              |    1.0 |
+|   3   | lift               |    3.0 |
+|   4   | transport          |    3.0 |
+|   5   | transport_fine     |    3.0 |
+|   6   | lower              |    3.0 |
+|   7   | release            |    3.0 |
+|   8   | success            |   12.0 |
+|   9   | action_rate        |   -0.1 |
+|   10  | joint_vel          |  -0.01 |
+|   11  | joint_speed_excess |   -1.0 |
+|   12  | joint_limits       |   -5.0 |
+|   13  | pelvis_tilt        |  -30.0 |
+|   14  | arm_table          |   -0.5 |
+|   15  | arm_body           |   -1.0 |
+|   16  | torque_sat         |  -20.0 |
+|   17  | plate_shift        |   -5.0 |
+|   18  | terminated         |  -50.0 |
++-------+--------------------+--------+
+
+[INFO] <CurriculumManager> contains 1 active terms.
++-------------------------+
+| Active Curriculum Terms |
++-------------+-----------+
+|    Index    | Name      |
++-------------+-----------+
+|      0      | push      |
++-------------+-----------+
+
+[INFO] <NullMetricsManager> (inactive)
+[INFO] <NullRecorderManager> (inactive)
+Module _small_cholesky_factorize_block__locals__kernel_9c6c9095 5e10aa4 load on device 'cuda:0' took 2.14 ms  (cached)
+Module _tile_cholesky_factorize_block__locals__kernel_88b4893d 9a08227 load on device 'cuda:0' took 3.20 ms  (cached)
+Module _small_cholesky_solve_block__locals__kernel_fbf43032 bc87c62 load on device 'cuda:0' took 2.27 ms  (cached)
+Module _tile_cholesky_solve_block__locals__kernel_197c9eff 231a0ca load on device 'cuda:0' took 2.49 ms  (cached)
+OBJ_INERTIA {"body": 47, "mass": 0.101, "old": [4.1671915823826566e-05, 4.1671915823826566e-05, 4.1671166400192305e-05], "new": [4.167091666666667e-05, 4.167091666666667e-05, 2.67145e-05], "read_back": [4.1670915379654616e-05, 4.1670915379654616e-05, 2.671450056368485e-05], "warp_read_back": [4.1670915379654616e-05, 4.1670915379654616e-05, 2.671450056368485e-05]}
+--------------------------------------------------------------------------------
+Resolved observation sets: 
+	 actor :  ('actor',)
+	 critic :  ('actor', 'critic')
+--------------------------------------------------------------------------------
+Actor Model: MLPModel(
+  (obs_normalizer): EmpiricalNormalization()
+  (distribution): GaussianDistribution()
+  (mlp): MLP(
+    (0): Linear(in_features=63, out_features=512, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=512, out_features=256, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=256, out_features=128, bias=True)
+    (5): ELU(alpha=1.0)
+    (6): Linear(in_features=128, out_features=10, bias=True)
+  )
+)
+Critic Model: MLPModel(
+  (obs_normalizer): EmpiricalNormalization()
+  (mlp): MLP(
+    (0): Linear(in_features=134, out_features=512, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=512, out_features=256, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=256, out_features=128, bias=True)
+    (5): ELU(alpha=1.0)
+    (6): Linear(in_features=128, out_features=1, bias=True)
+  )
+)
+RESULT {"engine": "mujoco", "run": "logs/rsl_rl/g1_pick_place/2026-12-11_14-03-05_v15_bodysafe", "checkpoint": "model_4799.pt", "object": "cyl:0.046x0.058", "seed": 11, "num_envs": 128, "latency": 2, "frame_period": 2, "speed": 0.75, "grasp_rate": 1.0, "close_gate": 0.0, "obj_jitter_mm": 0.0, "jitter_seed": 0, "no_finger_offset": true, "plain_hold": true, "obj_inertia": {"body": 47, "mass": 0.101, "old": [4.1671915823826566e-05, 4.1671915823826566e-05, 4.1671166400192305e-05], "new": [4.167091666666667e-05, 4.167091666666667e-05, 2.67145e-05], "read_back": [4.1670915379654616e-05, 4.1670915379654616e-05, 2.671450056368485e-05], "warp_read_back": [4.1670915379654616e-05, 4.1670915379654616e-05, 2.671450056368485e-05]}, "close_rate": 1.0, "open_rate": 0.7, "success_ever": 43, "kept": 15, "carried_ever": 79, "fell": 1}
