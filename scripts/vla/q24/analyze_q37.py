@@ -5,7 +5,12 @@ For policy p, mode m, engine e, contrast a - b: E = rate(a) - rate(b) per layout
 weight). C = E_MuJoCo - E_Isaac; D_rep = C(full) - C(replay). Paired layout bootstrap, seed-stratified (seed 9 first),
 seeds weighted equally, 10,000 draws, numpy.random.default_rng(3700). Primary outcome: common stable finish.
 
-Usage: .venv/bin/python -B scripts/vla/q24/analyze_q37.py [--boot 10000]  ->  output/vla/q37/report/report.md, summary.json
+Usage: .venv/bin/python -B scripts/vla/q24/analyze_q37.py [--boot 10000]  ->  output/vla/q37/report_corrected/
+       add --p4_ref as_run to reproduce the archived as-run report (output/vla/q37/report/).
+
+Dec 21 correction (independent review, NOTES #review-37-dec21): the as-run predictor table scored P4 agreement against the
+reference without the probe but took its flips from the full data. The default (--p4_ref consistent) uses the reference
+without the probe for every P4 metric (predictor_scoring.score) and adds an exploratory probe-rotation check.
 """
 import argparse
 import json
@@ -21,11 +26,13 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--boot", type=int, default=10000)
 ap.add_argument("--q", default=str(ROOT / "output/vla/q37"))
 ap.add_argument("--out", default=None)
+ap.add_argument("--p4_ref", choices=("consistent", "as_run"), default="consistent")
 args = ap.parse_args()
 _argv = sys.argv
 sys.argv = [sys.argv[0]]
 import analyze_q34 as Q4  # noqa: E402
 import analyze_q35a as A5  # noqa: E402
+import predictor_scoring as PS  # noqa: E402
 sys.argv = _argv
 
 Q = Path(args.q)
@@ -71,7 +78,7 @@ def cmd_ok(log, p, e, c):
 
 
 def main():
-  OUT = Path(args.out or Q / "report")
+  OUT = Path(args.out or Q / ("report" if args.p4_ref == "as_run" else "report_corrected"))
   OUT.mkdir(parents=True, exist_ok=True)
   # Y[p][mode][e][c][sd][src][obj][k] -> (N,) mean over runs
   Y, missing, valid_h, valid_a, rates, bad_cmd, layout = {}, [], {}, {}, {}, [], {}
@@ -232,6 +239,15 @@ def main():
   def Csub(p, a, b, sd, runs):
     return (lr(p, "mj", a, sd, runs) - lr(p, "mj", b, sd, runs)) - (lr(p, "is", a, sd, runs) - lr(p, "is", b, sd, runs))
 
+  def ref_runs(p, a, b, runs_by_seed):
+    """Reference from the given runs per seed, seeds weighted equally (as the registered T4 for seed 9 run 1)."""
+    sds = list(runs_by_seed)
+    v = [Csub(p, a, b, sd, runs_by_seed[sd]) for sd in sds]
+    em = [(lr(p, e, a, sd, runs_by_seed[sd]) - lr(p, e, b, sd, runs_by_seed[sd])).mean() for e in ENGS for sd in sds]
+    c = (float(np.mean([x.mean() for x in v])),
+         [float(x) for x in np.percentile(np.mean([x[Bs[sd]].mean(1) for x, sd in zip(v, sds)], 0), [2.5, 97.5])])
+    return dict(C=c, E_mj=float(np.mean(em[:len(sds)])), E_is=float(np.mean(em[len(sds):])))
+
   rows = []
   for p, ab in items:
     a, b = ab.split("-")
@@ -247,8 +263,11 @@ def main():
     v10 = Csub(p, a, b, 10, [1, 2])
     T4 = (float(np.mean([v9.mean(), v10.mean()])),
           [float(x) for x in np.percentile(np.mean([v9[Bs[9]].mean(1), v10[Bs[10]].mean(1)], 0), [2.5, 97.5])])
+    r4 = ref_runs(p, a, b, {9: [2], 10: [1, 2]})
+    assert np.isclose(r4["C"][0], T4[0]) and np.allclose(r4["C"][1], T4[1])
     rows.append(dict(policy=p, contrast=ab, T=full_c, sensitive=sens, flip=flip, P1=P1, P2=P2, P3=P3, P4=P4, T4=T4,
-                     sensitive_T4=flag(T4)))
+                     sensitive_T4=flag(T4), flip_T4=PS.is_flip(r4), ref_T4=r4,
+                     ref_full=dict(C=full_c, E_mj=float(T["E_mj"][0]), E_is=float(T["E_is"][0]))))
   S["predictors"]["items"] = rows
   L += ["## Registered predictor comparison (Step 38, descriptive; stable finish)", "",
         "| policy | contrast | truth C(full) | sensitive | flip | P1 replay C | P2 MuJoCo gap | P3 Isaac gap | P4 probe C | "
@@ -259,25 +278,12 @@ def main():
                                                             for q in ("P1", "P2", "P3", "P4", "T4")) + " |")
   L += ["", "(* = flagged: |score| ≥ 3 pp and 95% interval excluding 0)", ""]
 
-  def spearman(x, y):
-    from scipy.stats import rankdata  # average ranks for ties
-    rx, ry = rankdata(x), rankdata(y)
-    return float(np.corrcoef(rx, ry)[0, 1]) if np.std(rx) > 0 and np.std(ry) > 0 else float("nan")
-
   summ = {}
-  for q in ("P1", "P2", "P3", "P4"):
-    tk = "sensitive_T4" if q == "P4" else "sensitive"
-    tv = "T4" if q == "P4" else "T"
-    agree = sum(flag(r[q]) == r[tk] for r in rows)
-    flips = [r for r in rows if r["flip"]]
-    caught = sum(flag(r[q]) for r in flips)
-    sens = [r for r in rows if r[tk]]
-    sign_ok = sum(np.sign(r[q][0]) == np.sign(r[tv][0]) for r in sens)
-    rho = spearman([abs(r[q][0]) for r in rows], [abs(r[tv][0]) for r in rows])
-    rule = bool(agree >= 7 and caught == len(flips))
-    summ[q] = dict(flag_agreement=int(agree), flips_caught=int(caught), flips=len(flips), sign_ok=int(sign_ok),
-                   sensitive=len(sens), spearman=rho, meets_answer_rule=rule)
+  for q in ("P1", "P2", "P3"):
+    summ[q] = PS.score(rows, q, "ref_full")
+  summ["P4"] = PS.score(rows, "P4", "ref_T4", flip_ref="ref_full" if args.p4_ref == "as_run" else None)
   S["predictors"]["summary"] = summ
+  S["predictors"]["p4_ref"] = args.p4_ref
   names = {"P1": "replay, both engines", "P2": "MuJoCo-only feedback gap", "P3": "Isaac-only feedback gap",
            "P4": "closed-loop probe, both engines, 1/4 budget"}
   L += ["| predictor | flag agreement (of 8) | decision flips caught | sign agreement on sensitive items | Spearman |abs| | "
@@ -288,6 +294,33 @@ def main():
   cheap = [q for q in ("P1", "P2", "P3", "P4") if summ[q]["meets_answer_rule"]]
   S["predictors"]["answer"] = "predictable cheaply" if cheap else "needs closed-loop evaluation in both engines"
   L += ["", f"Registered answer rule: **{S['predictors']['answer']}**" + (f" (by {', '.join(cheap)})" if cheap else "") + ".", ""]
+  if args.p4_ref == "consistent":
+    L += ["## Dec 21 correction: P4 scored against one reference", "",
+          "P4 agreement, flips and signs all use the reference recomputed without the probe (seed 9 run 1). The as-run "
+          "report (output/vla/q37/report/) took P4's flips from the full data. P1–P3 are unchanged.", "",
+          "| policy | contrast | reference w/o probe: E MuJoCo | E Isaac | C | sensitive | flip | P4 flagged |",
+          "|---|---|---|---|---|---|---|---|"]
+    for r in rows:
+      r4 = r["ref_T4"]
+      L.append(f"| {r['policy']} | {r['contrast']} | {100 * r4['E_mj']:+.1f} | {100 * r4['E_is']:+.1f} | {f_(r4['C'])} | "
+               f"{'yes' if flag(r4['C']) else 'no'} | {'yes' if r['flip_T4'] else 'no'} | {'yes' if flag(r['P4']) else 'no'} |")
+    # exploratory: every seed/run as the probe; reference = remaining runs (shares layouts) or the other seed only
+    L += ["", "### Exploratory probe rotation (overlapping splits, not independent replications)", "",
+          "| probe | reference = remaining runs: agreement, flips caught | reference = other seed only: agreement, "
+          "flips caught |", "|---|---|---|"]
+    rot = {}
+    for sd0, r0 in ((9, 1), (9, 2), (10, 1), (10, 2)):
+      o_sd = 10 if sd0 == 9 else 9
+      cells = []
+      for name, rbs in (("remaining", {sd0: [3 - r0], o_sd: [1, 2]}), ("other_seed", {o_sd: [1, 2]})):
+        rr = [dict(P=stat(lambda sd: Csub(p, a, b, sd, [r0]), seeds=[sd0]), R=ref_runs(p, a, b, rbs))
+              for p, ab in items for a, b in [ab.split("-")]]
+        sc = PS.score(rr, "P", "R")
+        rot[f"s{sd0}r{r0}/{name}"] = sc
+        cells.append(f"{sc['flag_agreement']}/8, {sc['flips_caught']}/{sc['flips']}" + (" (meets rule)" if sc["meets_answer_rule"] else ""))
+      L.append(f"| seed {sd0} run {r0} | " + " | ".join(cells) + " |")
+    S["predictors"]["probe_rotation"] = rot
+    L.append("")
   (OUT / "report.md").write_text("\n".join(L) + "\n")
   (OUT / "summary.json").write_text(json.dumps(S, indent=1, default=float))
   print("\n".join(L[-40:]))
