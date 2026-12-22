@@ -1,0 +1,69 @@
+CMD: scripts/isaac/run.sh scripts/isaac/run_policy.py --export logs/rsl_rl/g1_pick_place/2026-12-11_14-03-05_v15_bodysafe/export --num_envs 128 --seed 15 --init_from output/vla/q40/full/v17b_mj_base_cyl46x58_s15_r1_init.npz --object cyl:0.046x0.058 --trace output/vla/q40/full/v15_is_co_cyl46x58_s15_r2_trace.npz --no_delay --latency 2 --frame_period 2 --nominal_colors --speed 0.75 --grasp_close_rate 1.3 --grasp_open_rate 0.7 --name q40_v15_is_co_cyl46x58_s15_r2
+Loading user config located at: '/raid/home/than/Mohammad/isaaclab_ws/env_isaaclab/lib/python3.11/site-packages/isaacsim/kit/data/Kit/Isaac-Sim/5.1/user.config.json'
+[Info] [carb] Logging to file: /raid/home/than/Mohammad/isaaclab_ws/env_isaaclab/lib/python3.11/site-packages/isaacsim/kit/logs/Kit/Isaac-Sim/5.1/kit_20261222_172143.log
+2026-12-22T16:21:43Z [317ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-22T16:21:43Z [317ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-22T16:21:43Z [369ms] [Warning] [omni.platforminfo.plugin] failed to open the default display.  Can't verify X Server version.
+2026-12-22T16:21:43Z [375ms] [Warning] [carb.cudainterop.plugin] CUDA_VISIBLE_DEVICES environment variable is set.
+2026-12-22T16:21:43Z [375ms] [Warning] [carb.cudainterop.plugin] Note CUDA device enumeration and Omniverse device enumeration are different.
+2026-12-22T16:21:43Z [375ms] [Warning] [carb.cudainterop.plugin] Setting CUDA_VISIBLE_DEVICES can lead to undesired behavior or crashes.
+2026-12-22T16:21:43Z [640ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-22T16:21:43Z [640ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-22T16:21:44Z [850ms] [Warning] [gpu.foundation.plugin] Skipping NVIDIA GPU due CUDA being in bad state: NVIDIA A40
+2026-12-22T16:21:44Z [850ms] [Warning] [gpu.foundation.plugin] Please restart your system if CUDA is known to work in your system.
+2026-12-22T16:21:44Z [851ms] [Warning] [gpu.foundation.plugin] Skipping NVIDIA GPU due CUDA being in bad state: NVIDIA A40
+2026-12-22T16:21:44Z [851ms] [Warning] [gpu.foundation.plugin] Please restart your system if CUDA is known to work in your system.
+
+|---------------------------------------------------------------------------------------------|
+| Driver Version: 580.95.05     | Graphics API: Vulkan
+|=============================================================================================|
+| GPU | Name                             | Active | LDA | GPU Memory | Vendor-ID | LUID       |
+|     |                                  |        |     |            | Device-ID | UUID       |
+|     |                                  |        |     |            | Bus-ID    |            |
+|---------------------------------------------------------------------------------------------|
+| 0   | NVIDIA A40                       | Yes: 0 |     | 46068   MB | 10de      | 0          |
+|     |                                  |        |     |            | 2235      | 0b0ea61c.. |
+|     |                                  |        |     |            | 3b        |            |
+|---------------------------------------------------------------------------------------------|
+| 1   | NVIDIA A40                       |        |     | 46068   MB | 10de      | 0          |
+|     |                                  |        |     |            | 2235      | 7ccd29aa.. |
+|     |                                  |        |     |            | 61        |            |
+|=============================================================================================|
+| OS: 22.04.5 LTS (Jammy Jellyfish) ubuntu, Version: 22.04.5, Kernel: 5.15.0-160-generic
+| Processor: Intel(R) Xeon(R) Silver 4214R CPU @ 2.40GHz
+| Cores: 24 | Logical Cores: 48
+|---------------------------------------------------------------------------------------------|
+| Total Memory (MB): 256577 | Free Memory: 137706
+| Total Page/Swap (MB): 0 | Free Page/Swap: 0
+|---------------------------------------------------------------------------------------------|
+2026-12-22T16:21:44Z [1,333ms] [Warning] [gpu.foundation.plugin] ECC is enabled on physical device 0
+2026-12-22T16:21:45Z [2,442ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-22T16:21:45Z [2,442ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-22T16:21:45Z [2,470ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-22T16:21:45Z [2,470ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-22T16:21:45Z [2,483ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-22T16:21:45Z [2,483ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-22T16:21:45Z [2,495ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-22T16:21:45Z [2,495ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-22T16:21:45Z [2,497ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-22T16:21:45Z [2,497ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-22T16:21:45Z [2,499ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-22T16:21:45Z [2,499ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-22T16:21:46Z [2,853ms] [Warning] [omni.log] Source: omni.hydra was already registered.
+2026-12-22T16:21:46Z [3,476ms] [Warning] [carb] Acquiring non optional plugin interface which is not listed as dependency: [omni::physx::IPhysxBenchmarks v1.0] (plugin: <default plugin>), by client: omni.physics.physx.plugin. Add it to CARB_PLUGIN_IMPL_DEPS() macro of a client.
+2026-12-22T16:21:46Z [3,510ms] [Warning] [omni.isaac.dynamic_control] omni.isaac.dynamic_control is deprecated as of Isaac Sim 4.5. No action is needed from end-users.
+2026-12-22T16:21:50Z [6,874ms] [Warning] [pxr.Semantics] pxr.Semantics is deprecated - please use Semantics instead
+2026-12-22T16:21:50Z [7,147ms] [Warning] [omni.graph.core.plugin] Found duplicate of category 'Replicator' - was 'Annotators', adding 'Fabric Reader'
+2026-12-22T16:21:50Z [7,147ms] [Warning] [omni.graph.core.plugin] Category 'Replicator' not accepted on node type 'omni.replicator.core.FabricReader' in extension 'omni.replicator.core'
+2026-12-22T16:21:50Z [7,148ms] [Warning] [omni.replicator.core.scripts.extension] No material configuration file, adding configuration to material settings directly.
+2026-12-22T16:21:52Z [9,623ms] [Warning] [omni.kvdb.plugin] Disabling key-value database because another kit process is locking it
+[INFO][AppLauncher]: Using device: cuda:0
+[INFO][AppLauncher]: Loading experience file: /raid/home/than/Mohammad/isaaclab_ws/env_isaaclab/lib/python3.11/site-packages/isaaclab/apps/isaaclab.python.headless.rendering.kit
+
+[36m======================================================================================[0m
+[36m[1m[INFO][IsaacLab]: Logging to file: /tmp/isaaclab/logs/isaaclab_2026-12-22_17-21-57.log[0m
+[36m======================================================================================[0m
+
+[33m17:21:57 [simulation_context.py] WARNING: The `enable_external_forces_every_iteration` parameter in the PhysxCfg is set to False. If you are experiencing noisy velocities, consider enabling this flag. You may need to slightly increase the number of velocity iterations (setting it to 1 or 2 rather than 0), together with this flag, to improve the accuracy of velocity updates.[0m
+hid 1152 site prims (9 sites x 128 envs)
+RESULT {"grasp_lift": 0.578125, "success": 0.4140625, "fell": 0.0, "dropped": 0.4375, "success_loose_pre_v12": 0.453125, "success_at_end": 0.3203125, "time_to_success_s_median": 2.5799999237060547, "mask_pixels_at_start_mean": {"cube": 83.5546875, "plate": 516.171875}, "image_at_start": {"raw_rgb_mean": 149.74981689453125, "raw_rgb_clipped_frac": 0.0}, "gravity_estimate_err_deg": {"mean": 2.503499984741211, "p95": 5.528802394866943}, "light": 500.0, "cube_visibility": {"at_start": 0.8828125, "ever": 1.0, "frac_frames": 0.6258072853088379, "success_if_seen_at_start": 0.4601770043373108, "success_if_not_seen_at_start": 0.06666667014360428}, "stages": {"reached_<4cm": 0.9453125, "reached_<2cm": 0.5546875, "closed_hand_near_cube": 0.9453125, "cube_lifted_>2cm": 0.6640625, "min_hand_cube_dist_median": 0.01922503113746643}, "cube_estimate_err_m": {"mean": 0.02013443596661091, "p95": 0.028971325606107712, "mean_vec_xyz_cm": [-0.6693887114524841, 0.5220380425453186, 1.3744157552719116], "first_step_vec_xyz_cm": [-0.6767572164535522, 0.41892001032829285, 1.0902432203292847]}, "failure_breakdown": {"fell": 0.0, "object_off_table": 0.3828125, "never_seen": 0.0, "not_reached": 0.0, "not_lifted": 0.171875, "lost_in_carry": 0.0078125, "placed_off_centre": 0.0, "not_released": 0.0234375}, "max_tilt_deg_not_fallen": {"p50": 3.0073912143707275, "p95": 4.510982036590576, "max": 8.895828247070312}, "cube_velocity_input": {"at_rest_p50_p90": [0.03653093799948692, 0.10898512601852417], "moving_p50": 0.206775963306427, "zeroed": false}, "hold": false, "num_envs": 128, "noise": false, "simulator": "Isaac Sim (PhysX)", "export": "logs/rsl_rl/g1_pick_place/2026-12-11_14-03-05_v15_bodysafe/export", "seed": 15, "camera_timing": "shared_rgbd", "grasp_close_rate": 1.3, "grasp_open_rate": 0.7}
