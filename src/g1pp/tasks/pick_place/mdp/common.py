@@ -119,6 +119,11 @@ def quantities(env: "ManagerBasedRlEnv") -> TaskQuantities:
   st["carried"] |= grasped & (lift > 0.03)
   # only counts if the cube got there by being carried (pushing/sliding it onto the plate pays nothing)
   on_plate = (d_xy < ph[:, :2].amin(-1) - 0.015) & ((cube_w[:, 2] - place_z).abs() < 0.012) & st["carried"]
+  keep = st.get("keep_orient")  # V20 (opt-in, reward only): placed only if it stands the way it was found
+  if keep is not None:
+    qw = cube.data.root_link_quat_w
+    tilt = torch.acos((1.0 - 2.0 * (qw[:, 1].square() + qw[:, 2].square())).clamp(-1.0, 1.0))
+    on_plate &= (tilt - st["lying"].float() * (torch.pi / 2)).abs() < keep
   released = ~(c_th | c_fi | c_pa) & (d_grasp_cube > 0.05)
   success = on_plate & (d_xy < place_tol) & released & (torch.norm(vel, dim=-1) < 0.05)
   plate_shift = torch.norm(plate_w[:, :2] - st["plate_spawn_w"][:, :2], dim=-1)

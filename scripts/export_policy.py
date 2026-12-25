@@ -23,6 +23,7 @@ import torch
 from mjlab.envs import ManagerBasedRlEnv
 from mjlab.rl import MjlabOnPolicyRunner, RslRlVecEnvWrapper
 
+from g1pp import perception as P
 from g1pp import robot as R
 from g1pp.tasks.pick_place import env_cfg as E
 from g1pp.tasks.pick_place.mdp import scene as S
@@ -37,7 +38,9 @@ run = Path(args.run)
 exp = Path(args.out) if args.out else run / "export"
 exp.mkdir(parents=True, exist_ok=True)
 
-cfg = E.make_env_cfg(num_envs=1, play=True)
+_w = torch.load(str(run / args.checkpoint), map_location="cpu", weights_only=False)["actor_state_dict"].get("mlp.0.weight")
+SHAPE = _w is not None and _w.shape[1] == 63 + P.SHAPE_DIM  # Step 43: camera shape inputs
+cfg = E.make_env_cfg(num_envs=1, play=True, **({"shape_obs": True} if SHAPE else {}))
 env = ManagerBasedRlEnv(cfg, device="cuda:0")
 venv = RslRlVecEnvWrapper(env)
 rcfg = runner_cfg_for_checkpoint(str(run / args.checkpoint))
@@ -166,6 +169,10 @@ spec = {
                "no hand contact and hand >5 cm away, cube speed <5 cm/s, after having been carried",
   },
 }
+if SHAPE:
+  spec["observation"]["shape"] = ("perception.masked_shape on the cube mask and depth of each delivered frame (needs "
+                                  "the measured waist angles and the IMU gravity estimate) -> perception.ShapeTracker; "
+                                  f"{P.SHAPE_DIM} numbers, appended after `objects`")
 # Training world of this run (documentation only: no runtime reads it; Isaac uses its own --noise model). The spec
 # above is built from the default world; v17+ runs (realism) also trained with the camera extras and other objects.
 envy = run / "params" / "env.yaml"

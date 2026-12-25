@@ -60,6 +60,10 @@ class object_perception:
     self.stream = P.SimRGBDStream(tracker, fp, lat)
     self.cube_tr = tracker.cube
     self.frame_period = fp
+    # V20 (opt-in): shape features of the object from the same colour mask and depth image
+    self.shape_delay = None
+    if p.get("shape", False):
+      self.shape_delay = P.SimShapeDelay(self.stream, P.ShapeTracker(env.num_envs, env.device, env.step_dt))
     all_ids = torch.arange(env.num_envs, device=env.device)
     self.reset(all_ids)
     self.debug: dict[str, torch.Tensor] = {}
@@ -69,6 +73,8 @@ class object_perception:
       env_ids = torch.arange(self.env.num_envs, device=self.env.device)
     self.noise.reset(env_ids)
     self.stream.reset(env_ids)
+    if self.shape_delay is not None:
+      self.shape_delay.reset(env_ids)
 
   def _raw_estimates(self):
     """Return cube and plate detections plus the sensor model's packet-delivery mask."""
@@ -91,12 +97,19 @@ class object_perception:
       self.debug[f"{name}_raw"] = c_pelvis
       self.debug[f"{name}_raw_valid"] = valid
       self.debug[f"{name}_npx"] = npx
+      if name == "cube" and self.shape_delay is not None:
+        # up direction: the IMU term's gravity estimate (computed earlier in the same observation pass)
+        self.shape_packet = P.masked_shape(depth, mask, self.rays, c_opt, waist_q, self.env._g1pp_gravity)
     return out, frame_ok
 
   def __call__(self, env: "ManagerBasedRlEnv", **kwargs) -> torch.Tensor:
     if self.stream.capture_due:
       estimates, frame_ok = self._raw_estimates()
+      if self.shape_delay is not None:
+        env._g1pp_shape = self.shape_delay.update(self.shape_packet, frame_ok)
       return self.stream.update(estimates, frame_ok)
+    if self.shape_delay is not None:
+      env._g1pp_shape = self.shape_delay.update()
     return self.stream.update()
 
 
@@ -125,7 +138,18 @@ class imu:
   def __call__(self, env: "ManagerBasedRlEnv", **kwargs) -> torch.Tensor:
     sd = env.sim.data.sensordata
     gyro, acc = self.noise(sd[:, self.g_sl], sd[:, self.a_sl])
-    return torch.cat([gyro, self.est.update(gyro, acc)], dim=-1)
+    gravity = self.est.update(gyro, acc)
+    env._g1pp_gravity = gravity  # the robot's own estimate, also used by the camera shape features
+    return torch.cat([gyro, gravity], dim=-1)
+
+
+def object_shape(env: "ManagerBasedRlEnv") -> torch.Tensor:
+  """V20: camera shape features (perception.SHAPE_DIM), produced by ``object_perception(shape=True)`` which runs
+  earlier in the actor group. Same frame latency and losses as the position estimates."""
+  out = getattr(env, "_g1pp_shape", None)
+  if out is None:  # observation manager probing the term size before the first camera pass
+    return torch.zeros(env.num_envs, P.SHAPE_DIM, device=env.device)
+  return out
 
 
 ##

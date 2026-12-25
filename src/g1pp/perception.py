@@ -148,6 +148,123 @@ def masked_centroid_optical(depth: torch.Tensor, mask: torch.Tensor, rays: tuple
 
 
 ##
+# Object shape from the same colour mask and depth image (V20, opt-in). Plain geometry, no learned model, no labels:
+# the second moments and the vertical extent of the visible object points, in the pelvis frame, with "up" taken
+# from the IMU gravity estimate. The table height is not used.
+##
+
+SHAPE_BINS = 4  # horizontal slices of the visible object, bottom to top
+# [cov xx, yy, zz, xy, xz, yz, height, pixel count] + per slice [centre x, centre y, width x, width y, share], valid, age_s
+SHAPE_FEATS = 8 + 5 * SHAPE_BINS
+SHAPE_DIM = SHAPE_FEATS + 2
+SHAPE_MIN_PIXELS = 12
+
+
+def optical_to_pelvis_rotation(waist_q: torch.Tensor, cam_R: torch.Tensor | None = None) -> torch.Tensor:
+  """Rotation [B,3,3] taking optical-frame vectors to the pelvis frame (same chain as ``optical_to_pelvis``)."""
+  if cam_R is None:
+    cam_R = torso_T_optical_nominal()[0]
+  r, _ = pelvis_T_torso(waist_q[:, 0], waist_q[:, 1], waist_q[:, 2])
+  return r @ cam_R.to(waist_q)
+
+
+def masked_shape(depth: torch.Tensor, mask: torch.Tensor, rays: tuple[torch.Tensor, torch.Tensor],
+                 centroid_opt: torch.Tensor, waist_q: torch.Tensor, gravity: torch.Tensor,
+                 cam_R: torch.Tensor | None = None, radius: float = 0.07, max_depth: float = 2.0):
+  """Shape description of the masked object in one RGB-D frame.
+
+  depth [B,H,W] m, mask [B,H,W] bool, centroid_opt [B,3] (from ``masked_centroid_optical``), waist_q [B,3] measured,
+  gravity [B,3] unit vector in the pelvis frame (IMU estimate, pointing down).
+  One camera sees only the near and upper surfaces, so no single axis or size is fitted: the visible points are
+  summarised (second moments, vertical extent, and position and width of ``SHAPE_BINS`` horizontal slices) and the
+  policy learns what they mean. Returns (features [B,SHAPE_FEATS], roughly unit scale; valid [B]).
+  """
+  rx, ry = rays
+  pts = torch.stack((rx * depth, ry * depth, depth), dim=-1)  # [B,H,W,3] optical frame
+  near = (pts - centroid_opt[:, None, None, :]).square().sum(-1) < radius * radius
+  w = (mask & near & (depth > 0.05) & (depth < max_depth)).float()
+  n = w.sum((1, 2))
+  nc = n.clamp(min=1.0)
+  mean = (pts * w[..., None]).sum((1, 2)) / nc[:, None]
+  R = optical_to_pelvis_rotation(waist_q, cam_R)
+  d = torch.einsum("bij,bhwj->bhwi", R, pts - mean[:, None, None, :]) * w[..., None]  # pelvis frame, about the mean
+  cov = torch.einsum("bhwi,bhwj->bij", d, d) / nc[:, None, None]
+  h = (d * -gravity[:, None, None, :]).sum(-1)  # height of each point above the mean (0 outside the mask)
+  std = (h.square().sum((1, 2)) / nc).sqrt()
+  keep = (w > 0) & (h.abs() <= 2.5 * std[:, None, None] + 1e-4)
+  hi = torch.where(keep, h, torch.full_like(h, -1.0)).amax((1, 2))
+  lo = torch.where(keep, h, torch.full_like(h, 1.0)).amin((1, 2))
+  valid = n >= SHAPE_MIN_PIXELS
+  height = torch.where(valid, hi - lo, 0.0)
+  diag = torch.stack((cov[:, 0, 0], cov[:, 1, 1], cov[:, 2, 2]), dim=-1) / 0.015**2 - 0.7
+  off = torch.stack((cov[:, 0, 1], cov[:, 0, 2], cov[:, 1, 2]), dim=-1) / 0.01**2
+  parts = [diag, off, ((height - 0.05) / 0.02)[:, None], (n / 50.0 - 1.0)[:, None]]
+  level = (h - lo[:, None, None]) / (hi - lo).clamp(min=1e-3)[:, None, None]  # 0 bottom .. 1 top
+  slot = (level * SHAPE_BINS).long().clamp(0, SHAPE_BINS - 1)
+  for k in range(SHAPE_BINS):
+    wk = (keep & (slot == k)).float()
+    nk = wk.sum((1, 2))
+    c = (d[..., :2] * wk[..., None]).sum((1, 2)) / nk.clamp(min=1.0)[:, None]
+    var = (((d[..., :2] - c[:, None, None, :]) * wk[..., None]).square()).sum((1, 2)) / nk.clamp(min=1.0)[:, None]
+    share = nk / nc * SHAPE_BINS - 1.0
+    parts += [c / 0.015, (var.sqrt() - 0.012) / 0.006, share[:, None]]
+  feats = torch.cat(parts, dim=-1)
+  return torch.where(valid[:, None], feats.clamp(-5.0, 5.0), 0.0), valid
+
+
+class ShapeTracker:
+  """Hold the shape features of the last accepted frame (robot and simulation). Output [B, SHAPE_DIM]."""
+
+  def __init__(self, num_envs: int, device, dt: float, max_age: float = 2.0):
+    self.dt, self.max_age = dt, max_age
+    self.feats = torch.zeros(num_envs, SHAPE_FEATS, device=device)
+    self.valid = torch.zeros(num_envs, dtype=torch.bool, device=device)
+    self.age = torch.full((num_envs,), float(max_age), device=device)
+
+  def reset(self, ids):
+    self.feats[ids] = 0
+    self.valid[ids] = False
+    self.age[ids] = self.max_age
+
+  def update(self, feats, detected, delivered):
+    take = delivered & detected
+    self.age = torch.where(take, 0.0, (self.age + self.dt).clamp(max=self.max_age))
+    self.valid = torch.where(delivered, detected, self.valid)
+    self.feats = torch.where(take[:, None], feats, self.feats)
+    return torch.cat((self.feats, self.valid[:, None].float(), self.age[:, None]), dim=-1)
+
+
+class SimShapeDelay:
+  """Simulation only: deliver shape features with the same frame latency and losses as ``SimRGBDStream``."""
+
+  def __init__(self, stream: "SimRGBDStream", tracker: ShapeTracker):
+    self.stream, self.tracker = stream, tracker
+    n, device = stream.ids.numel(), stream.ids.device
+    size = len(stream.exists)
+    self.feats = torch.zeros(size, n, SHAPE_FEATS, device=device)
+    self.valid = torch.zeros(size, n, dtype=torch.bool, device=device)
+    self.exists = torch.zeros(size, n, dtype=torch.bool, device=device)
+
+  def reset(self, ids):
+    self.exists[:, ids] = False
+    self.tracker.reset(ids)
+
+  def update(self, packet=None, frame_ok=None):
+    """Call once per policy step, before ``stream.update`` advances its tick."""
+    s = self.stream
+    slot = s.tick % len(self.exists)
+    if packet is None:
+      self.exists[slot] = False
+    else:
+      self.feats[slot], self.valid[slot] = packet
+      self.exists[slot] = frame_ok
+    capture = s.tick - s.latency
+    read = capture % len(self.exists)
+    delivered = self.exists[read, s.ids] & (capture >= 0)
+    return self.tracker.update(self.feats[read, s.ids], self.valid[read, s.ids], delivered)
+
+
+##
 # Colour segmentation (shared sim / real): HSV thresholds for the red cube and the blue plate.
 ##
 

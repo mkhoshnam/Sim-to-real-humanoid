@@ -28,6 +28,7 @@ PPO uses an **asymmetric** actor-critic:
 | `imu` | 6 | Pelvis IMU raw gyroscope (3) and accelerometer → `g1pp/imu.py` `GravityEstimator` (complementary filter) → [gyro (3), gravity unit vector (3)] | MuJoCo `gyro` / `accelerometer` sensors at `imu_in_pelvis`, per-episode bias (±0.02 rad/s, ±0.15 m/s²) and white noise (0.02 rad/s, 0.15 m/s²) |
 | `last_action` | 10 | The policy's own previous output | none |
 | `objects` | 13 | **Head D435 colour + depth** → `perception.py` (HSV colour thresholds → depth centroid → pelvis frame) → cube xyz, valid flag, estimate age, then the same three for the plate, then (v13) cube velocity (3) | Rendered colour + depth images + camera model, see below |
+| `shape` (V20b only, opt-in `shape_obs`) | 30 | Same head D435 colour + depth: depth pixels inside the colour mask → `perception.masked_shape` (second moments, vertical extent and four horizontal slices, in the pelvis frame using waist encoders; "up" from the IMU gravity estimate) → `ShapeTracker` (hold last reading + valid + age). No learned estimator, labels or table height | Same rendered images, camera model, latency and frame loss as `objects` |
 
 The v13 actor takes 63 inputs (v12 takes 60). The shared RGB-D tracker differences successive accepted
 cube positions in the pelvis frame using their exposure timestamps. It filters velocity with α = 0.5,
@@ -62,6 +63,7 @@ from text. Both use v17b's existing sensor interface. See NOTES.md §2i for limi
 | Object and plate pose estimates | Camera depth, registered colour and waist encoders | The existing trimmed centroid, frame delay and tracker feed the unchanged v17b policy. |
 | Look-again controller (Steps 25–28A2; adopted: `--look look --timing q28 --clear raise --rule abs`) | Waist-yaw encoder position and velocity (noisy-encoder settle filter), robot-side capture timestamps of the tracker's estimates, and the robot's own previous arm command | Turn the waist to −0.35 rad when the first view has no defensible target (rule `abs`: the chosen candidate's shape score must pass the threshold in every view), then re-select. Before turning, if the own elbow command is < 0.6 rad, lift shoulder pitch to −0.6 so the fingers clear the objects. Release to v17b only on a fresh estimate. Opt-in `keep`/`--ret` arms also reproject the tracker's own last pelvis-frame RGB-D estimate through the encoder waist pose and nominal camera calibration. No simulator state. |
 | Task-done hold (Step 31A, opt-in `--done_hold`; adopted Dec 17 for the reference system; `scripts/vla/q24/done_trigger.py`) | The actor observation only: the camera object and plate estimates (pelvis frame, validity, age), encoder joint positions through the MJCF FK chain to the grasp site (fixed calibration), and the robot's own arm/gripper commands | Fires when the camera saw the object carried (estimate rose > 4 cm), fresh estimates put it on the plate (xy < 5 cm, z −2…+10 cm) and the FK grasp site is > 10 cm from it, for 0.5 s; then holds the arm, waist and hand commands it fired on for the rest of the episode. No simulator success flag, contact, true pose or time of success. |
+| Motor matching (Step 42, opt-in `--match`, under test; `src/g1pp/motor_match.py`) | The robot's own encoder positions and velocities and its own actions; two small command → encoder models fitted beforehand from free-space motion (reference: training motors; local: the motors in use) | Changes what the policy reads for the 16 commanded joints by the predicted difference between the two motor models, and/or adds a bounded correction to the sent joint targets. No simulator state at run time. |
 
 The scorer never receives queue condition, layout, mesh, dimension, simulator pose, success, future images or action labels.
 The controller sees its normal proprioception and tracked camera estimates. The simulator scores the first estimate
@@ -183,3 +185,130 @@ Reward terms, in stage order:
 * reach, reach_fine (v12: 2 cm scale, to the `right_grasp` site, which sits midway between the index and middle fingers opposite the thumb, so the cube is held centred), grasp, lift (6 cm), transport (coarse and fine), lower, release (let go and move the hand away), and success (+12/step). Once the carried cube is on the plate, the earlier stages pay in full, so each step toward success pays at least as much as the step before;
 * penalties for action rate, joint velocity, joint limits, pelvis tilt, arm–table force and pushing the plate;
 * −50 on a fall or a cube drop.
+
+## Inspection (goal A): inputs of the gauge reader
+
+`src/g1pp/gauge.py` is not a learned actor, but the same rule applies: raw robot sensors only.
+
+| Input | Real-robot source |
+|---|---|
+| Colour and aligned depth image, intrinsics | Head D435 |
+| "Up" in the camera frame | Pelvis IMU gravity estimate + waist encoders + camera mount (`gauge.camera_up`) |
+| Scale range (`GaugeSpec`) | Given by the operator with the task |
+
+It gets no poses, labels or distances from the simulator. The waist motions for another view are chosen from the
+reader's own outputs (dial found, trusted or not, side of the reflection).
+
+`gauge2.py` (step 45) takes the same inputs as `gauge.py`: colour, aligned depth, intrinsics, "up" from IMU gravity and
+waist encoders, and the operator's scale (range and needle angles). Nothing from the simulator.
+
+`gauge3.py` (the reader used by the round) is `gauge2.py` with a lower tick count; same inputs.
+
+## Inspection (goals A and C): inputs of the walking policy and of the round controller (step 46)
+
+**Walking policy actor** (`g1pp.tasks.walk`, 12 leg joints; 5-step history):
+
+| Term | Real-robot source |
+|---|---|
+| `imu` (gyro + gravity estimate) | Pelvis IMU: raw gyro, and gravity from gyro + accelerometer |
+| `joint_pos`, `joint_vel` (legs, waist) | Joint encoders |
+| `arm_pos` (14) | Joint encoders |
+| `waist_cmd` (3) | The controller's own waist command |
+| `clock` (sin, cos) | The controller's own step timer; zero when no motion is commanded |
+| `actions` (12) | Own last action |
+| `command` (vx, vy, wz) | The controller's own velocity command |
+
+There is **no base velocity** input. The critic also sees base velocity and clean joint values; rewards use simulator
+contact (gait) and velocities (tracking, stand still).
+
+**Round controller** (`scripts/inspect/approach.py`, `press.py`, `odometry.py`; not learned):
+
+| Input | Real-robot source |
+|---|---|
+| Colour + aligned depth, 1280×720 | Head D435 |
+| Waist, leg and right-arm angles | Joint encoders (simulated with bias and noise) |
+| Gyro and gravity estimate | Pelvis IMU |
+| Own motion between camera frames | Leg odometry: leg encoders + gyro + gravity (lower foot is still) |
+| Gauge scale (range, needle angles) | Given by the operator |
+| Button position relative to the gauge | Given by the operator as a prior; measured again with the camera |
+| Robot kinematic model, camera mount | Robot description and camera calibration |
+
+No simulator poses, labels or contact flags go into the controller. The simulator builds the world, runs the physics,
+and scores (true gauge value, button travel, distances, falls); those numbers are only logged.
+
+## Inspection (goal C, second step): inputs of the selector-switch controller (steps 47-48)
+
+`scripts/inspect/knob_round.py`, `knob.py`. Walking and reading as above; a second learned legs-only policy (`stand_a1`,
+same inputs as the walking policy) stands for the hand work. The hand work itself is not learned: the right index finger,
+held straight like a bar, is moved across one end of the lever until the switch snaps over.
+
+| Input | Real-robot source |
+|---|---|
+| Colour + aligned depth, 1280×720 | Head D435: switch plate (yellow), lever angle, panel facing and tilt, the finger tip sleeves |
+| Blue sleeves on the thumb, index and middle finger tips | **Added hardware**: three strips of tape on the real hand |
+| Right-arm, waist, leg, finger angles; gyro; gravity estimate | Joint encoders (bias + noise), pelvis IMU |
+| Gyro bias | Measured at start-up: 3 s to settle, 5 s still; what the legs show the pelvis really turned is taken off |
+| Where the camera should see the sleeves | Rendered from the robot's own model and camera at the encoder angles |
+| Remembered switch between pictures | Fixed relative to the feet: leg encoders + gyro heading |
+| Pelvis height above the floor | Leg encoders + robot model (lower sole) |
+| Arm gravity compensation, arm posture, standing spot | Computed from the robot's own model and the controller's joint stiffness |
+| Switch position relative to the gauge (±2 cm), wanted position | Given by the operator (not used with `--aligned`) |
+| What the switch looks like (yellow round plate, black lever, two positions) | Prior knowledge of the plant |
+
+Commands that differ from the other tasks, both settable on the real robot: right-hand finger motor gains kp 8, kd 0.3
+(default 2, 0.1); an integrator on the arm joint command (up to 0.25 rad) while pushing.
+
+The lever angle, switch pose and hand pose from the simulator are used only to draw the scene, apply the switch's
+snap-in torque, and score (including the diagnosis values stored with every attempt).
+
+## Selector switch, learned policy (`G1-Dex3-Switch-Cam`, step 49): actor inputs
+
+Same rule as pick-and-place. The simulator's switch state is used only by the critic, the rewards and to build the
+scene. The camera code is `src/g1pp/switch_perception.py`, the same in training and on the robot.
+
+| Actor input | Size | Real-robot source |
+|---|---|---|
+| joint positions (waist 3, right arm 7, right hand 7), relative to the start pose | 17 | joint encoders |
+| joint velocities (same joints) | 17 | joint encoders |
+| gyro, gravity direction | 3 + 3 | pelvis IMU (`g1pp.imu.GravityEstimator`) |
+| own last action | 16 | the policy itself |
+| commanded position (+1 or -1) | 1 | the operator |
+| switch plate centre and facing direction (pelvis frame), seen flag, age | 3 + 3 + 2 | head D435 colour + depth: yellow threshold, plane fit, measured waist angles |
+| lever angle as sin 2a, cos 2a, seen flag, age | 2 + 2 | head D435: dark pixels standing out of the plate, "up" from the IMU |
+
+Actions (50 Hz): 9 arm targets (waist yaw/pitch, right arm) and 7 finger targets, all speed-limited by the same code
+on the robot. Finger gains kp 8, kd 0.3 (effort limits unchanged). Legs: Unitree's balance controller on the robot
+(emulated in training).
+
+Camera-reading check against the simulator's truth, 1024 random switches at 160x90, hand out of the way (scoring only,
+`scripts/dev/probe_switch.py`): plate found 89%, lever read 87%; plate centre error median 2.1 cm; lever angle error
+median 1.8 deg, 99% below 8 deg.
+
+## Push button, learned policy (`G1-Dex3-Button-Cam`, step 51): actor inputs
+
+| Actor input | Size | Real-robot source |
+|---|---|---|
+| joint positions and velocities (waist, right arm, right hand) | 17 + 17 | joint encoders |
+| gyro, gravity direction | 3 + 3 | pelvis IMU |
+| own last action | 16 | the policy itself |
+| button centre and panel facing direction (pelvis frame), seen flag, age | 3 + 3 + 2 | head D435 colour + depth: red threshold, depth centroid, plane fit of the surroundings, measured waist angles |
+| lamp seen green (latched) | 1 | head D435: green pixels at the lamp's known place above the button, "up" from the IMU |
+
+Actions and legs as for the selector switch. The operator knows the panel layout (lamp 5.5 cm above the button).
+
+## Walk to the panel, learned steering (`G1-Dex3-WalkToSwitch-Cam`, step 52): actor inputs
+
+Steering policy (new, GRU), 28 inputs:
+
+| Actor input | Size | Real-robot source |
+|---|---|---|
+| gyro, gravity direction | 3 + 3 | pelvis IMU |
+| waist joint angles | 3 | joint encoders |
+| own commands now in force (3 speeds, waist yaw and pitch) | 5 | the policy itself |
+| walking clock (sin, cos) | 2 | the robot's own timer |
+| switch plate centre and facing direction (pelvis frame), seen flag, age | 3 + 3 + 2 | head D435 colour + depth (yellow threshold, plane fit, measured waist) |
+| lever angle as sin 2a, cos 2a, seen flag, age | 2 + 2 | head D435, as for the switch policy |
+
+Frozen walking policy underneath (walk_a5, the same inputs as on its own task, step 46): IMU, leg and waist encoders
+(position, velocity), arm positions, waist command, clock, own last action, speed command from the steering policy;
+5-step history. Actions: 5 commands, rate limited. No odometry, no simulator state in any actor input.

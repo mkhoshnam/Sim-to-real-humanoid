@@ -135,6 +135,12 @@ def object_shapes(env: "ManagerBasedRlEnv", env_ids: torch.Tensor | None, cube_c
   st["shapes_on"] = True
 
 
+def require_orientation(env: "ManagerBasedRlEnv", env_ids, max_tilt: float = 0.35) -> None:
+  """V20 (training rewards only): `on_plate` / `success` need the object within `max_tilt` rad of the way it spawned
+  (upright, or lying for cylinders that spawn lying). See `common.quantities`."""
+  task_state(env)["keep_orient"] = max_tilt
+
+
 def task_state(env: "ManagerBasedRlEnv") -> dict[str, torch.Tensor]:
   """Small per-env buffers shared by events/rewards (lazily created on the env)."""
   st = getattr(env, "_g1pp_state", None)

@@ -1,0 +1,23 @@
+# gauge3 on mujoco frames, htest (seeds 50000-50399)
+
+A reading is wrong if it is off by more than 2 % of full scale.
+Gauge geometrically visible in some lean: 100.0 % of scenes; a dial found: 98.0 %.
+
+**all scenes** (400)
+
+| method | gives a reading % | wrong among readings % | wrong readings, % of scenes | frames per scene |
+|---|---|---|---|---|
+| one look | 65.5 | 1.1 | 0.8 | 2.0 |
+| three looks, same pose | 62.5 | 0.8 | 0.5 | 4.0 |
+| second viewpoint | 79.0 | 1.6 | 1.2 | 2.8 |
+| sideways lean | 83.2 | 1.5 | 1.2 | 2.8 |
+| lean, then turn | 84.2 | 1.8 | 1.5 | 3.1 |
+| two views agree | 75.0 | 0.3 | 0.2 | 4.3 |
+
+  all scenes: 83.2% read, 5 wrong of 333
+  chrome bezel: 83.3% read, 2 wrong of 95
+  dark face: 69.4% read, 0 wrong of 77
+  lamp reflection near the dial: 75.6% read, 4 wrong of 102
+  light face: 88.6% read, 5 wrong of 256
+  needle with tail: 80.8% read, 2 wrong of 118
+  no lamp reflection: 87.2% read, 1 wrong of 231

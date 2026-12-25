@@ -91,6 +91,14 @@ ap.add_argument("--replay", default=None,
 ap.add_argument("--replay_switch", action="store_true",
                 help="Step 35C (with --replay): replay only for steps t < until[env] (npz key 'until', (N,)); "
                      "the policy acts afterwards")
+# Step 42 (opt-in, all off by default): changed motors, free-space calibration motion, reference-motor matching
+ap.add_argument("--perturb", default=None,
+                help="Step 42: change the motors of the policy-commanded joints (waist yaw/pitch, arms, fingers), e.g. "
+                     "'kd=3', 'kp=0.5', 'delay=20' [physics steps], 'hand_kp=0.4', comma separated")
+ap.add_argument("--free_space", action="store_true",
+                help="Step 42 calibration: move table, object and plate out of reach (use with --replay)")
+ap.add_argument("--match", default=None, help="Step 42: motor models npz (g1pp.motor_match)")
+ap.add_argument("--match_mode", default=None, choices=["sense", "cmd", "both", "velpred"])
 ap.add_argument("--out", required=True)
 a = ap.parse_args()
 
@@ -105,7 +113,10 @@ def parse_object(s):
 KIND, DIMS = parse_object(a.object)
 torch.manual_seed(a.seed)
 np.random.seed(a.seed)
-cfg = make_env_cfg(num_envs=a.num_envs, push_level=0, body_safety=1.0, realism=True, play=True)
+_n_in = torch.load(str(Path(a.run) / a.checkpoint), map_location="cpu",
+                  weights_only=False)["actor_state_dict"].get("mlp.0.weight")
+cfg = make_env_cfg(num_envs=a.num_envs, push_level=0, body_safety=1.0, realism=True, play=True,
+                   **({"shape_obs": True} if _n_in is not None and _n_in.shape[1] == 93 else {}))  # Step 43
 cfg.seed = a.seed
 shapes_ev = cfg.events["object_shapes"]
 for k in [k for k, e in cfg.events.items() if e.mode in ("startup", "interval")]:
@@ -160,6 +171,26 @@ for term in cfg.observations["actor"].terms.values():
 for a_ in cfg.scene.entities["robot"].articulation.actuators:
   a_.delay_min_lag = a_.delay_max_lag = 0
 cfg.actions["arm"].speed_scale = (a.speed, a.speed)
+if a.perturb:  # Step 42 (opt-in): physics of the policy-commanded motors only
+  import dataclasses  # noqa: E401
+
+  _pt = {k: float(v) for k, v in (kv.split("=") for kv in a.perturb.split(","))}
+  assert set(_pt) <= {"kp", "kd", "delay", "hand_kp", "hand_kd"}, _pt
+  _art = cfg.scene.entities["robot"].articulation
+  _new, _hit = [], 0
+  for a_ in _art.actuators:
+    ex = " ".join(a_.target_names_expr)
+    hand = "_hand_" in ex
+    if hand or any(k in ex for k in ("waist_yaw", "waist_pitch", "shoulder", "wrist")):
+      kp = _pt.get("kp", 1.0) * (_pt.get("hand_kp", 1.0) if hand else 1.0)
+      kd = _pt.get("kd", 1.0) * (_pt.get("hand_kd", 1.0) if hand else 1.0)
+      a_ = dataclasses.replace(a_, stiffness=a_.stiffness * kp, damping=a_.damping * kd)
+      _hit += 1
+    _new.append(a_)
+  assert _hit == 7, f"perturbed actuator groups: {_hit}"
+  _art.actuators = tuple(_new)
+if a.free_space:
+  cfg.terminations.pop("cube_dropped")
 if a.mj_integrator is not None:
   cfg.sim.mujoco.integrator = a.mj_integrator
 if a.mj_iterations is not None:
@@ -308,6 +339,46 @@ out.parent.mkdir(parents=True, exist_ok=True)
 np.savez(f"{out}_init.npz", **{f"init_{k}": v for k, v in init.items()}, **(_settle_target if a.presettle > 0 else {}))
 Path(f"{out}_init.json").write_text(json.dumps({"joint_names": list(robot.joint_names), "object": a.object,
                                                 "num_envs": N, "seed": a.seed, "lying": a.lying}, indent=1))
+if a.free_space:  # Step 42 (opt-in): nothing within reach, for the calibration motion (start file above is unchanged)
+  _o = env.scene.env_origins
+  _mp = env.sim.data.mocap_pos
+  _mp[:, 0, 2] = -5.0
+  for _n, _y in (("cube", 0.9), ("plate", -0.9)):
+    _st = torch.zeros(N, 13, device=dev)
+    _st[:, :3] = _o + torch.tensor([-1.2, _y, 0.05], device=dev)
+    _st[:, 3] = 1.0
+    env.scene[_n].write_root_state_to_sim(_st)
+DELAY = int(_pt.get("delay", 0)) if a.perturb else 0  # extra command delay [physics steps], applied below
+MM = None
+if a.match:  # Step 42 (opt-in): reads only the policy observation and the policy's own actions
+  assert a.match_mode, "--match needs --match_mode"
+  from g1pp.motor_match import MotorMatch  # noqa: E402
+  MM = MotorMatch(a.match, a.match_mode, str(Path(__file__).resolve().parents[3] / "output/deploy/v17b5400/deploy_spec.json"),
+                  a.speed, dev, close_rate=1.0 if a.close_rate is None else a.close_rate,
+                  open_rate=1.0 if a.open_rate is None else a.open_rate)
+  assert a.grasp_rate == 1.0
+if a.match or DELAY:  # Step 42 (opt-in): hook on the targets of the policy-commanded joints
+  from collections import deque
+
+  _ent = env.scene["robot"]
+  _jn = list(_ent.joint_names)
+  _delta = torch.zeros(N, len(_jn), device=dev)
+  _spec42 = json.load(open(Path(__file__).resolve().parents[3] / "output/deploy/v17b5400/deploy_spec.json"))["action"]
+  _col = torch.tensor([_jn.index(n) for n in _spec42["arm_joint_names"] + _spec42["grasp_joint_names"]], device=dev)
+  _set = _ent.set_joint_position_target
+  _fifo = {}
+
+  def _set_hooked(position, joint_ids=None, env_ids=None):
+    ids = torch.as_tensor(joint_ids, device=dev) if joint_ids is not None and not isinstance(joint_ids, slice) else None
+    if ids is not None and torch.isin(ids, _col).any():
+      position = position + _delta[:, ids]  # controller side: command correction (zero unless matching)
+      if DELAY:  # motor side: the target reaches the motor DELAY physics steps later
+        q_ = _fifo.setdefault(tuple(ids.tolist()), deque(maxlen=DELAY + 1))
+        q_.append(position.clone())
+        position = q_[0]
+    return _set(position, joint_ids=joint_ids, env_ids=env_ids)
+
+  _ent.set_joint_position_target = _set_hooked
 if a.shape:  # the robot's own camera term (its rgb / depth / colour mask of the last captured frame)
   import sys  # noqa: E401
   sys.path.insert(0, str(Path(__file__).parent))
@@ -358,8 +429,16 @@ if a.close_gate > 0:
                    _oj, dev)
 gate_open = torch.zeros(N, dtype=torch.bool, device=dev)
 for t in range(T):
+  obs_in = obs
+  if MM is not None:
+    assert MM.mode == "cmd" or hasattr(obs, "keys")
+    if MM.mode == "cmd":
+      MM.observe(obs["actor"] if hasattr(obs, "keys") else obs)
+    else:
+      obs_in = obs.clone()
+      obs_in["actor"] = MM.observe(obs["actor"])
   with torch.no_grad():
-    act = policy(obs)
+    act = policy(obs_in)
   if a.hold:
     act = hold_act.clone()
   if REPLAY is not None and UNTIL is not None:  # Step 35C (opt-in): replay before the switch step, policy after
@@ -374,6 +453,8 @@ for t in range(T):
     act = act.clone()
     act[:, 9] = torch.where(gate_open, act[:, 9], torch.full_like(act[:, 9], -1.0))
   tr["obs"].append(obs["actor"].cpu().numpy() if hasattr(obs, "keys") else obs.cpu().numpy())
+  if MM is not None:
+    _delta[:, _col] = MM.command(act)
   with torch.no_grad():
     obs, _, dones, _ = venv.step(act)
   q = quantities(env)
@@ -432,6 +513,8 @@ res = {"engine": "mujoco", "run": a.run, "checkpoint": a.checkpoint, "object": a
        **({"no_finger_offset": True} if a.no_finger_offset else {}), **({"plain_hold": True} if a.plain_hold else {}),
        **({"obj_inertia": inertia_set} if a.obj_inertia else {}), **({"foff_seed": a.foff_seed} if a.foff_seed >= 0 else {}),
        **({"close_rate": a.close_rate, "open_rate": a.open_rate} if ASYM else {}),
+       **({"perturb": a.perturb} if a.perturb else {}), **({"free_space": True} if a.free_space else {}),
+       **({"match": a.match, "match_mode": a.match_mode} if a.match else {}),
        **({"replay": a.replay} if REPLAY is not None else {}), **({"replay_switch": True} if UNTIL is not None else {}),
        "success_ever": int(succ_ever.sum()), "kept": int(kept.sum()), "carried_ever": int(carried_ever.sum()),
        "fell": int(fell.sum()), "kept_list": kept.cpu().numpy().astype(int).tolist(),

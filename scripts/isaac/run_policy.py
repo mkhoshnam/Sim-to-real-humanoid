@@ -86,6 +86,10 @@ ap.add_argument("--trace", default=None, help="Step 31B.2 (opt-in): write a per-
                 "site distance, right-hand contact forces with the object, hand joints); simulator state, offline only")
 ap.add_argument("--self_collision", action="store_true",
                 help="PhysX self-collisions on (MuJoCo training has right arm vs body; default off as before)")
+ap.add_argument("--free_space", action="store_true",
+                help="Step 42 calibration: move table, object and plate out of reach (use with --replay)")
+ap.add_argument("--match", default=None, help="Step 42: motor models npz (g1pp.motor_match)")
+ap.add_argument("--match_mode", default=None, choices=["sense", "cmd", "both", "velpred"])
 AppLauncher.add_app_launcher_args(ap)
 args = ap.parse_args()
 args.headless = True
@@ -513,6 +517,8 @@ vel_cfg = PER.get("cube_velocity_filter", {})
 tracker = P.RGBDTracker(N, DEV, dt, PER["max_age_s"], CUBE_VEL, vel_alpha=vel_cfg.get("alpha", 0.5),
                         vel_max=vel_cfg.get("max_m_s", 1.0), vel_max_gap=vel_cfg.get("max_gap_s", 0.25))
 stream = P.SimRGBDStream(tracker, PER["frame_period"], PER["latency_steps"])
+SHAPE = any(t["term"] == "shape" for t in OBS["order"])  # Step 43: camera shape inputs (off for 63-input policies)
+shape_delay = P.SimShapeDelay(stream, P.ShapeTracker(N, DEV, dt)) if SHAPE else None
 TN = OBS["train_noise"]
 nz = (lambda x, s: x + (torch.rand_like(x) * 2 - 1) * s) if args.noise else (lambda x, s: x)
 
@@ -592,6 +598,22 @@ if args.init_from and args.init_parts in ("all", "objects"):
   h = t0("init_table_pos")[:, 2] + SC["table_half"][2]
   for o in (cube, plate):
     o.write_root_velocity_to_sim(torch.zeros(N, 6, device=DEV))
+if args.free_space:  # Step 42 (opt-in): nothing within reach, for the calibration motion
+  _far = lambda x, y, z_: torch.cat([torch.tensor([x, y, z_], device=DEV) + origins,  # noqa: E731
+                                     torch.tensor([1.0, 0.0, 0.0, 0.0], device=DEV).expand(N, 4)], -1)
+  table.write_root_pose_to_sim(_far(-1.5, 0.0, -5.0))
+  cube.write_root_pose_to_sim(_far(-1.2, 0.9, 0.05))
+  plate.write_root_pose_to_sim(_far(-1.2, -0.9, 0.05))
+MM = None
+if args.match:  # Step 42 (opt-in): reads only the policy observation and the policy's own actions
+  assert args.match_mode and args.grasp_rate is None, "--match needs --match_mode and no --grasp_rate"
+  from g1pp.motor_match import MotorMatch  # noqa: E402
+
+  MM = MotorMatch(args.match, args.match_mode, str(EXP / "deploy_spec.json"),
+                  args.speed if args.speed is not None else ACT.get("arm_speed_scale_deploy", 1.0), DEV,
+                  close_rate=1.0 if args.grasp_close_rate is None else args.grasp_close_rate,
+                  open_rate=1.0 if args.grasp_open_rate is None else args.grasp_open_rate)
+  assert MM.spec.arm_names == ACT["arm_joint_names"] and MM.spec.hand_names == ACT["grasp_joint_names"]
 # v13 moving cube (world only; the policy sees it through the camera)
 LAY = SC["layout_pelvis_frame"]
 push = PushWorld(N, DEV, dt, {"cube_x": LAY["cube_x"], "cube_y": LAY["cube_y"]}, p_static=0.0, fixed_stage=True)
@@ -629,6 +651,8 @@ if args.start_arm_from_encoder:
 lag = torch.randint(delay_lo, delay_hi + 1, (N,), device=DEV) if not args.no_delay else torch.zeros(N, dtype=torch.long, device=DEV)
 dump = {"obs": [], "action": []}
 stream.reset(ids)
+if SHAPE:
+  shape_delay.reset(ids)
 noise.reset(ids)
 raw = None
 
@@ -672,6 +696,10 @@ with torch.inference_mode():
     # ---------------- observation (only robot-available signals) ----------------
     d = robot.data
     q_enc = d.joint_pos + enc_bias
+    if SHAPE:  # same order as training: this step's gravity estimate exists before the camera features use it
+      gyro, acc = imu_noise(imu_s.data.ang_vel_b, imu_s.data.lin_acc_b)
+      gravity = grav_est.update(gyro, acc).clone()
+    shape_packet = None
     if stream.capture_due:
       depth = cam.data.output["distance_to_image_plane"][..., 0].clone()
       depth[~torch.isfinite(depth)] = 0.0
@@ -693,8 +721,14 @@ with torch.inference_mode():
       for msk, band in ((m_cube, PER["cube_band"]), (m_plate, PER["plate_band"])):
         c_opt, _, valid = P.masked_centroid_optical(depth, msk, rays, PER["min_pixels"], band=band)
         raw.append((P.optical_to_pelvis(c_opt, wq), valid & frame_ok))
+        if SHAPE and msk is m_cube:
+          shape_packet = P.masked_shape(depth, m_cube, rays, c_opt, wq, gravity)
+      if SHAPE:
+        shape_now = shape_delay.update(shape_packet, frame_ok)  # before stream.update advances the tick
       objs = stream.update(raw, frame_ok)
     else:
+      if SHAPE:
+        shape_now = shape_delay.update()
       objs = stream.update()
     if args.zero_cube_vel and CUBE_VEL:
       objs[:, 10:13] = 0.0
@@ -702,14 +736,17 @@ with torch.inference_mode():
       _vt = torch.norm(cube.data.root_lin_vel_w[:, :2], dim=-1)
       _ve = torch.norm(objs[:, 10:12], dim=-1)
       vel_stats.append(torch.stack([_vt, _ve], -1)[alive & ~carried])
-    gyro, acc = imu_noise(imu_s.data.ang_vel_b, imu_s.data.lin_acc_b)  # raw IMU sensor + IMU noise model
+    if not SHAPE:
+      gyro, acc = imu_noise(imu_s.data.ang_vel_b, imu_s.data.lin_acc_b)  # raw IMU sensor + IMU noise model
+      gravity = grav_est.update(gyro, acc).clone()
     obs = torch.cat([
       nz(q_enc[:, obs_ids] - default[:, obs_ids], TN["joint_pos"]),
       nz(d.joint_vel[:, obs_ids], TN["joint_vel"]),
       gyro,
-      grav_est.update(gyro, acc).clone(),
+      gravity,
       last_act,
       objs,
+      *([shape_now] if SHAPE else []),
     ], -1)
     assert obs.shape[1] == OBS["total_dim"]
     # (diagnostics only, not given to the policy) gravity estimate vs Isaac's true orientation
@@ -734,7 +771,7 @@ with torch.inference_mode():
       est_vec.append((raw[0][0] - cube_b)[vis])
 
     # ---------------- policy + controller (identical to training / robot) ----------------
-    a = policy(obs)
+    a = policy(obs if MM is None else MM.observe(obs))
     if args.hold:
       a = torch.cat([(arm_cmd - arm_off) / arm_scale, -torch.ones(N, 1, device=DEV)], -1)
     if REPLAY is not None and UNTIL is not None:  # Step 35C (opt-in): replay before the switch step, policy after
@@ -756,6 +793,10 @@ with torch.inference_mode():
     target = default.clone()
     target[:, arm_ids] = arm_cmd
     target[:, hand_ids] = hand_t
+    if MM is not None:
+      _d = MM.command(a)
+      target[:, arm_ids] += _d[:, :MM.spec.n_arm]
+      target[:, hand_ids] += _d[:, MM.spec.n_arm:]
     target = target - enc_bias  # commands are in encoder space
     for sub in range(TIM["decimation"]):
       if INTERP:  # robot-side controller: arm target linear from the previous cmd over the control period
@@ -915,6 +956,10 @@ res.update(hold=args.hold, num_envs=N, noise=args.noise, simulator="Isaac Sim (P
            seed=args.seed, camera_timing="shared_rgbd")
 if ASYM:
   res.update(grasp_close_rate=args.grasp_close_rate, grasp_open_rate=args.grasp_open_rate)
+if args.free_space:
+  res.update(free_space=True)
+if MM is not None:
+  res.update(match=args.match, match_mode=args.match_mode)
 if REPLAY is not None:
   res.update(replay=args.replay)
 if UNTIL is not None:

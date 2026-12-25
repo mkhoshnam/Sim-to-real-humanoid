@@ -76,7 +76,8 @@ CAMERA_EXTRA = {"ae_lag_frames": (1.0, 6.0), "motion_blur_max": 0.3, "depth_warp
 def make_env_cfg(play: bool = False, num_envs: int = 4096, push_level: int | None = None,
                  p_static: float = 0.3, body_safety: float = 0.0, realism: bool = False,
                  secure_grasp: float = 0.0, dyn_dr: bool = False, topple: float = 0.0,
-                 topple_contact: float = 0.0, p_cylinder: float | None = None) -> ManagerBasedRlEnvCfg:
+                 topple_contact: float = 0.0, p_cylinder: float | None = None, keep_orient: float = 0.0,
+                 tilt_held: float = 0.0, shape_obs: bool = False) -> ManagerBasedRlEnvCfg:
   """push_level: None = adaptive curriculum from level 1 (training); k = fixed level k (evaluation; 0 = no pushes).
   body_safety: weight scale of the v15 penalties on right-arm/own-body contact and saturated arm torque (0 = off).
   The v16 pusher-clearance penalty was tried and removed (NOTES 2f); the pusher withdrawal stays as an eval option.
@@ -87,7 +88,11 @@ def make_env_cfg(play: bool = False, num_envs: int = 4096, push_level: int | Non
   recurrent policy cannot rely on MuJoCo's exact joint response (world-side only; default off = unchanged).
   topple / topple_contact (v19, NOTES step30-p2): weight scales of the reward-only `topple` (object tilt change before
   carry) and `contact_high` (finger contact high on a standing object) penalties (0 = terms absent).
-  p_cylinder: share of cylinders in the realism world (None = 0.35, the v17 value)."""
+  p_cylinder: share of cylinders in the realism world (None = 0.35, the v17 value).
+  keep_orient / tilt_held (v20, NOTES step43): training rewards only. Success needs the object within `keep_orient`
+  rad of its spawn orientation; `tilt_held` penalises tilting it in the hand.
+  shape_obs (v20): perception.SHAPE_DIM more actor inputs from the same colour mask and depth image
+  (perception.masked_shape), appended after `objects` (63 -> 93)."""
   upper =SceneEntityCfg("robot", joint_names=UPPER_BODY_OBS_JOINTS)
   policy_joints = SceneEntityCfg("robot", joint_names=POLICY_JOINTS)
 
@@ -398,6 +403,14 @@ def make_env_cfg(play: bool = False, num_envs: int = 4096, push_level: int | Non
     cfg.rewards["topple"] = RewardTermCfg(func=mdp.topple, weight=-2.0 * topple)
   if topple_contact > 0.0:
     cfg.rewards["contact_high"] = RewardTermCfg(func=mdp.contact_high, weight=-1.0 * topple_contact)
+  if tilt_held > 0.0:
+    cfg.rewards["tilt_held"] = RewardTermCfg(func=mdp.tilt_held, weight=-2.0 * tilt_held)
+  if keep_orient > 0.0:
+    cfg.events["require_orientation"] = EventTermCfg(func=mdp.require_orientation, mode="startup",
+                                                     params={"max_tilt": keep_orient})
+  if shape_obs:
+    actor_terms["objects"].params["shape"] = True
+    actor_terms["shape"] = ObservationTermCfg(func=mdp.object_shape)
   if realism:
     ev = cfg.events
     ev.pop("cube_size")

@@ -198,6 +198,14 @@ def topple(env: "ManagerBasedRlEnv", full: float = 0.785) -> torch.Tensor:
   return ((d / full).clamp(0.0, 1.0) * (~task_state(env)["carried"]).float())
 
 
+def tilt_held(env: "ManagerBasedRlEnv", full: float = 0.785) -> torch.Tensor:
+  """V20: the same tilt change as `topple`, while the object is held after it was first carried (not on the plate)."""
+  q = quantities(env)
+  d = (_tilt(env.scene["cube"].data.root_link_quat_w) - _spawn_tilt(env)).abs()
+  held = task_state(env)["carried"] & q.grasped & ~q.on_plate
+  return (d / full).clamp(0.0, 1.0) * held.float()
+
+
 def contact_high(env: "ManagerBasedRlEnv", free: float = 0.3, upright: float = 0.3) -> torch.Tensor:
   """Before the object is carried, on objects standing at spawn (tilt < `upright` rad): while the index / middle
   fingers touch the object, how far the higher of their distal links sits above the object centre, in object

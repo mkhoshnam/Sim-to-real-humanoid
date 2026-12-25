@@ -17,3 +17,26 @@ output/vla/**/isaac_*.log
 *.pending
 **/PAUSE
 *.partial
+
+# Goal A: rendered frames (several GB); rebuild with scripts/inspect/{world,render_mujoco,render_isaac}.py
+output/inspect/render/
+
+# Rebuildable data: gauge training pictures, compiled MuJoCo models and motion traces of the switch tests
+output/inspect/gauge_net/data_*.npz
+*.mjb
+output/inspect/knob/traj/
+output/inspect/knob/tmp/
+
+# New walking / switch / button runs: in-between checkpoints stay on denver, only those that results depend on are kept
+logs/rsl_rl/g1_walk/*/model_*.pt
+logs/rsl_rl/g1_approach*/*/model_*.pt
+logs/rsl_rl/g1_button*/*/model_*.pt
+logs/rsl_rl/g1_switch*/*/model_*.pt
+!logs/rsl_rl/g1_walk/*_walk_a5/model_6098.pt
+!logs/rsl_rl/g1_walk/*_stand_a1/model_7597.pt
+!logs/rsl_rl/g1_switch/*_switch_v1/model_200.pt
+!logs/rsl_rl/g1_switch_legs/*_switch_legs_v1/model_500.pt
+!logs/rsl_rl/g1_button/*_button_v1/model_200.pt
+!logs/rsl_rl/g1_button_legs/*_button_legs_v1/model_600.pt
+!logs/rsl_rl/g1_approach/*_approach_v2/model_2200.pt
+!logs/rsl_rl/g1_approach_stop/*_approach_stop_v2/model_2200.pt

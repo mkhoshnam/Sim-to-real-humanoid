@@ -139,6 +139,9 @@ re-derived without rerunning simulation. Analyses that read per-step traces (`*_
 | Per-step Isaac traces and dumps `output/vla/**/*.npz` | 11.7 GB | denver `~/Mohammad/pick_place/output/vla/` | Needed only for trace-level diagnostics (fall, tipping, trigger replay). Regenerate with the run queues (`--trace` is on repeat 0). |
 | Isaac console logs `output/vla/**/isaac_*.log` | 72 MB | same | Start-up output; results are in the JSONs. |
 | `.venv/` | 6.3 GB | project | `uv sync` rebuilds it. |
+| `output/inspect/gauge_net/data_*.npz` | 1.6 GB | denver, project | Training pictures of the gauge network; rebuild with `scripts/inspect/gauge_data.py`. |
+| `output/inspect/knob/{traj,tmp}/`, `*.mjb` | 3.2 GB | denver, project | Compiled models and motion traces of the switch tests (Steps 47-48). |
+| `logs/rsl_rl/g1_{walk,approach*,button*,switch*}/*/model_*.pt` | about 0.5 GB | denver, project | In-between checkpoints; the ones results depend on are in git (see `.gitignore`). |
 | `third_party/mujoco_menagerie/` | 56 MB | project | Re-clone, see `third_party/README.md`. |
 | VLA models, datasets and runs | about 58 GB | denver `~/Mohammad/vla/` | See `vla_external/README.md`. |
 | `~/Mohammad/pick_place_backups/2026-12-12_candidates` | 138 MB | denver | Copies of the frozen candidates; the originals are in `logs/rsl_rl/`. |
