@@ -1,0 +1,47 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct",
+  "set": "test",
+  "sentences": 40,
+  "exactly_right": 35,
+  "did_something_not_asked": 5,
+  "mistakes": [
+    {
+      "say": "rotate the knob so the right end points to the floor",
+      "want": [
+        "turn_switch_down"
+      ],
+      "got": [
+        "turn_switch_up"
+      ]
+    },
+    {
+      "say": "do not turn the switch off",
+      "want": [],
+      "got": [
+        "turn_switch_down"
+      ]
+    },
+    {
+      "say": "replace the gauge with a new one",
+      "want": [],
+      "got": [
+        "read_gauge",
+        "turn_switch_down"
+      ]
+    },
+    {
+      "say": "what time is it",
+      "want": [],
+      "got": [
+        "read_gauge"
+      ]
+    },
+    {
+      "say": "take the pump reading and, if you can, weld the bracket",
+      "want": [],
+      "got": [
+        "read_gauge"
+      ]
+    }
+  ]
+}

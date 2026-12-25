@@ -3,6 +3,7 @@ from mjlab.tasks.registry import register_mjlab_task
 from g1pp.tasks.pick_place.rl_cfg import ppo_runner_cfg_gru
 
 from .env_cfg import make_env_cfg
+from .search import make_search_env_cfg
 from .stop import make_stop_env_cfg
 
 
@@ -39,4 +40,21 @@ register_mjlab_task(
   env_cfg=make_stop_env_cfg(),
   play_env_cfg=make_stop_env_cfg(play=True, num_envs=16),
   rl_cfg=approach_stop_runner_cfg(),
+)
+
+
+def approach_search_runner_cfg():
+  """Step 56: the walk learns to look for the panel; the exploration noise may not collapse."""
+  cfg = approach_runner_cfg()
+  cfg.actor.distribution_cfg = {**cfg.actor.distribution_cfg, "std_range": (0.15, 1.0)}
+  cfg.experiment_name = "g1_approach_search"
+  cfg.max_iterations = 2_000
+  return cfg
+
+
+register_mjlab_task(
+  task_id="G1-Dex3-WalkToSwitch-Search-Cam",
+  env_cfg=make_search_env_cfg(),
+  play_env_cfg=make_search_env_cfg(play=True, num_envs=16),
+  rl_cfg=approach_search_runner_cfg(),
 )

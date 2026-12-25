@@ -1,0 +1,24 @@
+warning: `VIRTUAL_ENV=/raid/home/than/Mohammad/.venvs/libero_vla` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+# gauge_found on mujoco frames, htest (seeds 50000-50399)
+
+A reading is wrong if it is off by more than 2 % of full scale.
+Gauge geometrically visible in some lean: 100.0 % of scenes; a dial found: 100.0 %.
+
+**all scenes** (400)
+
+| method | gives a reading % | wrong among readings % | wrong readings, % of scenes | frames per scene |
+|---|---|---|---|---|
+| one look | 78.5 | 6.4 | 5.0 | 1.6 |
+| three looks, same pose | 77.2 | 5.5 | 4.2 | 3.6 |
+| second viewpoint | 99.8 | 5.0 | 5.0 | 1.9 |
+| sideways lean | 100.0 | 7.2 | 7.2 | 2.1 |
+| lean, then turn | 100.0 | 7.2 | 7.2 | 2.1 |
+| two views agree | 87.8 | 3.4 | 3.0 | 3.5 |
+
+  all scenes: 100.0% read, 29 wrong of 400
+  chrome bezel: 100.0% read, 14 wrong of 114
+  dark face: 100.0% read, 12 wrong of 111
+  lamp reflection near the dial: 100.0% read, 12 wrong of 135
+  light face: 100.0% read, 17 wrong of 289
+  needle with tail: 100.0% read, 16 wrong of 146
+  no lamp reflection: 100.0% read, 17 wrong of 265

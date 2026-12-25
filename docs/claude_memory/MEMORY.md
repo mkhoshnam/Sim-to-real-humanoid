@@ -7,3 +7,10 @@
 - [denver disk quota](denver-disk-quota.md) — hidden per-user quota; df lies; dd-test space before big writes
 - [VLA: advance only on improvement](vla-auto-advance-steps.md) — next step only if results improved realistically; else stop, write NOTES in detail, draft messages for user + reviewer
 - [No real-robot talk for now](no-real-robot-talk-for-now.md) — robot not connected: don't propose real-robot/camera tests; focus on sim work
+- [No more proof-only tests](no-more-proof-only-tests.md) — Step 40 is the last evaluation test; then move forward, no experiments just to prove something
+- [Main-conference target](main-conference-target.md) — user wants a main-conference paper, not a workshop paper
+- [Goal: inspection (A) first](inspection-goal.md) — 23 Dec: gauge reading in sim; then how B helps, then C (hands)
+- [End goal: everything learned](everything-learned-goal.md) — 24 Dec: all tasks by RL/VLA policies, hard rules; scripted code is only baseline/teacher
+- [Local machine is a PC](local-machine-is-desktop-pc.md) — say "PC", not laptop; disk-full workaround
+- [Perception labels approved + plan](finder-labels-approved.md) — 25 Dec: sim values as training answers for perception nets (incl. lever, button, lamp); runtime camera+body sensors only
+- [Access ends early Jan 2027](access-ends-january.md) — PC and denver go away; docs and git must be complete

@@ -21,9 +21,17 @@ CHOICES = (0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.97, 0.99, 0.995)
 
 
 def main():
+  import sys
+
+  if "--found" in sys.argv:  # step 57: the reader retrained on finder-placed dials
+    from g1pp import gauge_found as GF
+
+    reader, weights, tag = GF, GF.NEEDLE, "gauge_found"
+  else:
+    reader, weights, tag = GN, GN.WEIGHTS, "gauge_net"
   recs = []
   for backend in ("mujoco", "isaac"):
-    f = ROOT / f"output/inspect/results/gauge_net_{backend}_hdev.json"
+    f = ROOT / f"output/inspect/results/{tag}_{backend}_hdev.json"
     if f.exists():
       recs += json.loads(f.read_text())
       print("development records:", f.name)
@@ -32,16 +40,16 @@ def main():
     for rec in recs:
       for r in [rec["first"], *rec["repeat"], *rec["second"], *rec["side"]]:
         if r is not None:
-          r["ok"] = GN.accept(r, GN.Gates(min_conf=t))
+          r["ok"] = reader.accept(r, GN.Gates(min_conf=t))
     got = [E.decide(rec)["two views agree"][0] for rec in recs]
     read = [e for e in got if e is not None]
     wrong = sum(abs(e) > E.TOL for e in read)
     rows.append((t, len(read), wrong))
     print(f"confidence >= {t}: {len(read)} of {len(recs)} read, {wrong} wrong")
   best = min(rows, key=lambda x: (x[2], x[0]))
-  ck = torch.load(GN.WEIGHTS, map_location="cpu", weights_only=False)
+  ck = torch.load(weights, map_location="cpu", weights_only=False)
   ck["min_conf"] = best[0]
-  torch.save(ck, GN.WEIGHTS)
+  torch.save(ck, weights)
   print(f"chosen: {best[0]} ({best[1]} read, {best[2]} wrong on development scenes)")
 
 

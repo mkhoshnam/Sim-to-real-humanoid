@@ -4,6 +4,34 @@ This is the single place for the plan, status, results and lessons, written for 
 Keep it current and delete anything that stops being useful: dead runs, obsolete scripts, outdated notes. Videos of
 good policies and milestones only go in `output/video/`.
 
+## How to read this file (map, added 25 Dec)
+
+It is long (about 1 MB): open it in an editor and search for headings. [HANDOFF.md](HANDOFF.md) is the short version.
+The older blocks come first; inside a block the newest entry is often on top.
+
+| Search for | What is there |
+|---|---|
+| `## 1. Goal`, `## 2. Plan and status` | the first task and its status table (with the running status paragraph under it) |
+| `## 2c.` to `## 2h.` | pick-and-place by RL: moving cube, realism, safety layer, **frozen results (2h)** |
+| `## 2i. VLA track`, `Step 0` to `Step 31` | the VLA (GR00T), then looking again, grasping, holding when done |
+| `Step 32A` to `Step 43` | why MuJoCo and Isaac disagree; motor matching; reviews of the research direction |
+| `## Step 44` to `## Step 64` (below) | inspection, everything learned |
+| `## 3.` to `## 10.` (end) | what worked, the no-simulator audit, scripts, runs, environment, **lessons**, test plan |
+
+| Step | Inspection work (23-25 Dec) | Outcome |
+|---|---|---|
+| [44](#step44), [45](#step45) | read a gauge; harder gauges and Isaac | hand-written reader works |
+| [46](#step46) | walk up, read, press | clean test passed |
+| [47](#step47), [48](#step48) | turn a selector switch by hand-written control | 47 failed; 48 repaired, 29/40 |
+| [49](#step49) | the switch learned by RL | adopted |
+| [50](#step50) | gauge needle read by a network | adopted |
+| [51](#step51), [52](#step52), [53](#step53) | button, walk to the panel, joined round | adopted |
+| [54](#step54) | the policy decides when to stop | did not work |
+| [55](#step55) to [58](#step58) | walk that looks for the panel, finder network, round with gauge | adopted |
+| [59](#step59) to [62](#step62) | learned stop time, sentence planner, which reading to trust | round 84.0%, 0 wrong |
+| [63](#step63) | learned lever, button and lamp reading | adopted |
+| [64](#step64) | VLA for all skills | proposed, not started |
+
 ## 1. Goal (from the user, 2026-12-04)
 - **Task:** a humanoid (Unitree G1 + Dex3 hand) picks up a cube from a random place and puts it on a plate at a random
   place.
@@ -31,7 +59,7 @@ good policies and milestones only go in `output/video/`.
 | 9 | **Collision avoidance / safety** (user question, 2026-12-06) | analysed, not started: see section 5b. Proposed order: runtime safety layer + Isaac self-collision, then a colliding pusher (hand) in training, then table obstacles |
 | 10 | **Language-conditioned manipulation** | **Dec 16. [Step 28A2](#step28a2-results): with one confidence rule on both views, turning helps only when the first view has no defensible target; look − always-act +18.9 pp both kept (replicated); reference = look_raise_abs. Focus moved to grasping ([Step 30](#step30-orient)): V19a/b STOP; [V19c passed the MuJoCo shape screen](#step30-p3-results) but [does not transfer to Isaac](#step30-p4-results) (both kept +0.4 pp); v17b stays.** [Step 28A](#step28a-results): arm clearance adopted (removes turn disturbance, outcomes unchanged). **Dec 15. [Independent review of Steps 26–27](#review-26-27). Conditional look improved both-kept by 13.8 pp over always-act on fresh edge scenes. Always-look had the highest raw completion. Turning sometimes moves the object before the grasp controller starts. Next proposal covers turn clearance, fresh recovery and matched controls. No new runs launched.** Original plan: idea parked: use v13 as the expert in sim to generate demos (Isaac RTX images at VLA resolution ~224², proprio, actions, language "put the red cube on the blue plate", successes only, all DR kept) → LeRobot format → fine-tune GR00T (supports G1 + dexterous hands) or π0/π0.5 (openpi), SmolVLA if GPU-limited; same 10-dim action space at 50 Hz as action chunks (inference 50–150 ms); evaluate with the existing Isaac/MuJoCo tests; add a few hundred real demos. Fits the hard rule (camera + proprio only). Expect below-RL success at first; gains language and non-colour-coded objects |
 
-**FROZEN (user, 2026-12-11): v15 `model_4799` + `v15_bodysafe/export` + `output/dev/safety/safety_cfg_v15.json`; also v12, `v13_init`, v13 `model_4400`. Never modify or delete; new work starts from copies. Re-confirmed 23:50 ("keep them intact and never touch them"); file list, checksums and reproduction: section 2h. Shared-code changes must keep the default code path identical (opt-in flags) and be re-verified with the reproduction in section 2g.** **Handoff (Dec 18)** [Setup and archives](HANDOFF.md). **24 Dec · [Step 49](#step49): switch turning is being learned by PPO (running, tmux `pp_switch`); [Step 50](#step50) gauge network, [Step 51](#step51) button, [Step 52](#step52) walk to the panel, [Step 53](#step53) joined round. **25 Dec 09:40: switch 94%, button 99.8%, joined walk+turn round 82% (512 rounds); [Step 54](#step54) learned stop 81% with a hand-set line (not better than the hand-written rule). Weak part: the walk loses the panel. Running: `pp_approach`, `pp_stop` (to iteration 3200 / 3300).** [Step 48](#step48): the repaired hand-written method turns the switch 29/40 (25 confirmed, 0 false, 0 falls); full rounds 6/8.** Earlier: **24 Dec · [Step 47: turn a selector switch](#step47) STOPPED, 0 successes in the full robot** (grip works on a fixed-pelvis bench); [what we did since the last review](#since-review) and [message for the reviewer](#message-47). Nothing running. **24 Dec · [Step 46: walk up, read, press](#step46)** · clean test on 96 new rounds: 0 falls, 0 wrong readings, button pressed 38/48 with no false confirmation; simulation only. Nothing running. **24 Dec · [Step 45: harder gauges and Isaac](#step45)** · 23 Dec · [Step 44: goal A, inspection round](#step44) · gauge reader works in simulation: 88.5 % of scenes read with a sideways lean (65.8 % with one look), no wrong reading in 600 fresh scenes; not tested outside one renderer; no walking yet. **23 Dec · [Step 43 finished](#step43): neither run adopted, v17b stays.** Against +10 pp needed in both engines: V20a +3.3 MuJoCo / -0.7 Isaac, V20b (with shape input) +5.6 / -3.6. Tipping barely changed. Nothing running. **23 Dec · [Independent Step 42 review and proposed inspection task](#inspection-review-23)** · Observation correction retired. Offline re-score of 39,936 episodes found v13 ahead of v17b on stable transfers with 10 mm clearance (+8.3 pp MuJoCo, +6.3 Isaac). Exploratory only. No live runs or promotion. **22 Dec · [Independent Step 41 review](#review-gate-41)** · With recent closures matched, first-contact band crossings were 19% vs 21% in MuJoCo and 92% vs 91% in Isaac (contact vs controls). Recalibrate before a small opt-in pilot. CPU review only. **22 Dec · [Algorithm, proofs, prior art and CPU prototype](#algorithm-41-dec22)** · Grip limits diverged before valid object vision in all 98,304 Step 40 grip records. Proposed one later decision with a matched finger-timing control. Offline feasibility only. No live gains claimed, no training or promotion. **22 Dec · [Independent Step 40 review and proposed solution](#review-40-dec22)** · End confirmation runs. The agreement rule is inconclusive. Exploratory V19c 0.60 versus v17b 0.75 gained 5.18 / 6.93 pp on single-object stable finish. Keep the full-system reference unchanged. See proposed integration and finger coordination work. No new runs started. **21 Dec · [Independent Step 39 review](#review-39-dec21)** · Registered results reproduced. Grip rankings reverse in all six policy/seed cells, with v15 Isaac individually uncertain. New exploratory findings include an early lift gap, all four prior harms on seed 12 and a pilot agreement rule at 35.5% cost. No adoption or new runs. **Original handover follows.** **Dec 23 · [Step 42](#step42) closed, no new method:** correcting observations fails badly; correcting commands gives a confirmed modest gain (+3.8 pp on half-stiffness motors, +2.3 pp in Isaac; 3,072 fresh episodes per cell), an established technique. Nothing running; no training. Dec 22 · [Proposed algorithm: command-anchored feedback gating](#algorithm-cafg) (offline only, nothing run; novelty not certified). **Dec 22 19:00 · [Step 40 results and opinion](#step40-results)** · 1,152/1,152 valid. Closing-versus-opening disagreement confirmed on fresh seeds in four policies (H1 and H3 pass, 4/4); no detectable engine difference in arm speed 0.6 / 0.85 or in the 2 × 2 interaction; agreement rule **inconclusive**, method claim not supported. **Last proof-only test (user). Nothing is running.** Next: the user decides on writing. **Dec 21 22:00 · [Step 39 results and opinion](#step39-results)** · 720/720 valid. **The grip disagreement generalises:** C(c13 − o07) v17b −9.6 [−12.7, −6.5] (H1, 5th replication), v15 −6.5 [−10.0, −3.0], v13 −6.0 [−9.5, −2.5] (H2 both PASS); in all three, MuJoCo prefers slower opening and Isaac faster closing. Arm speed mostly agrees in direction (fast clearly worse everywhere; flagged size gaps v17b fast +5.6, v15 slow −4.9). The adaptive procedure had the lowest loss (1.98 pp) and fewest harmful adoptions but failed its registered cost bar (69% vs 60% of full two-engine cost). The fixed prior pick was harmful in a third of selections. Nothing running; next steps await the user's decision. **Dec 21 (later) · [Scoring fix and budget curve](#budget-dec21)** · P4 rescored against one reference: 7/8, 1/1, meets the registered rule, but only on its own split; as-run report reproduced byte for byte and kept. Budget curve (offline, six seeds): detecting the −8.6 pp grip gap from one seed takes ~1,000 episodes per setting per engine (98% vs 67% at 512); 80% power needs ≈920 / 2,400 / 6,500 episodes for 8 / 5 / 3 pp. The Step 37 eight-item benchmark has a split-half ceiling of 5/8, so its 7/8 rule was underpowered. MuJoCo-heavy allocation gives only modest gains; no selection rule beats the fixed c13. Nothing running. **Dec 21 · [Independent review and scoring correction](#review-37-dec21)** · [Step 37](#step37-results) 512/512. The v17b grip effect replicated. Balanced replay understated the gap while giving the same point-estimate choices. The original P4 verdict mixes reference sets. Consistent probe exclusion gives 7/8 and 1/1 on its specified split, but no seed-disjoint split passes. No dependable shortcut or minimum budget established. Pooled v17b c13 minus o07 on seeds 5–10 was −2.26 pp in MuJoCo, +6.35 in Isaac. Next question proposed only — choose a setting at measured cost with explicit loss limits. See the [original answer](#answer-dec21), [reviewer message](output/vla/q37/reviewer_message_37.md) and [earlier direction](#direction-dec20) for provenance. **Dec 20 · [Step 36 results](#step36-results)** · all four registered tests PASS on fresh seeds 7+8 (432 runs, valid): under full feedback the engines pick opposite grip settings for the actual 35A2 decision (C_dec −10.3 [−13.9, −6.8]; following MuJoCo costs Isaac 7.2 pp stable finish); balanced replay of identical commands does not show it (−1.7 [−3.7, +0.4]; full − replay −8.6 [−12.6, −4.6]); handing over to the policy at grasp onset restores it fully (−11.4). Exception: on the box replay sees most of it. One policy so far; next Step 37 (second policy V19c). Nothing running. [Response to the review](#step35-response): all four qualifications accepted. [35D](#step35d) (offline, bounded): at grasp onset the engine difference in the policy's grip decision enters mainly through the arm-velocity encoders, independent of rate; the rate-dependent part has no consistent dominant input, so the branch stops. **Dec 20 · [Independent Step 35 review](#step35-review)** · [35C](#step35c-results) F1 and F2 reproduced. On sustained lift, the cross-engine closing-rate difference shifts by −17.9 pp [−24.4, −11.6] from balanced replay to full feedback. Sharing the first closing run attenuates the gap by 11.6 pp. Retry timing supports a later contribution, with no unique 60/40 causal split. The held-out 35A2 choice also changes opening speed, which matters for stable finish. Proposed next steps are a bounded offline input check and a fresh matched c13 vs o07 decision test. No new runs launched. [Original reviewer message](output/vla/q35/reviewer_message_35.md). **Dec 20 · [Step 35B results](#step35b-results)** · open-loop replay of identical commands in both engines (96 runs): without the policy the engines AGREE on the closing-rate effect on sustained lift (MuJoCo +27.3, Isaac +26.9, difference **+0.4 [−4.0, +4.7]**; B1 and B2 not confirmed). The closed-loop disagreement (35A: −17.4) therefore comes from the policy's feedback. Exploratory: most of the closed-loop difference already exists by the end of the first grasp attempt (c13 − c07 by attempt 1: MuJoCo −2.0, Isaac +12.6). Identical commands still leave the wrist 1.7–3.6 cm apart between engines. Next: 35C hand-over test (identical commands up to the start / end of the first grasp, then the policy). **Dec 20 · [Step 35A2 results](#step35a2-results)** · held-out decision test on fresh seeds 5+6 (144 runs): following MuJoCo's grip choice costs **5.6 [3.2, 7.8] pp** stable finish in Isaac (D1, D4 confirmed); MuJoCo's own preference is weak on stable finish (+2.1 [−0.3, +4.6], D2 not confirmed) but clear on kept (+4.5 [2.1, 6.9]). Nothing running. **Dec 20 · [Step 35A results](#step35a-results)** · 168 runs, seed 4: grip-rate disagreement replicated a 3rd time (H2, −14.9 [−19.9, −10.2]); for lifting, the closing rate alone carries it (H3: C_close −17.4, C_open −1.1); for stable finish, closing and opening contribute about equally (H1 not confirmed). MuJoCo's best choice is slow opening, Isaac's fast closing; held-out cost of following MuJoCo 5.9 [−0.7, 11.7] pp, not established. v15 recheck PASS (110/128). Disk: deleted 11 GB of per-episode npz traces of finished Steps 24–31A2 (reports, JSON and logs kept). **Dec 19 · [Step 34E2 results](#step34e2-results)** · confirmation on new layouts (seed 3, 120 runs): H1 CONFIRMED (grip rate ×1.3, which scales closing AND opening, on stable finish: MuJoCo −3.2, Isaac +3.5, difference −6.6 [−11.5, −1.8]); H2 NOT confirmed (slow arm difference −2.7 [−8.2, +3.0], same direction); H3 half (V19c agrees; grip ×0.7 now disagrees, +7.7 [+3.2, +12.1]); H4 CONFIRMED (per-trial excess > 0 on all 4 objects). Pooled regret 4.6 [0.0, 10.7], rule not met. Seeds 2+3 (descriptive): Isaac rewards a faster grip rate strongly (gr13 − gr07 = +11.5 pp), MuJoCo does not (−1.1); difference −12.7 [−16.5, −9.1], same sign on all four objects. Correction after the 2nd review of Dec 19: `--grasp_rate` limits closing and opening symmetrically in both engines, so this is a grip-rate effect, not a closing-speed effect. Nothing running. **Dec 19 · [Step 34C/E](#step34ce)** · 34E (fresh layouts, 120 runs): the engines disagree on the effect of 2 of 4 changes on stable finish; faster grip closing ×1.3 is −3.3 pp in MuJoCo and +5.5 in Isaac (difference −8.7 [−13.5, −4.1]); slower arm +2.1 vs +7.6. Pooled best choice is the same (slow arm, regret 0); tall narrow cylinder regret 6–9 pp. Per-trial disagreement replicates on fresh layouts. 34C: identical body parameters; solver, damping, integrator, self-collision and a settled start do not remove the early arm-response gap or the outcome disagreement. **Dec 19 · [Step 34A/B](#step34)** · v15 default-path check PASS (109/128). Removing the three MuJoCo-only differences (finger offset, balance feedback, cube inertia) does not reduce cross-engine disagreement (topple excess change −5.9 to +5.0 pp, stable finish 0 to +3.7, CIs mostly include 0). Redrawing finger offsets per run drops repeat AUC 0.92 → 0.78. Without any policy, holding the start pose already gives a 20–27 mm wrist gap within 0.2 s despite identical nominal parameters. Reference unchanged, nothing running. **Dec 19 · [Step 33 independent review](#step33-review)** · [Overnight data](#step33) show excess disagreement between engines on matched starts, also on the common stable finish. Repeat-based AUC measures ranking from known starts. No sensor limit established. More than half the +0.4 s positives had already toppled. Re-standardization reduces alarms on successes but also timely warnings on failures. [Step 32A](#step32a) interventions remain unproven. Reference unchanged. Check v15 before committing the new Isaac changes. No new runs launched in review. **Dec 18 · [Research review and new offline evidence](#view-value-review)** · Assigning the turn by instruction beat random allocation at the same turn count in two archive reconstructions. Simple score models showed no clear improvement over the absolute rule. [Literature, caveats and 28B pilot](docs/ACTIVE_PERCEPTION_REVIEW.md). Reference unchanged. Nothing launched. **Dec 18 · [Step 31B.3 complete](#step31b3-results)**. Matched scoring on 5,376 saved trials confirms a diameter gap in both engines. Narrow cylinders were much more tilted at lift. Loss stages differed by simulator. The opt-in startup change missed its threshold and stays off. [31B.1 v3](output/vla/q31b1_v3/report.md) removes raw mask timing leakage and still stops. Six Isaac checks complete, v15 success 109/128, no pending jobs. Keep v17b 5400 + `look_raise_abs` + `--done_hold`. [31B.3 plan](#step31b3) · [31B.2 protocol](#step31b2) · [Report](output/vla/q31b3/report.md). **Status (Dec 18, Step 31A2 reviewed)** [Independent review and proposed feasibility test](#step31a2-review) · [Protocol](#step31a2) · [Results](#step31a2-results). Keep v17b 5400 + `look_raise_abs` + `--done_hold` as the simulation reference. All four stress comparisons passed the registered margins. Observed falls after placement fell from 30 to 0 across stresses. Repeat 0 had 25 mismatches in 1,651 live firings, 18 already present at expert handover. The required diagnosis is below. No new runs launched. **Status (Dec 17, Step 31A reviewed)** [Independent review and proposed next experiments](#step31a-review). Reference = v17b 5400 + look_raise_abs + `--done_hold` under the [registered adoption rule](#step31a-live). [Live results](#step31a-results) show late falls 10 → 1, same 1,125/1,536 kept requests, both kept 412 → 424 of 768. V19c stays rejected. Trigger firings can occur without a correct lift. Check robustness and recovery first, then matched 31B. No new runs launched. Earlier: **Status (Dec 17, independent review)** [Phase 4 audit and next steps](#step30-p4-review). V19c failed the Isaac promotion test. v17b + `look_raise_abs` remains the reference. Under abs, 41 vs 11 placements were followed by a fall, while losses without a fall were 67 vs 74 (V19c vs v17b). All 15 traced V19c abs placement losses with a fall kept the target within 1 cm horizontally up to the fall. Diagnose late balance separately from tall-cylinder acquisition. Retain the comparison checkpoints. [Registered results](#step30-p4-results). No new runs launched. Earlier: **Status (Dec 16, 21:30 Berlin)** [Step 30 Phase 3 results](#step30-p3-results): **V19c (topple term, 35% cylinders) PASSES the shape screen**: standing cylinders +6.6 pp, blocks +5.6, falls −1.0; it repeats on 6 new seeds; pusher L4 +1.8, L0 −3.1 (at end −0.5). The V19d control (no topple) is worse than v17b, so the gain is not just extra training. Reviewer approved (Dec 17): V19c exported to `output/deploy/v19c6199`; [Phase 4 Isaac comparison](#step30-p4) (96 runs + 12 MuJoCo L0 jobs) running in `pp_q30i`. Earlier (18:44) V19c and V19d were started on the two A40s, with 45 MuJoCo jobs queued in `pp_v19cd_eval`. [Independent 28B geometry check](#review-28b-yaw) found a bottom-edge confound and an absolute-yaw shortcut. [Phase 3 decision and queue](#step30-p3). V19c tests the topple term at 35% cylinders. V19d is matched extra training without that term. v17b stays frozen. Step 30 Phase 2 screen done ([results](#step30-p2-results)): V19b (topple penalty) standing cylinders +7.4 pp, dropped off table −5.7, but blocks −3.5 and pusher success −2.9/−4.4; V19a weaker. Both STOP under the pre-registered gate (no export, no Isaac). 28B geometry: from the start pose only the right edge can hide a reachable object ([28B prep](#step28b-geometry)). [Reviewer review of 28A2 and V19 handoff](#review-28a2-v19). [28A2](#step28a2-results) complete. V1 +9.4 pp, B1 +18.9 pp. Use `look_raise_abs` as the working reference under the adoption rule. The 186 lone/lone rejections stayed below threshold on both views. [Step 30](#step30-p2) tests grasp acquisition after the [wrapper screen](#step30-p1-dev). Step 28A finished ([results](#step28a-results); 216 runs, protocol PASS): arm clearance `raise` ADOPTED for conditional look (pre-handoff disturbance >1 cm 5.0% → 0.8%, both kept +0.3 [−4.0, +4.4]); not for always-look (both kept −4.0). See the 28A2 review for the revised interpretation of the turning benefit. Always-look no longer beats look on fresh seeds (−0.3) and costs 6× the time.  Step 27 finished ([results](#step27)): on fresh seeds with the sensor-consistent controller, look − always-act both-kept +13.8 pp [+9.2, +18.4] (H1 confirmed); look beats wait (+9.1) and abstain (+13.2); look vs always-look −5.5 [−11.2, +0.1] (no claim; always-look slower, more disturbance).  Step 26b finished ([results](#step26b)): the timing-corrected controller removes stale releases (97% → 2%) but does not improve outcomes; by the pre-registered rule always-act keeps legacy timing, look-fixed passes narrowly. Looking again beats always-act by +7 to +9 pp kept (CIs exclude 0) with 3 repeats.  Step 26 audit ([results](#step26)): head RGB from Isaac RTX is never bit-repeatable, even on the same GPU. The policy replay matched on both GPUs at batch 64. Identical runs disagreed on about 19.5% of outcomes with equal aggregate GPU totals. The cause of 19 early physics differences remains open. Step 25 finished. Both registered tests failed. Looking again recovered 19 of 34 triggered requests, all strict, in an exploratory analysis. No promotion or new jobs. See [Step 25 independent review and Step 26 plan](#step25-review) in §2i for the corrected counts, timing audit and research roadmap. v7 two-step A remains the VLA reference. No robot motion. Candidate v17b `model_5400` packaged in `output/deploy/v17b5400/`. Reference v15 (frozen).** Final policy now v15 `model_4799` (`2026-12-11_14-03-05_v15_bodysafe/export`, same inputs as v13).** v14 timing experiment: no difference. v16 pusher clearance: negative result, stopped. **Previous final (fallback): v13 `model_4400`** (moving cube; export `2026-12-05_18-37-18_v13/export`, 63 inputs incl. camera-based cube velocity, deploy speed 0.75). MuJoCo (384 envs, `check_pusher.py`): cube moved elsewhere during the reach (stage 4, 16–17 cm p50 before the grasp) 76.8–82.6% vs v12 71.1%; static 78.1–82.0% vs v12 76.3%. Isaac zero-shot (2×64, v11b colours, strict 4 cm rule), v13 / v12: clean static 83.6 / 81.3, clean moving 83.6 / 86.7, noise static 70.3 / 63.3, noise moving 64.8 / 63.3; mean 75.6 / 73.6; falls 2.7 / 2.0%. Videos: `output/video/v13_it4400_mujoco_push4.mp4`, `output/video/v13_it4400_isaac_push4.mp4`. Fallback: v12 `model_3800` (`v12/export`, 60 inputs).
+**FROZEN (user, 2026-12-11): v15 `model_4799` + `v15_bodysafe/export` + `output/dev/safety/safety_cfg_v15.json`; also v12, `v13_init`, v13 `model_4400`. Never modify or delete; new work starts from copies. Re-confirmed 23:50 ("keep them intact and never touch them"); file list, checksums and reproduction: section 2h. Shared-code changes must keep the default code path identical (opt-in flags) and be re-verified with the reproduction in section 2g.** **Handoff (Dec 18)** [Setup and archives](HANDOFF.md). **24 Dec · [Step 49](#step49): switch turning is being learned by PPO (running, tmux `pp_switch`); [Step 50](#step50) gauge network, [Step 51](#step51) button, [Step 52](#step52) walk to the panel, [Step 53](#step53) joined round. **25 Dec 09:40: switch 94%, button 99.8%, joined walk+turn round 82% (512 rounds); [Step 54](#step54) learned stop 81% with a hand-set line (not better than the hand-written rule). **25 Dec 13:00: learned finder ([Step 57](#step57)) raised the joined walk+turn round to 85.5% (512 rounds); [Step 58](#step58) added a gauge read on the way.** **25 Dec 17:40: full round with learned walk, start, switch, finder and gauge trust: 84.0% on 256 fresh rounds with a random gauge place, 0 wrong readings ([Step 62](#step62)); waiting for the user on training answers for lever / button / lamp.** **25 Dec 18:36: answered yes; [Step 63](#step63) trains the lever, button and lamp networks (done: round 83.6% with all of them). Nothing running.** [Step 48](#step48): the repaired hand-written method turns the switch 29/40 (25 confirmed, 0 false, 0 falls); full rounds 6/8.** Earlier: **24 Dec · [Step 47: turn a selector switch](#step47) STOPPED, 0 successes in the full robot** (grip works on a fixed-pelvis bench); [what we did since the last review](#since-review) and [message for the reviewer](#message-47). Nothing running. **24 Dec · [Step 46: walk up, read, press](#step46)** · clean test on 96 new rounds: 0 falls, 0 wrong readings, button pressed 38/48 with no false confirmation; simulation only. Nothing running. **24 Dec · [Step 45: harder gauges and Isaac](#step45)** · 23 Dec · [Step 44: goal A, inspection round](#step44) · gauge reader works in simulation: 88.5 % of scenes read with a sideways lean (65.8 % with one look), no wrong reading in 600 fresh scenes; not tested outside one renderer; no walking yet. **23 Dec · [Step 43 finished](#step43): neither run adopted, v17b stays.** Against +10 pp needed in both engines: V20a +3.3 MuJoCo / -0.7 Isaac, V20b (with shape input) +5.6 / -3.6. Tipping barely changed. Nothing running. **23 Dec · [Independent Step 42 review and proposed inspection task](#inspection-review-23)** · Observation correction retired. Offline re-score of 39,936 episodes found v13 ahead of v17b on stable transfers with 10 mm clearance (+8.3 pp MuJoCo, +6.3 Isaac). Exploratory only. No live runs or promotion. **22 Dec · [Independent Step 41 review](#review-gate-41)** · With recent closures matched, first-contact band crossings were 19% vs 21% in MuJoCo and 92% vs 91% in Isaac (contact vs controls). Recalibrate before a small opt-in pilot. CPU review only. **22 Dec · [Algorithm, proofs, prior art and CPU prototype](#algorithm-41-dec22)** · Grip limits diverged before valid object vision in all 98,304 Step 40 grip records. Proposed one later decision with a matched finger-timing control. Offline feasibility only. No live gains claimed, no training or promotion. **22 Dec · [Independent Step 40 review and proposed solution](#review-40-dec22)** · End confirmation runs. The agreement rule is inconclusive. Exploratory V19c 0.60 versus v17b 0.75 gained 5.18 / 6.93 pp on single-object stable finish. Keep the full-system reference unchanged. See proposed integration and finger coordination work. No new runs started. **21 Dec · [Independent Step 39 review](#review-39-dec21)** · Registered results reproduced. Grip rankings reverse in all six policy/seed cells, with v15 Isaac individually uncertain. New exploratory findings include an early lift gap, all four prior harms on seed 12 and a pilot agreement rule at 35.5% cost. No adoption or new runs. **Original handover follows.** **Dec 23 · [Step 42](#step42) closed, no new method:** correcting observations fails badly; correcting commands gives a confirmed modest gain (+3.8 pp on half-stiffness motors, +2.3 pp in Isaac; 3,072 fresh episodes per cell), an established technique. Nothing running; no training. Dec 22 · [Proposed algorithm: command-anchored feedback gating](#algorithm-cafg) (offline only, nothing run; novelty not certified). **Dec 22 19:00 · [Step 40 results and opinion](#step40-results)** · 1,152/1,152 valid. Closing-versus-opening disagreement confirmed on fresh seeds in four policies (H1 and H3 pass, 4/4); no detectable engine difference in arm speed 0.6 / 0.85 or in the 2 × 2 interaction; agreement rule **inconclusive**, method claim not supported. **Last proof-only test (user). Nothing is running.** Next: the user decides on writing. **Dec 21 22:00 · [Step 39 results and opinion](#step39-results)** · 720/720 valid. **The grip disagreement generalises:** C(c13 − o07) v17b −9.6 [−12.7, −6.5] (H1, 5th replication), v15 −6.5 [−10.0, −3.0], v13 −6.0 [−9.5, −2.5] (H2 both PASS); in all three, MuJoCo prefers slower opening and Isaac faster closing. Arm speed mostly agrees in direction (fast clearly worse everywhere; flagged size gaps v17b fast +5.6, v15 slow −4.9). The adaptive procedure had the lowest loss (1.98 pp) and fewest harmful adoptions but failed its registered cost bar (69% vs 60% of full two-engine cost). The fixed prior pick was harmful in a third of selections. Nothing running; next steps await the user's decision. **Dec 21 (later) · [Scoring fix and budget curve](#budget-dec21)** · P4 rescored against one reference: 7/8, 1/1, meets the registered rule, but only on its own split; as-run report reproduced byte for byte and kept. Budget curve (offline, six seeds): detecting the −8.6 pp grip gap from one seed takes ~1,000 episodes per setting per engine (98% vs 67% at 512); 80% power needs ≈920 / 2,400 / 6,500 episodes for 8 / 5 / 3 pp. The Step 37 eight-item benchmark has a split-half ceiling of 5/8, so its 7/8 rule was underpowered. MuJoCo-heavy allocation gives only modest gains; no selection rule beats the fixed c13. Nothing running. **Dec 21 · [Independent review and scoring correction](#review-37-dec21)** · [Step 37](#step37-results) 512/512. The v17b grip effect replicated. Balanced replay understated the gap while giving the same point-estimate choices. The original P4 verdict mixes reference sets. Consistent probe exclusion gives 7/8 and 1/1 on its specified split, but no seed-disjoint split passes. No dependable shortcut or minimum budget established. Pooled v17b c13 minus o07 on seeds 5–10 was −2.26 pp in MuJoCo, +6.35 in Isaac. Next question proposed only — choose a setting at measured cost with explicit loss limits. See the [original answer](#answer-dec21), [reviewer message](output/vla/q37/reviewer_message_37.md) and [earlier direction](#direction-dec20) for provenance. **Dec 20 · [Step 36 results](#step36-results)** · all four registered tests PASS on fresh seeds 7+8 (432 runs, valid): under full feedback the engines pick opposite grip settings for the actual 35A2 decision (C_dec −10.3 [−13.9, −6.8]; following MuJoCo costs Isaac 7.2 pp stable finish); balanced replay of identical commands does not show it (−1.7 [−3.7, +0.4]; full − replay −8.6 [−12.6, −4.6]); handing over to the policy at grasp onset restores it fully (−11.4). Exception: on the box replay sees most of it. One policy so far; next Step 37 (second policy V19c). Nothing running. [Response to the review](#step35-response): all four qualifications accepted. [35D](#step35d) (offline, bounded): at grasp onset the engine difference in the policy's grip decision enters mainly through the arm-velocity encoders, independent of rate; the rate-dependent part has no consistent dominant input, so the branch stops. **Dec 20 · [Independent Step 35 review](#step35-review)** · [35C](#step35c-results) F1 and F2 reproduced. On sustained lift, the cross-engine closing-rate difference shifts by −17.9 pp [−24.4, −11.6] from balanced replay to full feedback. Sharing the first closing run attenuates the gap by 11.6 pp. Retry timing supports a later contribution, with no unique 60/40 causal split. The held-out 35A2 choice also changes opening speed, which matters for stable finish. Proposed next steps are a bounded offline input check and a fresh matched c13 vs o07 decision test. No new runs launched. [Original reviewer message](output/vla/q35/reviewer_message_35.md). **Dec 20 · [Step 35B results](#step35b-results)** · open-loop replay of identical commands in both engines (96 runs): without the policy the engines AGREE on the closing-rate effect on sustained lift (MuJoCo +27.3, Isaac +26.9, difference **+0.4 [−4.0, +4.7]**; B1 and B2 not confirmed). The closed-loop disagreement (35A: −17.4) therefore comes from the policy's feedback. Exploratory: most of the closed-loop difference already exists by the end of the first grasp attempt (c13 − c07 by attempt 1: MuJoCo −2.0, Isaac +12.6). Identical commands still leave the wrist 1.7–3.6 cm apart between engines. Next: 35C hand-over test (identical commands up to the start / end of the first grasp, then the policy). **Dec 20 · [Step 35A2 results](#step35a2-results)** · held-out decision test on fresh seeds 5+6 (144 runs): following MuJoCo's grip choice costs **5.6 [3.2, 7.8] pp** stable finish in Isaac (D1, D4 confirmed); MuJoCo's own preference is weak on stable finish (+2.1 [−0.3, +4.6], D2 not confirmed) but clear on kept (+4.5 [2.1, 6.9]). Nothing running. **Dec 20 · [Step 35A results](#step35a-results)** · 168 runs, seed 4: grip-rate disagreement replicated a 3rd time (H2, −14.9 [−19.9, −10.2]); for lifting, the closing rate alone carries it (H3: C_close −17.4, C_open −1.1); for stable finish, closing and opening contribute about equally (H1 not confirmed). MuJoCo's best choice is slow opening, Isaac's fast closing; held-out cost of following MuJoCo 5.9 [−0.7, 11.7] pp, not established. v15 recheck PASS (110/128). Disk: deleted 11 GB of per-episode npz traces of finished Steps 24–31A2 (reports, JSON and logs kept). **Dec 19 · [Step 34E2 results](#step34e2-results)** · confirmation on new layouts (seed 3, 120 runs): H1 CONFIRMED (grip rate ×1.3, which scales closing AND opening, on stable finish: MuJoCo −3.2, Isaac +3.5, difference −6.6 [−11.5, −1.8]); H2 NOT confirmed (slow arm difference −2.7 [−8.2, +3.0], same direction); H3 half (V19c agrees; grip ×0.7 now disagrees, +7.7 [+3.2, +12.1]); H4 CONFIRMED (per-trial excess > 0 on all 4 objects). Pooled regret 4.6 [0.0, 10.7], rule not met. Seeds 2+3 (descriptive): Isaac rewards a faster grip rate strongly (gr13 − gr07 = +11.5 pp), MuJoCo does not (−1.1); difference −12.7 [−16.5, −9.1], same sign on all four objects. Correction after the 2nd review of Dec 19: `--grasp_rate` limits closing and opening symmetrically in both engines, so this is a grip-rate effect, not a closing-speed effect. Nothing running. **Dec 19 · [Step 34C/E](#step34ce)** · 34E (fresh layouts, 120 runs): the engines disagree on the effect of 2 of 4 changes on stable finish; faster grip closing ×1.3 is −3.3 pp in MuJoCo and +5.5 in Isaac (difference −8.7 [−13.5, −4.1]); slower arm +2.1 vs +7.6. Pooled best choice is the same (slow arm, regret 0); tall narrow cylinder regret 6–9 pp. Per-trial disagreement replicates on fresh layouts. 34C: identical body parameters; solver, damping, integrator, self-collision and a settled start do not remove the early arm-response gap or the outcome disagreement. **Dec 19 · [Step 34A/B](#step34)** · v15 default-path check PASS (109/128). Removing the three MuJoCo-only differences (finger offset, balance feedback, cube inertia) does not reduce cross-engine disagreement (topple excess change −5.9 to +5.0 pp, stable finish 0 to +3.7, CIs mostly include 0). Redrawing finger offsets per run drops repeat AUC 0.92 → 0.78. Without any policy, holding the start pose already gives a 20–27 mm wrist gap within 0.2 s despite identical nominal parameters. Reference unchanged, nothing running. **Dec 19 · [Step 33 independent review](#step33-review)** · [Overnight data](#step33) show excess disagreement between engines on matched starts, also on the common stable finish. Repeat-based AUC measures ranking from known starts. No sensor limit established. More than half the +0.4 s positives had already toppled. Re-standardization reduces alarms on successes but also timely warnings on failures. [Step 32A](#step32a) interventions remain unproven. Reference unchanged. Check v15 before committing the new Isaac changes. No new runs launched in review. **Dec 18 · [Research review and new offline evidence](#view-value-review)** · Assigning the turn by instruction beat random allocation at the same turn count in two archive reconstructions. Simple score models showed no clear improvement over the absolute rule. [Literature, caveats and 28B pilot](docs/ACTIVE_PERCEPTION_REVIEW.md). Reference unchanged. Nothing launched. **Dec 18 · [Step 31B.3 complete](#step31b3-results)**. Matched scoring on 5,376 saved trials confirms a diameter gap in both engines. Narrow cylinders were much more tilted at lift. Loss stages differed by simulator. The opt-in startup change missed its threshold and stays off. [31B.1 v3](output/vla/q31b1_v3/report.md) removes raw mask timing leakage and still stops. Six Isaac checks complete, v15 success 109/128, no pending jobs. Keep v17b 5400 + `look_raise_abs` + `--done_hold`. [31B.3 plan](#step31b3) · [31B.2 protocol](#step31b2) · [Report](output/vla/q31b3/report.md). **Status (Dec 18, Step 31A2 reviewed)** [Independent review and proposed feasibility test](#step31a2-review) · [Protocol](#step31a2) · [Results](#step31a2-results). Keep v17b 5400 + `look_raise_abs` + `--done_hold` as the simulation reference. All four stress comparisons passed the registered margins. Observed falls after placement fell from 30 to 0 across stresses. Repeat 0 had 25 mismatches in 1,651 live firings, 18 already present at expert handover. The required diagnosis is below. No new runs launched. **Status (Dec 17, Step 31A reviewed)** [Independent review and proposed next experiments](#step31a-review). Reference = v17b 5400 + look_raise_abs + `--done_hold` under the [registered adoption rule](#step31a-live). [Live results](#step31a-results) show late falls 10 → 1, same 1,125/1,536 kept requests, both kept 412 → 424 of 768. V19c stays rejected. Trigger firings can occur without a correct lift. Check robustness and recovery first, then matched 31B. No new runs launched. Earlier: **Status (Dec 17, independent review)** [Phase 4 audit and next steps](#step30-p4-review). V19c failed the Isaac promotion test. v17b + `look_raise_abs` remains the reference. Under abs, 41 vs 11 placements were followed by a fall, while losses without a fall were 67 vs 74 (V19c vs v17b). All 15 traced V19c abs placement losses with a fall kept the target within 1 cm horizontally up to the fall. Diagnose late balance separately from tall-cylinder acquisition. Retain the comparison checkpoints. [Registered results](#step30-p4-results). No new runs launched. Earlier: **Status (Dec 16, 21:30 Berlin)** [Step 30 Phase 3 results](#step30-p3-results): **V19c (topple term, 35% cylinders) PASSES the shape screen**: standing cylinders +6.6 pp, blocks +5.6, falls −1.0; it repeats on 6 new seeds; pusher L4 +1.8, L0 −3.1 (at end −0.5). The V19d control (no topple) is worse than v17b, so the gain is not just extra training. Reviewer approved (Dec 17): V19c exported to `output/deploy/v19c6199`; [Phase 4 Isaac comparison](#step30-p4) (96 runs + 12 MuJoCo L0 jobs) running in `pp_q30i`. Earlier (18:44) V19c and V19d were started on the two A40s, with 45 MuJoCo jobs queued in `pp_v19cd_eval`. [Independent 28B geometry check](#review-28b-yaw) found a bottom-edge confound and an absolute-yaw shortcut. [Phase 3 decision and queue](#step30-p3). V19c tests the topple term at 35% cylinders. V19d is matched extra training without that term. v17b stays frozen. Step 30 Phase 2 screen done ([results](#step30-p2-results)): V19b (topple penalty) standing cylinders +7.4 pp, dropped off table −5.7, but blocks −3.5 and pusher success −2.9/−4.4; V19a weaker. Both STOP under the pre-registered gate (no export, no Isaac). 28B geometry: from the start pose only the right edge can hide a reachable object ([28B prep](#step28b-geometry)). [Reviewer review of 28A2 and V19 handoff](#review-28a2-v19). [28A2](#step28a2-results) complete. V1 +9.4 pp, B1 +18.9 pp. Use `look_raise_abs` as the working reference under the adoption rule. The 186 lone/lone rejections stayed below threshold on both views. [Step 30](#step30-p2) tests grasp acquisition after the [wrapper screen](#step30-p1-dev). Step 28A finished ([results](#step28a-results); 216 runs, protocol PASS): arm clearance `raise` ADOPTED for conditional look (pre-handoff disturbance >1 cm 5.0% → 0.8%, both kept +0.3 [−4.0, +4.4]); not for always-look (both kept −4.0). See the 28A2 review for the revised interpretation of the turning benefit. Always-look no longer beats look on fresh seeds (−0.3) and costs 6× the time.  Step 27 finished ([results](#step27)): on fresh seeds with the sensor-consistent controller, look − always-act both-kept +13.8 pp [+9.2, +18.4] (H1 confirmed); look beats wait (+9.1) and abstain (+13.2); look vs always-look −5.5 [−11.2, +0.1] (no claim; always-look slower, more disturbance).  Step 26b finished ([results](#step26b)): the timing-corrected controller removes stale releases (97% → 2%) but does not improve outcomes; by the pre-registered rule always-act keeps legacy timing, look-fixed passes narrowly. Looking again beats always-act by +7 to +9 pp kept (CIs exclude 0) with 3 repeats.  Step 26 audit ([results](#step26)): head RGB from Isaac RTX is never bit-repeatable, even on the same GPU. The policy replay matched on both GPUs at batch 64. Identical runs disagreed on about 19.5% of outcomes with equal aggregate GPU totals. The cause of 19 early physics differences remains open. Step 25 finished. Both registered tests failed. Looking again recovered 19 of 34 triggered requests, all strict, in an exploratory analysis. No promotion or new jobs. See [Step 25 independent review and Step 26 plan](#step25-review) in §2i for the corrected counts, timing audit and research roadmap. v7 two-step A remains the VLA reference. No robot motion. Candidate v17b `model_5400` packaged in `output/deploy/v17b5400/`. Reference v15 (frozen).** Final policy now v15 `model_4799` (`2026-12-11_14-03-05_v15_bodysafe/export`, same inputs as v13).** v14 timing experiment: no difference. v16 pusher clearance: negative result, stopped. **Previous final (fallback): v13 `model_4400`** (moving cube; export `2026-12-05_18-37-18_v13/export`, 63 inputs incl. camera-based cube velocity, deploy speed 0.75). MuJoCo (384 envs, `check_pusher.py`): cube moved elsewhere during the reach (stage 4, 16–17 cm p50 before the grasp) 76.8–82.6% vs v12 71.1%; static 78.1–82.0% vs v12 76.3%. Isaac zero-shot (2×64, v11b colours, strict 4 cm rule), v13 / v12: clean static 83.6 / 81.3, clean moving 83.6 / 86.7, noise static 70.3 / 63.3, noise moving 64.8 / 63.3; mean 75.6 / 73.6; falls 2.7 / 2.0%. Videos: `output/video/v13_it4400_mujoco_push4.mp4`, `output/video/v13_it4400_isaac_push4.mp4`. Fallback: v12 `model_3800` (`v12/export`, 60 inputs).
 
 **Open issues after v13:** (a) in Isaac the moving-cube gain is small (v12 already handled moved cubes there: 86.7% vs v13 83.6% clean, v13 better with noise); (b) Isaac falls slightly higher for v13 (2.7% vs 2.0%, mostly one seed's layouts); (c) pale cubes are not detected in Isaac at all (25% of episodes with the v12/v13 colour range): use clearly saturated cubes on the robot; (d) the camera velocity estimate is rough (error ~0.17 m/s at 0.27 m/s: latency + occlusion), real-camera check needed. v12 issues below still apply.
 
@@ -3331,6 +3359,287 @@ Plan: [above](#plan-shapes). Rule applied throughout: the actor gets only camera
 - **Cube-inheritance hypothesis (untested).** The grasp was learned on a cube (v13 / v15); cylinders arrived in v17 as a fine-tune, and every later run is a fine-tune of that line. Earlier measurement: the fingers strike the upper part of the cylinder and topple it. Test: train from scratch on mixed shapes, same v17 rewards in one copy, upright goal in the other; same screen and +10 pp bar; one round.
 - Other options: multi-simulator training to remove the disagreement ([PolySim](https://arxiv.org/abs/2510.01708) already does multi-simulator training; large build on our side); teacher-student (standard, e.g. [2504.05287](https://arxiv.org/html/2504.05287v3); the teacher uses simulator truth in training, so it conflicts with the user's rule unless the user says otherwise).
 - Dropped: retry after failure. In the Step 43 v17b recordings, never-lifted episodes that end with the object still standing at table height are only 4.9 % (MuJoCo) / 4.0 % (Isaac) of all episodes.
+
+<a id="step62"></a>
+<a id="step64"></a>
+## Step 64 · One VLA for all the inspection skills (25 Dec, PROPOSED, not started)
+
+User (25 Dec): "till now everything is RL, right? why not move to VLA and fine tune the VLA to do all of them?"
+
+**Not all RL:** movement is RL; finding, reading and start time are supervised or trial-and-error networks; the sentence
+planner is a ready language model; pick-and-place from a sentence already had a VLA (GR00T N1.7).
+
+**What speaks against simply replacing RL** (section 2i): on the same scenes VLA v7 reached 63-71% where the RL expert
+with a colour rule reached 91-97%; with noise and delay about 44%; delay cost about 10 points; shape words ignored.
+
+**Proposal, one step at a time, RL kept untouched as teacher and comparison:**
+1. Switch only: "turn the switch so the right end is up / down", demonstrations from the RL switch policy (camera and
+   body sensors only), fine-tune GR00T. **Pass mark: follows the sentence and turns it in at least 80% of tries**, else
+   stop and find out why.
+2. Add the button to the same model.
+3. Add walking: the VLA gives walk commands and arm targets, the RL standing / walking policy keeps balance.
+4. Full round; keep the separate gauge reader at first (this VLA outputs actions, not numbers).
+
+For the paper this alone is not new; a research question is still needed. Access to the machines ends early January.
+
+<a id="step63"></a>
+## Step 63 · Learned reading of the lever, the button and the lamp (25 Dec, DONE: adopted)
+
+**Approval (user, 25 Dec).** Asked whether the simulator's true values may be used as training answers for the lever
+angle, button and lamp networks. Answer: "ok I told you learn everything, if nothing is running try to train those as
+well". Training answers only; at run time the networks see camera and body sensors.
+
+**Pictures** (`scripts/finder/data.py`, new `--buttons` mode): lever 36,000 training + 2,000 + 6,000 views of switch
+panels, button about the same of push buttons with red and green distractors. `output/{lever,button}/data` (not in git).
+
+**Button and lamp.** The finder network with outputs "red cap" and "lit lamp" (`output/button/button.pt`,
+`scripts/finder/train.py --name button.pt`). `detect_button` takes its masks in place of the red and green colour rules;
+place and facing still come from depth and IMU. Opt-in: button term param `finder` (`eval_skill.py --finder`).
+
+**Lever** (`g1pp/lever_net.py`, `scripts/lever/train.py`, `output/lever/lever.pt`). The plate's place and facing come
+from depth as before; a small network reads the angle in place of the dark-pixel rule. Opt-in: `lever_net`
+(`eval_skill.py --lever`, `eval_round.py --lever`).
+- First try, straightened view only, 20 epochs: on 2,478 test views it answered 99% but was within 8 deg on 83% (hand
+  rule: answers 86%, within 8 deg on 93%). On the views both answer: 89% vs 93%. Misses: when only a narrow strip of the
+  plate shows, the fitted facing is wrong and the straightened view is smeared.
+- Second try: also the unstraightened view around the plate, mirrored pictures, 60 epochs, answers only above a sureness
+  line chosen on separate pictures.
+
+**Results.** Test pictures never used in training, with camera errors; lever values for 256x144 (160x90 in brackets).
+
+| lever, on views with a visible lever | answers | within 8 deg | off by more than 30 deg |
+|---|---|---|---|
+| network (second try) | 95% (96%) | 94% (95%) | 0 (0) |
+| dark-pixel rule | 86% (79%) | 93% (93%) | 0.9% (1.1%) |
+
+| button, 256x144 | found | false reports | centre error | lit lamp read lit | dark lamp read lit |
+|---|---|---|---|---|---|
+| network | 91% | 1.0% | 4.5 mm | 86% | 0.1% |
+| colour rules | 59% | 40% | 10.8 mm | 86% | 2.4% |
+
+At 160x90: found 77% vs 57%, false 2.6% vs 37% (`output/button/test_results.json`, `scripts/finder/eval_button.py`).
+
+| skill, learned legs, 512 tries, seed 123 | learned seeing | before |
+|---|---|---|
+| switch turned (finder + lever network) | 98.8% | 99.4% (finder + lever rule) |
+| button pressed (button finder) | 100% | 99.8% (colour rules) |
+
+Full round, the same 256 starts as step 62 (seed 777): switch turned 93.4% (94.1%), gauge read 88.7% (88.7%), wrong 0
+(0), both 83.6% (84.0%), falls 0. A difference of one round; no gain in the round, where the lever is close and clear.
+The gain is on hard views (test table). The learned start was trained with the old lever rule and was not retrained.
+
+Videos: `learned_round/round_j_lever_net.mp4`, `selector_switch/learned_finder_lever_it500_learned_legs.mp4`,
+`push_button/learned_finder_it600_learned_legs.mp4`.
+
+**Still not learned:** distances and facing from depth; IMU filter and motor control; the fixed order walk, read, turn;
+the button is not part of the full round; the sentence planner (step 61) is not connected to the round.
+
+## Step 62 · Which gauge reading to trust, learned; full round with all learned parts (25 Dec, DONE: 84%, no wrong reading)
+
+**Trust network** ([gauge_trust.py](src/g1pp/gauge_trust.py)): gets every reading of both readers (value, the needle
+network's confidence, dial size, viewing angle, how the others agree) and reports one value or "not sure". Trained on
+development rounds seeds 6 and 7 (5,102 readings; answer = right within 2%, from the gauge value, which the user
+allowed). Line chosen on seed 5: 0.9 (highest chance it gave any wrong answer there: 0.42). Seed 5: **82.8% read right,
+0 wrong** ("two pictures agree": 66.8% / 0; finder reader 81.3% / 2.0% wrong). The robot also takes pictures for 5 s
+after it starts to work.
+
+**Full test, fixed before running:** 256 rounds, seed 777, walk `approach_search_v1` 4799, switch 500, learned start
+(0.98, 0.6 s), finder, **gauge at a random place each round** (14-32 cm left of the switch, 6 cm below to 18 cm above;
+not on the right, where the arm works). Success = switch turned AND value within 2% of scale, the value being the trust
+network's. The two older readers are reported beside it.
+
+**Result (seed 777, `round_i_all_learned.json`, video `output/video/learned_round/round_i_all_learned.mp4`), 0 falls:**
+
+| | read right | read wrong | not sure | full success (read + switch) |
+|---|---:|---:|---:|---:|
+| learned trust (the one that counts) | **88.7%** | **0.0%** | 11.3% | **84.0%** |
+| "two pictures agree", step-50 reader | 68.4% | 0.0% | 31.6% | 65.6% |
+| "two pictures agree", finder reader | 81.6% | 2.3% | 16.0% | 78.1% |
+
+Switch turned **94.1%** (by start distance 98 / 95 / 89%), walking 4.5 s median, time limit in 7%. This afternoon's
+round (fixed gauge place, hand stop, old walk): switch 82.0%, full 63.3%.
+Still computed by hand: lever angle and facing from the found plate, the button (not in this round), 3D positions from
+depth, the order walk -> read -> switch (the sentence planner of step 61 is not yet connected to the round).
+
+<a id="step61"></a>
+## Step 61 · A sentence picks the learned skills (25 Dec, DONE: 35/40)
+
+[plan.py](scripts/instruct/plan.py): Qwen3-VL-2B (already on the machine, VLA environment), no training, no simulator
+values. Sentence -> ordered list of `read_gauge`, `turn_switch_up`, `turn_switch_down`, `press_button`, or nothing.
+Prompt adjusted on 15 development sentences (15/15), then 40 test sentences scored once: **35/40 exactly right**. All 5
+mistakes do something that was not asked: "right end points to the floor" -> up; "do not turn the switch off" -> off;
+"replace the gauge" and "what time is it" -> acts; "read and weld" -> reads. So a real system must show the plan and get
+the operator's OK before moving, or use a larger model (not tried). `output/instruct/`.
+
+<a id="step60"></a>
+## Step 60 · When to stop walking, learned by trial and error (25 Dec, DONE: adopted)
+
+**How.** 1,024 robots walk and start the switch policy at random moments; kept: the walking policy's inputs at that
+moment (and 0.25 / 0.5 s before) and whether the switch got turned ([data.py](scripts/stop/data.py), 4,096 records).
+A small network ([when_to_work.py](src/g1pp/when_to_work.py)) predicts "start now: will it work?". Held-out records:
+chances match the outcomes in every distance band. **Lesson:** a line of 0.5 failed (39%) because the first moment above
+the line is the weakest one; the line must be high.
+
+**Line chosen on development rounds** (seed 5, 256 each): 0.5/0.8/0.95/0.98/0.995/0.999/0.9995 gave
+39/70/82/81/84/85/85%; 0.98 held 0.6 s 85.5% (walk 4.8 s), held 1.5 s 85%; hand rule 85.5% (7.8 s).
+
+**Fresh rounds (seed 777), 0.98 held 0.6 s:** switch turned **81.6%** (hand rule 80.5% and 82.0% in two runs), walking
+**5.0 s** instead of 7.9 s, 0 falls, time limit hit in 20% (26-27%). Same success, less walking. `eval_round.py --when
+output/when_to_work/net.pt --chance 0.98 --hold 0.6`; video `output/video/learned_round/round_h_learned_start.mp4`.
+
+<a id="step59"></a>
+## Step 59 · Everything learned: what is still hand-written (25 Dec, PLAN)
+
+User (25 Dec): "finish the curent run whatever they are, then make everything, literally everything learning and then we
+can discuss about the necxt steps". Current runs: development gauge round, no-gauge comparison, walk search training.
+
+| Part | Now | To make it learned | Training signal |
+|---|---|---|---|
+| walking, standing, steering, switch hand, button hand | learned | - | - |
+| finding switch plate and dial; reading the needle | learned (the round still places the dial by hand-written search) | use the finder placement once it is not worse | approved earlier |
+| switch position, facing, lever angle | computed by hand from the mask | network | simulator answers: **asked, not yet approved** |
+| button and lamp | colour thresholds | network | simulator answers: **asked, not yet approved** |
+| when to stop walking | hand rule | trial and error (PPO), a new design: step 54 failed | rewards |
+| when to take a gauge picture, when to trust a reading | script, "two pictures agree" | small network | gauge value (approved) / rewards |
+| which skill to run, from the operator's sentence | script | small language model or classifier (step 5) | written example sentences |
+
+Not counted: the robot's own motor control and its IMU filter (built-in software on the real G1).
+
+**How others do it** (asked by the user, 25 Dec; from search summaries, papers not yet read in full): VIRAL
+(arXiv 2511.15200) and DoorMan (arXiv 2512.01061), both on a Unitree G1: a teacher policy that sees the simulator's
+state is trained by RL, then a camera + joint student copies it (DAgger), with heavy randomisation of lighting,
+materials, camera and delays; DoorMan then fine-tunes the student with a success/fail signal. Code:
+NVlabs/GR00T-VisualSim2Real. So the common method **uses simulator truth during training** (never at run time). That is
+outside this project's rule except for the two finders: asked the user.
+
+<a id="step58"></a>
+## Step 58 · One inspection round: walk up, read the gauge, turn the switch (25 Dec, DONE: 63%, no wrong reading)
+
+**Round.** The panel now carries a gauge 20 cm to the left of the selector switch (random face of 12, random value per
+round; [inspect_world.py](src/g1pp/tasks/approach/inspect_world.py)). The learned walk brings the robot there; while
+walking, once a second when its camera sees the panel within 1.2 m, and at the start of the work, the robot takes a
+1280x720 still with its head camera (rendered with camera errors). A value is reported only when two stills agree
+within 2% of scale, else "not sure". Then the learned switch policy turns the switch as the operator asks.
+Code: [gauge_round.py](scripts/gauge_round.py), `eval_round.py --gauge`. Robot inputs only: still, waist encoders,
+IMU gravity, the operator's scale.
+
+**Large test, fixed before running** (25 Dec): 256 rounds, seed 777 (new), finder on, walk `approach_v2` 3000, switch
+500, hand-written stop. Full success = switch turned at the end AND value within 2% of scale. The reader that counts is
+the step-50 one (`gauge_net`); finder + retrained needle (`gauge_found`) is reported beside it. Wrong readings are
+reported separately. Smoke test (32 rounds, seed 321): 0 wrong, full success 66% / 75%.
+
+**Result (256 rounds, seed 777, `output/inspect/round_learned/round_g_gauge.json`, video
+`output/video/learned_round/round_g_gauge.mp4`, 4 successes + 4 failures), 0 falls:**
+
+| | read right | read wrong | not sure | full success (read + switch) |
+|---|---:|---:|---:|---:|
+| step-50 reader (the one that counts) | 55.1% | **0.0%** | 44.9% | **54.3%** |
+| finder + retrained needle (beside it) | 67.6% | 3.1% | 29.3% | 66.8% |
+
+Switch turned 81.3%. The failed clips show "not sure" on dark dial faces and on dials cut off at the top of the
+picture when the robot is close.
+
+**That result was wrong: a bug in my world (found 25 Dec 14:00).** The needle was black on every face. On faces 1 and 2
+(black dials, which have a white / yellow needle) it was invisible: the step-50 reader read 0% of those rounds (49 of
+256 in the development run, seed 5), and the finder reader read face 2 with a needle it could not see (47% of its
+readings wrong). Fixed: each face now has its own needle colour, length and width. Old numbers and video kept as
+`round_g_gauge_black_needle_bug.*`. Same test rerun below (bug fix, nothing tuned). No-gauge run on seed 777: switch
+turned 80.5% (with gauge 81.3%), so the gauge does not disturb the switch; seed 777 is harder than 321 (85.5%).
+
+**Result with the fixed needle (same 256 rounds, seed 777; `round_g_gauge.json`, video `round_g_gauge.mp4`), 0 falls:**
+
+| | read right | read wrong | not sure | full success (read + switch) |
+|---|---:|---:|---:|---:|
+| step-50 reader (the one that counts) | 63.3% | **0.0%** | 36.7% | **63.3%** |
+| finder + retrained needle (beside it) | 78.5% | 0.8% (2 rounds) | 20.7% | 78.5% |
+
+Switch turned 82.0%. Development run (seed 5): 66.0% and 82.0% (finder reader 0.8% wrong). The finder reader now reads
+much more with 2 wrong of 256; its wrong readings on the older gauge test scenes (above) are why it does not count yet.
+
+<a id="step57"></a>
+## Step 57 · Learned seeing: a network finds the switch plate and the dial (25 Dec, DONE: finder used; needle retrain not adopted)
+
+**Permission.** Asked: may the simulator's true positions be the training answers for the networks that find the dial
+and the panel, the robot getting only camera and body sensors? The user (25 Dec): "ok go with steps and do that, make it
+as more realstic as possible and it should be ready later for real robot". Nothing wider (lever angle, button: ask).
+
+**Design.** One small U-shaped network ([finder.py](src/g1pp/finder.py), 0.7 M parameters, any picture size) reads
+colour + depth and marks "switch plate" and "dial face" pixels. It replaces only the colour rule; position, facing and
+lever angle are still computed from depth and IMU. So the trained walk and switch policies can use it unchanged
+(opt-in `finder` parameter, default off).
+
+**Training pictures** ([data.py](scripts/finder/data.py)): random rooms (textured floor and walls, sky, 1-3 lights,
+shadows), 0-2 switch plates (mostly yellow, some other colours) with a dark lever, 0-2 dials (the step-45 faces),
+2-18 things as clutter including plain yellow and round discs that look similar; camera 1.0-1.45 m, looking -8 to 72 deg
+down, 4 nearby views. 57,000 training, 2,000 validation and 8,000 test pictures (separate seeds). Camera errors are
+added in training (the D435 model of the earlier tasks plus colour casts, blur, noise, patches in front, sizes
+160x88 to 320x184, mirroring).
+
+**Test** ([eval.py](scripts/finder/eval.py)): found = within 3 cm of the true centre; false report = nothing of that
+kind within 8 cm; compared with the colour rule on the same pictures.
+
+**Trained** (GPU 0, 24 passes, 35 min): overlap with the true area 0.87 (plate), 0.93 (dial). Weights
+`output/finder/finder.pt`.
+
+**Test on 7,200 unseen pictures** (`output/finder/test_results.json`):
+
+| | found within 3 cm | wrong reports | centre error (median) |
+|---|---:|---:|---:|
+| plate, finder | 88.6% | 0.7% | 15 mm |
+| plate, colour rule | 27.7% | 68.6% | 18 mm |
+| dial, finder | 68.1% | 3.2% | 13 mm |
+
+The plate comparison favours the finder: these pictures come from its own training generator and hold yellow clutter
+the colour rule was never written for. ("Found" counts every picture with at least 12 labelled pixels, also dials cut
+off at the edge.)
+
+**Dial placement on the step-45 gauge scenes** (another generator; 282 frames; [dial_check.py](scripts/finder/dial_check.py)):
+finder finds the dial in 100% (MuJoCo) and 100% (Isaac), hand-written search 93% / 89%. Centre error 4% of the radius
+(hand-written 2% when it finds it), radius 3-4% (too small by 3%).
+
+**Same policies, seeing replaced, no retraining** (plain simulator scenes; the finder never trained on them):
+
+| test (512 each, same starts) | colour rule | learned finder |
+|---|---:|---:|
+| switch turned (learned legs, it. 500; video rerun with the finder: 99.4%) | 94.3% | **99.8%** |
+| walk gets there (approach_v2 it. 3000, seed 5) | 78.1% | **81.6%** |
+| walk: never saw the panel | 21.5% | 16.8% |
+| peak force on the panel, switch test, median | 23 N | 32 N |
+
+**Reading with finder-placed dials** (needle reader of step 50 unchanged, development scenes): finds 100% of dials
+(hand-written 96%); sideways lean reads 95.5% (93.5%) with the same 2.1% wrong; "two views agree" 77% (87%), because
+the reader is less sure of slightly off-centre cut-outs.
+
+**Needle reader retrained on finder-placed dials: not adopted.** Kept-apart scenes 98.3% within 2% of scale, but on
+held-out scenes it reads more often and is **more often wrong** (two views agree: MuJoCo 84.5% read, 1.5% wrong;
+Isaac 82.5%, 1.2%), while the step-50 reader is 86.8% read, 0.0% wrong (MuJoCo). A wrong reading is the worst outcome
+for an inspection. Running the finder on a picture of twice the resolution moves the centre only from 4.0% to 3.3% of
+the radius (radius bias -3.9% to -4.9%), so that does not fix it either.
+
+**Joined walk+turn round with the finder** (512 rounds, walk it. 3000, switch it. 500, hand-written stop, seed 321):
+switch turned **85.5%**, 0 falls (colour rule 81.5%). Video `output/video/learned_round/round_f_finder.mp4`.
+
+<a id="step56"></a>
+## Step 56 · The walk learns to look for the panel (25 Dec, DONE: much better)
+
+**Measured first** ([walk_lost.py](scripts/dev/walk_lost.py), approach_v2 it. 2800, 512 starts, seed 5): gets within
+15 cm and 20 deg in 78.7%. Failures: **camera never saw the panel 20.9%**, seen then lost 0.0%, still seeing 0.4%.
+By start angle: 0-17 deg 98%, 17-34 deg 87%, 34-57 deg 52%. So the earlier guess "it loses the panel" (Step 55) was
+**wrong**: it never looks for it. Exploration noise had also collapsed (0.004-0.16).
+
+**Copy** `G1-Dex3-WalkToSwitch-Search-Cam` ([search.py](src/g1pp/tasks/approach/search.py)): panel starts up to 80 deg to
+the side; +2 reward per step once the camera has found it (robot's own detector); -2 x walking speed asked for before
+that; noise kept at least 0.15; critic told "found". Actor inputs and outputs unchanged. Started 10:21 from approach_v2
+it. 2800, tmux `pp_search`, GPU 1, 2000 iterations (about 6 h), `logs/rsl_rl/g1_approach_search/`.
+
+**Finished (it. 4799)**, same 512 starts, seed 5: gets there **95.5% with the finder** (90.6% with the colour rule);
+never saw the panel **1.2%** (5.1%). Before: approach_v2 it. 3000 with the finder 81.5%, never saw 17.2%.
+By start angle with the finder: 0-17 deg 100%, 17-34 deg 100%, 34-57 deg 87% (was 99 / 92 / 54%).
+
+**Mid-training** (same 512 starts; iteration 3200 of 4800): gets there 79.7% with the colour rule, **83.6% with the
+finder**; never saw the panel 19.0% / 13.9% (start of this run: 78.7% / 20.9%). To be tested again when done.
+
+**Learned stop (Step 54) closed:** at iteration 2700 it still never stopped on its own. Stopped and dropped.
 
 <a id="step55"></a>
 ## Step 55 · State on the morning of 25 Dec, what is learned, next steps

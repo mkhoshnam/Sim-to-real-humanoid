@@ -312,3 +312,54 @@ Steering policy (new, GRU), 28 inputs:
 Frozen walking policy underneath (walk_a5, the same inputs as on its own task, step 46): IMU, leg and waist encoders
 (position, velocity), arm positions, waist command, clock, own last action, speed command from the steering policy;
 5-step history. Actions: 5 commands, rate limited. No odometry, no simulator state in any actor input.
+
+## Learned finder (step 57, opt-in `finder`): replaces the colour threshold of the switch plate
+
+`src/g1pp/finder.py`: a small network marks "switch plate" and "dial face" pixels from the head D435 colour and depth,
+nothing else. Everything after the mask (centre, facing, lever angle, seen flag, age) is computed as above, so the
+actor inputs of the walk and switch policies keep their size and meaning. Trained on rendered random rooms, with the
+simulator's true positions as **training answers** (user's permission, 25 Dec, for the plate and dial finders only).
+At run time it gets the camera and nothing else.
+
+## Inspection round with a gauge (step 58): inputs of the reading
+
+The walk and switch policies are unchanged. The reading uses, per still:
+
+| Input | Real-robot source |
+|---|---|
+| colour + aligned depth, 1280x720 | head D435 |
+| "up" in the camera frame | pelvis IMU gravity estimate + waist encoders + camera mount |
+| scale (minimum, maximum, needle angles) | given by the operator |
+| when to take a still | the walking camera's own plate estimate (seen, within 1.2 m) and the robot's own work-start decision |
+
+The gauge's true value is used only to build the scene and to score.
+
+## Learned start of work (step 60, `eval_round.py --when`)
+
+`src/g1pp/when_to_work.py` decides when walking stops and the switch policy starts. Inputs: the steering policy's own
+28 inputs (gyro, gravity direction, waist angles, own commands, walking clock, the camera's estimate of switch plate
+and lever) now, 0.25 s ago and 0.5 s ago. Trained from trial and error in simulation: the only training signal is
+whether the switch ended up turned without a fall (as a reward would say). A 14 s limit stays.
+
+## Which gauge reading to report (step 62)
+
+`src/g1pp/gauge_trust.py`. Inputs, per reading of the round: which reader, the value it read, the needle network's
+confidence, dial radius in pixels, viewing angle, and how the other readings agree. No simulator value. Training
+answers: whether a reading was within 2% of the true gauge value (the user allowed the gauge value as an answer).
+The robot also takes pictures during the first 5 s after it starts to work.
+
+## Which skills to run (step 61, `scripts/instruct/plan.py`)
+
+The operator's sentence and a fixed list of skills go to a language model (Qwen3-VL-2B, not trained here). No robot or
+simulator state.
+
+## Learned lever, button and lamp (step 63, opt-in `lever_net` / button `finder`)
+
+Actor-side inputs are unchanged in shape and meaning; only how two estimates are made from the camera changes.
+
+| estimate | from | replaces |
+|---|---|---|
+| lever sin 2a, cos 2a, valid | camera colour + depth around the plate, IMU up (`lever_net.py`) | dark-pixel rule |
+| button cap pixels, lit-lamp pixels | camera colour + depth (`finder.py`, `output/button/button.pt`) | red / green colour rules |
+
+Training answers (true angle, true cap and lamp pixels) come from the simulator, for training only (approved 25 Dec).

@@ -19,6 +19,8 @@ from mjlab.managers.observation_manager import ObservationTermCfg
 from mjlab.sensor import CameraSensor, ContactSensor
 from mjlab.utils.lab_api.math import quat_apply, quat_apply_inverse, quat_from_euler_xyz
 
+from g1pp import finder as FD
+from g1pp import lever_net as LN
 from g1pp import perception as P
 from g1pp import switch_perception as SP
 
@@ -145,6 +147,8 @@ class switch_estimate:
     self.min_plate = p.get("min_plate", 30)  # pixels; smaller for finding the switch from a distance
     self.max_depth = p.get("max_depth", 1.5)
     self.open_px = p.get("open_px", 1)
+    self.finder = FD.Finder(device=env.device) if p.get("finder", False) else None  # step 57: learned seeing
+    self.lever_net = LN.LeverNet(device=env.device) if p.get("lever_net", False) else None  # step 63: learned lever
     self.noise = P.SimPerceptionNoise(P.SimPerceptionNoiseCfg(**p.get("camera_extra", {})), env.num_envs, env.device)
     tracker = SP.SwitchTracker(env.num_envs, env.device, env.step_dt)
     self.stream = SP.SimSwitchStream(tracker, p.get("frame_period", 2), p.get("latency_steps", (1, 4)))
@@ -168,9 +172,13 @@ class switch_estimate:
     frame_ok = self.noise.frame_ok()
     waist_q = self.robot.data.joint_pos_biased[:, self.waist_ids]
     waist_q = waist_q + self.encoder_noise * torch.randn_like(waist_q)
+    plate_mask = None
+    if self.finder is not None:  # in chunks: thousands of pictures at once would not fit
+      plate_mask = torch.cat([FD.pick(self.finder.probabilities(r, d)[:, 0], d, self.rays, max_depth=self.max_depth)
+                              for r, d in zip(rgb.split(256), depth.split(256))])
     det = SP.detect_switch(rgb, depth, self.rays, waist_q, env._g1pp_gravity, min_plate=self.min_plate,
-                           max_depth=self.max_depth,
-                           open_px=self.open_px)  # gravity: the IMU term, same pass
+                           max_depth=self.max_depth, plate_mask=plate_mask,
+                           open_px=self.open_px, lever_net=self.lever_net)  # gravity: the IMU term, same pass
     self.debug = {"rgb": rgb, "depth": depth, "plate": det[0], "plate_ok": det[1], "lever": det[2], "lever_ok": det[3]}
     return self.stream.update(det, frame_ok)
 

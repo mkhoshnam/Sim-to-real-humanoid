@@ -43,11 +43,13 @@ def main():
   ap.add_argument("--batch", type=int, default=384)
   ap.add_argument("--lr", type=float, default=1.5e-3)
   ap.add_argument("--device", default="cuda:0")
+  ap.add_argument("--data", default=str(OUT), help="folder with data_*.npz")
+  ap.add_argument("--weights", default=str(GN.WEIGHTS))
   a = ap.parse_args()
   torch.manual_seed(1)
   torch.set_num_threads(4)
   dev = a.device
-  shards = [np.load(p) for p in sorted(OUT.glob("data_*.npz"))]
+  shards = [np.load(p) for p in sorted(Path(a.data).glob("data_*.npz"))]
   data = {k: np.concatenate([s[k] for s in shards]) for k in ("crop", "frac", "start", "sweep", "seed")}
   val = data["seed"] % 20 == 7  # whole scenes kept apart
   img = torch.from_numpy(data["crop"]).permute(0, 3, 1, 2)
@@ -89,7 +91,7 @@ def main():
           f"{100 * err.median():.2f}% of scale, within 2%: {100 * (err <= 0.02).float().mean():.1f}%, sure "
           f"{100 * sure.float().mean():.1f}% with wrong among sure {100 * (err[sure] > 0.02).float().mean():.2f}% "
           f"({time.time() - t0:.0f} s)", flush=True)
-    torch.save({"model": net.state_dict(), "min_conf": 0.9, "epoch": epoch + 1}, GN.WEIGHTS)
+    torch.save({"model": net.state_dict(), "min_conf": 0.9, "epoch": epoch + 1}, a.weights)
 
 
 if __name__ == "__main__":

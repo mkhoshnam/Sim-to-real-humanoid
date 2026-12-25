@@ -40,3 +40,19 @@ logs/rsl_rl/g1_switch*/*/model_*.pt
 !logs/rsl_rl/g1_button_legs/*_button_legs_v1/model_600.pt
 !logs/rsl_rl/g1_approach/*_approach_v2/model_2200.pt
 !logs/rsl_rl/g1_approach_stop/*_approach_stop_v2/model_2200.pt
+!logs/rsl_rl/g1_approach/*_approach_v2/model_3000.pt
+!logs/rsl_rl/g1_approach_search/*_approach_search_v1/model_4799.pt
+
+# Finder training pictures (step 57); rebuild with scripts/finder/data.py
+output/finder/data/
+
+# Needle-reader training pictures with finder-placed dials (step 57); rebuild with gauge_data.py --finder
+output/finder/needle/data_*.npz
+
+# Trial-and-error records for the learned stop (step 60); rebuild with scripts/stop/data.py
+output/when_to_work/data*.pt
+output/when_to_work/net_first.pt
+
+# Lever and button training pictures (step 63); rebuild with scripts/finder/data.py (--buttons)
+output/lever/data/
+output/button/data/

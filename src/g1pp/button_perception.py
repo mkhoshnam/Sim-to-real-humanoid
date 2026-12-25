@@ -27,12 +27,15 @@ LAMP_UP, LAMP_BACK = 0.055, 0.025  # m: where the panel's lamp sits from the but
 
 
 def detect_button(rgb: torch.Tensor, depth: torch.Tensor, rays, waist_q: torch.Tensor, gravity: torch.Tensor,
-                  min_cap: int = 20, min_lamp: int = 4, max_depth: float = 1.5):
-  """One RGB-D frame; ``gravity`` [B,3] the IMU's estimate (pelvis frame, down). Returns (button [B,6] = centre, outward normal in the pelvis frame, ok [B], lamp_green [B])."""
+                  min_cap: int = 20, min_lamp: int = 4, max_depth: float = 1.5,
+                  cap_mask: torch.Tensor | None = None, lamp_mask: torch.Tensor | None = None):
+  """One RGB-D frame; ``gravity`` [B,3] the IMU's estimate (pelvis frame, down). Returns (button [B,6] = centre, outward normal in the pelvis frame, ok [B], lamp_green [B]).
+  ``cap_mask`` / ``lamp_mask`` [B,H,W] (step 63, the learned finder) replace the red and green colour rules; place and
+  facing are still computed from the depth image and the IMU."""
   rx, ry = rays
   pts = torch.stack((rx * depth, ry * depth, depth), dim=-1)  # optical frame
   good = (depth > 0.1) & (depth < max_depth)
-  red = P.color_masks(rgb, P.ColorSegCfg(s_min=0.5))[0] & good
+  red = (P.color_masks(rgb, P.ColorSegCfg(s_min=0.5))[0] if cap_mask is None else cap_mask) & good
   c, npx, ok = P.masked_centroid_optical(depth, red, rays, min_cap, max_depth=max_depth, band=0.05)
   dist2 = (pts - c[:, None, None, :]).square().sum(-1)
   ring = (good & ~red & (dist2 > 0.03**2) & (dist2 < 0.09**2)).float()  # the collar and panel around the cap
@@ -46,7 +49,8 @@ def detect_button(rgb: torch.Tensor, depth: torch.Tensor, rays, waist_q: torch.T
   up = up / up.norm(dim=-1, keepdim=True).clamp(min=1e-6)
   lamp_at = c + LAMP_UP * up - LAMP_BACK * nrm
   near_lamp = (pts - lamp_at[:, None, None, :]).square().sum(-1) < 0.03**2
-  lamp = (green_mask(rgb) & good & near_lamp).sum((1, 2)) >= min_lamp
+  lit = green_mask(rgb) if lamp_mask is None else lamp_mask
+  lamp = (lit & good & near_lamp).sum((1, 2)) >= min_lamp
   out = torch.cat((P.optical_to_pelvis(c, waist_q), torch.einsum("bij,bj->bi", R, nrm)), dim=-1)
   return torch.nan_to_num(out), ok, ok & lamp
 

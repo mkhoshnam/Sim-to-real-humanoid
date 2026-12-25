@@ -12,3 +12,5 @@ The user's HARD RULE for the humanoid pick-and-place RL project: the deployed po
 
 **Why:** the goal is transfer to the real robot (and zero-shot sim-to-sim MuJoCo→Isaac). The user was angry when I described sim segmentation masks as "idealised" after having audited them as ✅ — I must flag any such shortcut upfront, never mark it OK.
 **How to apply:** for each actor input, trace it back to a raw sensor the real G1 has; if any step uses a simulator label, true pose, contact or ground truth (even noised), it violates the rule — fix it or tell the user immediately. Applies to MuJoCo training and the Isaac evaluation alike. Document each input in docs/DESIGN.md. See [[g1-pick-place-setup]].
+
+**24 Dec 2026, widened:** "no simulator privilege at all, for everything, from walking to doing the task". The rule covers the whole pipeline, not only learned actors: hand-written controllers, abort / fall detection (from the IMU, never a simulator termination flag), success checks (camera), and what the "operator" tells the robot (give realistic figures with error, not exact simulator values; do not assume a perfect camera calibration).

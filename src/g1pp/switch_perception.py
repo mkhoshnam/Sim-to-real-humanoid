@@ -43,14 +43,21 @@ def _weighted_plane(pts: torch.Tensor, w: torch.Tensor):
 
 
 def detect_switch(rgb: torch.Tensor, depth: torch.Tensor, rays, waist_q: torch.Tensor, gravity: torch.Tensor,
-                  min_plate: int = 30, min_lever: int = 8, max_depth: float = 1.5, open_px: int = 1):
+                  min_plate: int = 30, min_lever: int = 8, max_depth: float = 1.5, open_px: int = 1,
+                  plate_mask: torch.Tensor | None = None, lever_net=None, frame_only: bool = False):
   """One RGB-D frame. rgb [B,H,W,3] 0..255, depth [B,H,W] m, waist_q [B,3] measured, gravity [B,3] IMU estimate
-  (pelvis frame, down). Returns (plate [B,6], plate_ok [B], lever [B,2], lever_ok [B]) in the pelvis frame."""
+  (pelvis frame, down). Returns (plate [B,6], plate_ok [B], lever [B,2], lever_ok [B]) in the pelvis frame.
+  ``plate_mask`` [B,H,W]: the plate's pixels from the learned finder (``g1pp.finder``, step 57) instead of the colour
+  rule; everything after that is the same. ``lever_net`` (``g1pp.lever_net``, step 63) reads the lever instead of the
+  dark-pixel rule. ``frame_only`` (training of that network): returns (plate centre, normal, up, right, ok) in the
+  camera frame."""
   rx, ry = rays
   pts = torch.stack((rx * depth, ry * depth, depth), dim=-1)  # optical frame
   good = (depth > 0.1) & (depth < max_depth)
-  yellow = yellow_mask(rgb) & good
-  mask = P._open(yellow, open_px) & good  # open_px 0 keeps a small, far plate
+  if plate_mask is None:
+    mask = P._open(yellow_mask(rgb) & good, open_px) & good  # open_px 0 keeps a small, far plate
+  else:
+    mask = plate_mask & good
   c, npx, ok = P.masked_centroid_optical(depth, mask, rays, min_plate, max_depth=max_depth, band=0.05)
   near = (mask & ((pts - c[:, None, None, :]).square().sum(-1) < 0.06**2)).float()
   mean, nrm = _weighted_plane(pts, near)
@@ -64,6 +71,14 @@ def detect_switch(rgb: torch.Tensor, depth: torch.Tensor, rays, waist_q: torch.T
   up = up - (up * nrm).sum(-1, keepdim=True) * nrm
   up = up / up.norm(dim=-1, keepdim=True).clamp(min=1e-6)
   right = torch.cross(up, nrm, dim=-1)  # as seen by someone facing the plate
+  if frame_only:
+    return mean, nrm, up, right, ok
+  centre = P.optical_to_pelvis(mean, waist_q)
+  normal = torch.einsum("bij,bj->bi", R, nrm)
+  plate = torch.nan_to_num(torch.cat((centre, normal), dim=-1))
+  if lever_net is not None:
+    feat, readable = lever_net.read(rgb, depth, rays, mean, nrm, up, right)
+    return plate, ok, feat, ok & readable
 
   # the lever: dark, not yellow, standing out of the plate within its radius
   d = pts - mean[:, None, None, :]
@@ -86,10 +101,6 @@ def detect_switch(rgb: torch.Tensor, depth: torch.Tensor, rays, waist_q: torch.T
   lever_ok = ok & (nl >= min_lever) & long_enough & (spread > 1e-9)
   angle2 = torch.atan2(cross, diff)  # 2a
   feat = torch.stack((torch.sin(angle2), torch.cos(angle2)), dim=-1)
-
-  centre = P.optical_to_pelvis(mean, waist_q)
-  normal = torch.einsum("bij,bj->bi", R, nrm)
-  plate = torch.nan_to_num(torch.cat((centre, normal), dim=-1))
   return plate, ok, torch.nan_to_num(feat), lever_ok
 
 

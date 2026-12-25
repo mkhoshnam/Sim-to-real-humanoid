@@ -46,6 +46,8 @@ ap.add_argument("--legs", default="emulated", choices=("emulated", "learned"),
                 help="switch / button: legs by the emulated balance controller (as in first training) or by the learned "
                      "standing policy (as in a real round)")
 ap.add_argument("--stop_at", type=float, default=None, help="approach_stop: commit line for the smoothed sixth output")
+ap.add_argument("--finder", action="store_true", help="step 57: the learned finder instead of the colour rule")
+ap.add_argument("--lever", action="store_true", help="step 63: switch: the learned lever reader instead of the dark-pixel rule")
 ap.add_argument("--device", default="cuda:0")
 args = ap.parse_args()
 
@@ -78,6 +80,12 @@ if args.legs == "learned":
   cfg = with_learned_legs(cfg)
   if not args.push:
     cfg.observations["walk"].enable_corruption = True
+if args.finder:
+  cfg.observations["actor"].terms[OBS_TERM].params["finder"] = True
+if args.lever:
+  assert args.task == "switch"
+  cfg.observations["actor"].terms["switch"].params["lever_net"] = True
+SEEING = "_".join(["finder"] * args.finder + ["lever"] * args.lever)
 cfg.seed = args.seed
 if not args.push:
   cfg.events.pop(PUSH_EVENT, None)
@@ -179,7 +187,7 @@ def bins(values, edges):
 
 
 ts = t_done[~torch.isnan(t_done)]
-res = {"task": args.task, "legs": args.legs, "checkpoint": str(ckpt), "episodes": N, "seed": args.seed, "pushes": args.push,
+res = {"task": args.task, "legs": args.legs, "seeing": "learned finder" if args.finder else "colour rule", "lever": "network" if args.lever else "rule", "checkpoint": str(ckpt), "episodes": N, "seed": args.seed, "pushes": args.push,
        "done_at_end": share(done_end), "clean_done_at_end": share(clean_end), "done_at_some_time": share(ever),
        "fell": share(fell), "seconds_to_done_median": round(float(ts.median()), 2) if len(ts) else None,
        "force_on_panel_peak_N_median": round(float(peak_force.median()), 1),
@@ -209,7 +217,7 @@ print(json.dumps(res, indent=2))
 out = run / "eval" / ckpt.stem
 out.mkdir(parents=True, exist_ok=True)
 if N >= 256:  # smaller runs are only for videos
-  (out / f"metrics{'_legs' if args.legs == 'learned' else ''}{'_push' if args.push else ''}.json").write_text(json.dumps(res, indent=2))
+  (out / f"metrics{'_legs' if args.legs == 'learned' else ''}{'_push' if args.push else ''}{'_' + SEEING if SEEING else ''}.json").write_text(json.dumps(res, indent=2))
 
 if args.video:
   import imageio
@@ -276,7 +284,7 @@ if args.video:
   if frames:
     vdir = Path("output/video") / FOLDER
     vdir.mkdir(parents=True, exist_ok=True)
-    path = vdir / f"learned_{args.name or ('stop_' if args.task == 'approach_stop' else '') + ckpt.stem.replace('model_', 'it') + ('_learned_legs' if args.legs == 'learned' else '')}.mp4"
+    path = vdir / f"learned_{args.name or ('stop_' if args.task == 'approach_stop' else '') + (SEEING + '_' if SEEING else '') + ckpt.stem.replace('model_', 'it') + ('_learned_legs' if args.legs == 'learned' else '')}.mp4"
     imageio.mimsave(str(path), frames, fps=25, macro_block_size=1)
     print("video", path, "|", sum(x == LABEL[0] for x, _ in pick), "success,",
           sum(x != LABEL[0] for x, _ in pick), "failure")

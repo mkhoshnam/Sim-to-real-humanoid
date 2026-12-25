@@ -19,6 +19,7 @@ from mjlab.sensor import CameraSensor, ContactSensor
 from mjlab.utils.lab_api.math import quat_apply, quat_apply_inverse, quat_from_euler_xyz
 
 from g1pp import button_perception as BP
+from g1pp import finder as FD
 from g1pp import perception as P
 from g1pp.switch_perception import render_only_when_due
 from g1pp.tasks.switch.mdp import SOLID, WAIST_JOINTS, _bodies, tips_w
@@ -131,6 +132,8 @@ class button_estimate:
     ids, _ = self.robot.find_joints(WAIST_JOINTS, preserve_order=True)
     self.waist_ids = torch.tensor(ids, device=env.device)
     self.encoder_noise = p.get("encoder_noise", 0.005)
+    # step 63: learned seeing (cap and lit lamp) instead of the colour rules
+    self.finder = FD.Finder(FD.BUTTON_WEIGHTS, device=env.device) if p.get("finder", False) else None
     self.noise = P.SimPerceptionNoise(P.SimPerceptionNoiseCfg(**p.get("camera_extra", {})), env.num_envs, env.device)
     tracker = BP.ButtonTracker(env.num_envs, env.device, env.step_dt)
     self.stream = BP.SimButtonStream(tracker, p.get("frame_period", 2), p.get("latency_steps", (1, 4)))
@@ -154,7 +157,13 @@ class button_estimate:
     frame_ok = self.noise.frame_ok()
     waist_q = self.robot.data.joint_pos_biased[:, self.waist_ids]
     waist_q = waist_q + self.encoder_noise * torch.randn_like(waist_q)
-    det = BP.detect_button(rgb, depth, self.rays, waist_q, env._g1pp_gravity)
+    cap_mask = lamp_mask = None
+    if self.finder is not None:  # in chunks: thousands of pictures at once would not fit
+      prob = [self.finder.probabilities(r, d) for r, d in zip(rgb.split(256), depth.split(256))]
+      cap_mask = torch.cat([FD.pick(q[:, 0], d, self.rays, radius=0.05, max_depth=1.5)
+                            for q, d in zip(prob, depth.split(256))])
+      lamp_mask = torch.cat([q[:, 1] > 0.5 for q in prob])  # only pixels at the lamp's place count (below)
+    det = BP.detect_button(rgb, depth, self.rays, waist_q, env._g1pp_gravity, cap_mask=cap_mask, lamp_mask=lamp_mask)
     self.debug = {"rgb": rgb, "depth": depth, "button": det[0], "ok": det[1], "lamp": det[2]}
     return self.stream.update(det, frame_ok)
 
